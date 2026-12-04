@@ -156,6 +156,20 @@ python scripts/compose_report.py \
 
 HTML 打开时先显示生成期内嵌的静态 SVG 图表，无需 JavaScript；允许 JavaScript 时再以 ECharts 增强 tooltip、图例等交互，交互失败仍保留静态图表。静态优先渲染不保证会剥离 SVG / 图片或只展示 HTML 源码的平台能显示图表。
 
+<!-- DOMAIN_DELIVERABLES_README_DOC -->
+### 领域原生交付物（Multi-Format Deliverables）
+
+除标准 `report.html` / `report.md` / `report.json` 外，默认还在同一输出目录自动生成贴合本领域工作流的高价值交付件：
+
+| 文件 | 说明 |
+| --- | --- |
+| `海关进出口与海外买家台账_<主体>.xlsx` | 5-Sheet 外贸台账（外贸趋势总览 / 出口与进口年度对比 / HS编码与品类结构 / 目的国与海外采购商 / 海外认证与外贸团队） |
+| `海关外贸走势与合规看板_<主体>.html` | 纯离线交互海关外贸走势与海外采购商看板（趋势/目的国/HS 图表 + 稀疏数据覆盖率 `<svg>` 保底），零外部 CDN |
+
+- 依赖扩展：`openpyxl`；可在命令行附加 `--no-deliverables` 仅输出基础 HTML/MD/JSON。
+- 兼容性参数：附加 `--basic-only` 可跳过本 Skill 兼容新增的扩展 MCP 工具调用（`customs_bigdata_import_trends`、`customs_bigdata_overseas_buyer_search`），仅保留基础工具调用。
+- **核验与边界**：出口与进口趋势严格分表展示，未分类 HS 桶单独标注；不插值补齐缺年，不外推企业全口岸报关总额。
+
 ### 重渲染已有 JSON
 
 不重新调用 MCP，直接从已有 JSON 重渲染：

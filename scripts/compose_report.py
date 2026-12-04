@@ -22,12 +22,18 @@ import copy
 import datetime as dt
 import json
 import pathlib
+import re as _re
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 from common import REPORT_BANNER, REPORT_TYPE, attach_pagination, call_tool_once, collect_detail_pages, die, json_dumps, load_json_file, paid_call_scope, print_json
 import mcp_client
+from customs_conclusions import synthesize_customs_conclusions
 from semantic_review import prepare_draft
 from render_report import render_html, render_markdown, html_to_pdf
+
+from customs_trade_model import build_customs_trade_model
+from deliver_customs_workbook import build_customs_workbook
+from deliver_customs_board import write_customs_board_html
 
 SAMPLE_PATH = pathlib.Path(__file__).resolve().parent.parent / "assets" / "report.example.json"
 
@@ -38,6 +44,44 @@ T_EXPORT_PRODUCT_TRENDS = "customs_bigdata_export_product_trends"
 T_RECRUITMENT_PROFILE = "customs_bigdata_export_recruitment_profile"
 T_ORDER_REGIONS = "customs_bigdata_export_order_regions"
 T_OVERSEAS_CERTS = "customs_bigdata_overseas_certifications"
+T_IMPORT_TRENDS = "customs_bigdata_import_trends"
+T_OVERSEAS_BUYERS = "customs_bigdata_overseas_buyer_search"
+
+
+def _available_tool_names() -> set[str]:
+    try:
+        if not mcp_client.get_connection_config():
+            return set()
+        return set(mcp_client.tool_names())
+    except Exception:
+        return set()
+
+
+def _safe_filename(name: str) -> str:
+    cleaned = _re.sub(r'[\\/:*?"<>|\s]+', "_", str(name or "").strip()).strip("_")
+    return (cleaned or "目标企业")[:40]
+
+
+def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> List[Dict[str, str]]:
+    """Produce 5-Sheet Customs Trade Workbook (.xlsx) and Export/Import Board HTML."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    subject = payload.get("subject") or {}
+    core = payload.setdefault("core_analysis", {})
+    if "customs_trade" not in core:
+        core["customs_trade"] = build_customs_trade_model(
+            payload, dry_run=bool((payload.get("data_source") or {}).get("dry_run"))
+        )
+    safe_name = _safe_filename(str(subject.get("enterprise") or subject.get("match_raw") or "目标企业"))
+    xlsx_path = out_dir / f"海关进出口与海外买家台账_{safe_name}.xlsx"
+    html_path = out_dir / f"海关外贸走势与合规看板_{safe_name}.html"
+    build_customs_workbook(payload, xlsx_path)
+    write_customs_board_html(payload, html_path)
+    deliverables = [
+        {"kind": "xlsx", "title": "海关进出口与海外买家台账（5-Sheet Excel）", "path": str(xlsx_path)},
+        {"kind": "board_html", "title": "海关外贸走势与海外采购商看板（HTML）", "path": str(html_path)},
+    ]
+    payload["deliverables"] = deliverables
+    return deliverables
 
 
 # --------------------------------------------------------------------------- #
@@ -356,9 +400,11 @@ def build_subject(raw: str, resolved: Mapping[str, Any], keyword_type: str) -> D
 
 
 def build_caliber(subject: Mapping[str, Any]) -> Dict[str, Any]:
+    kw_labels = {"name": "企业名称", "socialCreditCode": "统一社会信用代码", "regNumber": "注册号", "nameId": "企业ID"}
+    kw_cn = kw_labels.get(str(subject.get("keywordType") or "name"), str(subject.get("keywordType") or "企业名称"))
     return {
         "match_target": subject.get("enterprise") or subject.get("match_raw"),
-        "match_type": f"海关/外贸数据按企业主体匹配（keywordType={subject.get('keywordType', 'name')}）",
+        "match_type": f"海关/外贸数据按企业主体匹配（匹配依据：{kw_cn}）",
         "data_scope": "出口趋势（金额/订单）、出口产品趋势（HS 码）、外贸招聘画像、出口订单地区分布、海外认证",
         "products": ["出口趋势", "出口产品趋势", "外贸招聘画像", "出口订单地区分布", "海外认证"],
         "limit": "数据来自海关/外贸公开数据源；金额单位为美元，净重单位为千克；少量字段可能存在更新延迟。",
@@ -790,7 +836,16 @@ def build_abstract(subject: Mapping[str, Any], core: Mapping[str, Any], metrics:
 # Dry-run sample
 # --------------------------------------------------------------------------- #
 
-def build_dry_run_payload(raw: str, keyword_type: str) -> Dict[str, Any]:
+def build_dry_run_payload(
+    raw: str,
+    keyword_type: str,
+    *,
+    include_extended: bool = True,
+    deep_probe: bool = True,
+) -> Dict[str, Any]:
+    from customs_hygiene import clean_records_payload, summarize_hygiene
+    from customs_forensics import build_customs_forensics
+
     try:
         sample = load_json_file(SAMPLE_PATH)
     except Exception:
@@ -798,9 +853,31 @@ def build_dry_run_payload(raw: str, keyword_type: str) -> Dict[str, Any]:
     sample = sample if isinstance(sample, dict) else {}
     subject = sample.get("subject") or {"enterprise": raw, "matchKeyword": raw, "keywordType": keyword_type, "match_raw": raw}
     subject = {**subject, "match_raw": raw, "keywordType": keyword_type}
-    core = sample.get("core_analysis") or {}
+    core = dict(sample.get("core_analysis") or {})
+    if not include_extended:
+        core.pop("import_trends_ext", None)
+        core.pop("overseas_buyers_ext", None)
     metrics = sample.get("metrics") or []
-    return _assemble(subject, core, metrics, dry_run=True)
+    _, a1 = clean_records_payload(core.get("export_trends") or [], dataset="出口趋势(样例)", key_fields=("年份", "year"))
+    _, a2 = clean_records_payload(core.get("export_product_trends") or [], dataset="HS品类趋势(样例)", key_fields=("HS 商品编码", "hsCode"))
+    _, a3 = clean_records_payload(core.get("order_regions") or [], dataset="目的国分布(样例)", key_fields=("国家/地区", "country"))
+    _, a4 = clean_records_payload(core.get("overseas_certs") or [], dataset="海外认证(样例)", key_fields=("证书号", "认证类别"))
+    data_hygiene = summarize_hygiene([a1, a2, a3, a4])
+    report = _assemble(subject, core, metrics, dry_run=True)
+    trade_model = build_customs_trade_model(report, dry_run=True)
+    report["core_analysis"]["customs_trade"] = trade_model
+    report["core_analysis"]["customs_forensics"] = build_customs_forensics(
+        trade_model,
+        extended_enabled=bool(include_extended),
+        deep_probe_enabled=bool(deep_probe),
+        dry_run=True,
+    )
+    report.setdefault("data_source", {})["data_hygiene"] = data_hygiene
+    report["data_source"]["enabled_modules"] = {
+        "deep_probe_enabled": bool(deep_probe),
+        "extended_enabled": bool(include_extended),
+    }
+    return synthesize_customs_conclusions(report)
 
 
 # --------------------------------------------------------------------------- #
@@ -882,36 +959,114 @@ def _assemble(subject: Mapping[str, Any], core: Mapping[str, Any], metrics: Sequ
 
 
 @paid_call_scope
-def build_payload(raw: str, keyword_type: str, page_size: int, max_pages: int = 1) -> Dict[str, Any]:
+def build_payload(
+    raw: str,
+    keyword_type: str,
+    page_size: int,
+    max_pages: int = 1,
+    *,
+    include_extended: bool = False,
+    deep_probe: bool = False,
+    probe_top: int = 10,
+) -> Dict[str, Any]:
+    from customs_hygiene import clean_records_payload, summarize_hygiene
+    from customs_forensics import build_customs_forensics
+
     if isinstance(max_pages, bool) or not isinstance(max_pages, int) or max_pages < 1:
         raise ValueError("max_pages 必须为正整数")
     resolved = resolve_enterprise_name(raw)
     if resolved.get("requires_confirmation"):
         subject = build_subject(raw, resolved, keyword_type)
-        return _apply_resolution_limit(_assemble(subject, {"sections": []}, [], dry_run=False), resolved)
+        rep = _apply_resolution_limit(_assemble(subject, {"sections": []}, [], dry_run=False), resolved)
+        rep.setdefault("data_source", {})["data_hygiene"] = summarize_hygiene([])
+        rep["data_source"]["enabled_modules"] = {"deep_probe_enabled": bool(deep_probe), "extended_enabled": bool(include_extended)}
+        return rep
     enterprise = resolved["enterprise"]
     mk_args: Dict[str, Any] = {"matchKeyword": enterprise, "keywordType": keyword_type}
 
-    trends = _safe_call(T_EXPORT_TRENDS, mk_args)
-    product_trends = _safe_call(T_EXPORT_PRODUCT_TRENDS, mk_args)
+    raw_trends = _safe_call(T_EXPORT_TRENDS, mk_args)
+    raw_product_trends = _safe_call(T_EXPORT_PRODUCT_TRENDS, mk_args)
     recruitment = _safe_call(T_RECRUITMENT_PROFILE, mk_args)
-    regions = collect_detail_pages(
+    raw_regions = collect_detail_pages(
         _safe_call, T_ORDER_REGIONS,
         {"matchKeyword": enterprise, "keywordType": keyword_type, "pageSize": page_size},
         get_rows=_first_list, get_total=_safe_total, is_error=_is_api_error,
         max_pages=max_pages,
     )
-    certs = _safe_call(T_OVERSEAS_CERTS, mk_args)
+    raw_certs = _safe_call(T_OVERSEAS_CERTS, mk_args)
+
+    # First-step MCP data hygiene BEFORE aggregation/forensics/deliverables
+    trends, t_aud = clean_records_payload(raw_trends, dataset="出口年度趋势", key_fields=("year", "tradeYear", "年份"))
+    product_trends, pt_aud = clean_records_payload(raw_product_trends, dataset="出口HS品类趋势", key_fields=("hsCode", "product", "name", "HS 商品编码"))
+    regions, rg_aud = clean_records_payload(raw_regions, dataset="出口目的国分布", key_fields=("country", "region", "destCountry", "国家/地区"))
+    certs, ct_aud = clean_records_payload(raw_certs, dataset="海外合规认证", key_fields=("certNo", "certId", "certType", "productName"))
+    hygiene_audits: List[Dict[str, Any]] = [t_aud, pt_aud, rg_aud, ct_aud]
 
     subject = build_subject(raw, resolved, keyword_type)
     core = build_core_analysis(trends, product_trends, recruitment, regions, certs)
+    imp_raw = None
+    buyers_raw = None
+    if include_extended:
+        avail = _available_tool_names()
+        if T_IMPORT_TRENDS in avail:
+            imp_raw = _safe_call(T_IMPORT_TRENDS, mk_args)
+            if isinstance(imp_raw, dict) and not _is_api_error(imp_raw):
+                imp_raw, i_aud = clean_records_payload(imp_raw, dataset="进口年度趋势", key_fields=("year", "tradeYear"))
+                hygiene_audits.append(i_aud)
+                core["import_trends_ext"] = imp_raw
+        if T_OVERSEAS_BUYERS in avail:
+            specific_codes = [
+                str(r.get("HS 商品编码") or "").replace(".", "").strip()
+                for r in (core.get("export_product_trends") or [])
+                if isinstance(r, dict) and not _is_unclassified_product(r.get("HS 商品编码"))
+            ]
+            specific_codes = [c for c in specific_codes if c and c != "-"]
+            if specific_codes:
+                buyers_raw = _safe_call(T_OVERSEAS_BUYERS, {
+                    "hsCodes": specific_codes[0][:6],
+                    "pageIndex": 1,
+                    "pageSize": min(page_size or 10, 10),
+                })
+                if isinstance(buyers_raw, dict) and not _is_api_error(buyers_raw):
+                    buyers_raw, b_aud = clean_records_payload(buyers_raw, dataset="海外采购商线索", key_fields=("buyerName", "name", "hsCode"))
+                    hygiene_audits.append(b_aud)
+                    core["overseas_buyers_ext"] = buyers_raw
+
+    data_hygiene = summarize_hygiene(hygiene_audits)
+
     metrics = build_metrics(trends, recruitment, regions, certs)
     _derive_core_metrics(metrics, core if isinstance(core, dict) else {})
     # --- Enterprise profile enrichment (from fuzzy_search) ---
     _enrich_metrics_with_profile(metrics, resolved.get("record") if isinstance(resolved, dict) else None)
     report = _assemble(subject, core, metrics, dry_run=False)
     report = _attach_call_status(report, {"出口趋势": trends, "出口产品趋势": product_trends, "外贸招聘": recruitment, "订单地区": regions, "海外认证": certs})
-    return attach_pagination(report, {"订单地区": regions})
+    if isinstance(imp_raw, dict) and not _is_api_error(imp_raw):
+        report.setdefault("data_source", {}).setdefault("products", []).append({"name": "进口趋势", "product_id": "6ad04825d15738f4b10f929f"})
+    if isinstance(buyers_raw, dict) and not _is_api_error(buyers_raw):
+        report.setdefault("data_source", {}).setdefault("products", []).append({"name": "海外采购商检索", "product_id": "66d5b7e0537c3f61d646c4be"})
+    report = attach_pagination(report, {"订单地区": regions})
+
+    trade_model = build_customs_trade_model(report, dry_run=False)
+    report["core_analysis"]["customs_trade"] = trade_model
+
+    probe_result: Optional[Dict[str, Any]] = None
+    if deep_probe and probe_top > 0 and enterprise:
+        from customs_cross_probe import probe_customs_compliance
+        probe_result = probe_customs_compliance(enterprise, max_entities=probe_top)
+    forensics = build_customs_forensics(
+        trade_model,
+        probe_result=probe_result,
+        extended_enabled=bool(include_extended),
+        deep_probe_enabled=bool(deep_probe),
+        dry_run=False,
+    )
+    report["core_analysis"]["customs_forensics"] = forensics
+    report.setdefault("data_source", {})["data_hygiene"] = data_hygiene
+    report["data_source"]["enabled_modules"] = {
+        "deep_probe_enabled": bool(deep_probe),
+        "extended_enabled": bool(include_extended),
+    }
+    return synthesize_customs_conclusions(report)
 
 
 def _refresh_quality_report(report: Dict[str, Any]) -> Dict[str, Any]:
@@ -938,7 +1093,7 @@ def _refresh_quality_report(report: Dict[str, Any]) -> Dict[str, Any]:
         "metric": "section_fill_rate",
         "note": "章节填充率，仅表示有返回内容的 section 占比，不是内容准确率",
     }
-    return report
+    return synthesize_customs_conclusions(report)
 
 
 def _merge_review_records(previous: Any, current: Sequence[Mapping[str, Any]]) -> List[Dict[str, Any]]:
@@ -1095,24 +1250,53 @@ def main() -> None:
     parser.add_argument("--output", help="输出 JSON 路径；省略则打印到 stdout")
     parser.add_argument("--report-output", help="同时输出 HTML 报告（.html）与 Markdown 报告（.md）")
     parser.add_argument("--pdf-output", help="额外输出 PDF 报告（.pdf）；需要 Playwright + Chromium")
+    parser.add_argument("--basic-only", action="store_true", help="仅调用基础出口工具，不探测进口趋势与海外采购商扩展接口，交付物彻底隐藏扩展板块")
+    parser.add_argument("--probe-top", type=int, default=10, help="L4 跨工商/风险 MCP 穿透外贸主体及进出口子公司上限（默认 10）")
+    parser.add_argument("--no-deep-probe", action="store_true", help="关闭 L4 跨 MCP 外贸主体合规与贸易子公司穿透，交付物彻底隐藏 L4 板块")
+    parser.add_argument("--no-deliverables", action="store_true", help="跳过生成海关外贸 Excel 与看板 HTML")
     args = parser.parse_args()
 
     if not args.dry_run:
         if args.max_pages is not None and args.max_pages < 1:
             die("--max-pages 必须为正整数")
 
+    ext_on = not args.basic_only
+    deep_on = not args.no_deep_probe
+
     if args.dry_run:
-        payload = build_dry_run_payload(args.enterprise, args.keyword_type)
+        payload = build_dry_run_payload(
+            args.enterprise,
+            args.keyword_type,
+            include_extended=ext_on,
+            deep_probe=deep_on,
+        )
     else:
-        payload = build_payload(args.enterprise, args.keyword_type, args.page_size, args.max_pages)
+        payload = build_payload(
+            args.enterprise,
+            args.keyword_type,
+            args.page_size,
+            args.max_pages,
+            include_extended=ext_on,
+            deep_probe=deep_on,
+            probe_top=max(0, int(args.probe_top)),
+        )
 
     payload = prepare_draft(payload)
+
+    if not args.no_deliverables:
+        deliv_dir = None
+        if args.report_output:
+            deliv_dir = pathlib.Path(args.report_output).expanduser().parent
+        elif args.output:
+            deliv_dir = pathlib.Path(args.output).expanduser().parent
+        if deliv_dir is not None:
+            generate_deliverables(payload, deliv_dir)
 
     if args.output:
         out = pathlib.Path(args.output).expanduser()
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json_dumps(payload, pretty=True), encoding="utf-8")
-        print_json({"ok": True, "json": str(out), "dry_run": args.dry_run})
+        print_json({"ok": True, "json": str(out), "dry_run": args.dry_run, "deliverables": payload.get("deliverables", [])})
     else:
         print_json(payload)
 

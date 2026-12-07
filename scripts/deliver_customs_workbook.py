@@ -281,7 +281,7 @@ def build_customs_workbook(payload: Mapping[str, Any], output_path: str | pathli
         r6 = _banner(
             ws6, 7,
             f"{model['subject_name']} · 外贸主体及进出口关联子公司合规穿透（L4）",
-            "跨工商对外投资与企业风险（评分/行政处罚/经营异常）MCP 穿透，核验贸易实体合规状态。",
+            "穿透对外投资与行政处罚/经营异常记录，核验贸易实体合规状态。",
         )
         e_probes = list(forensics.get("entity_probes") or [])
         if e_probes:
@@ -303,7 +303,7 @@ def build_customs_workbook(payload: Mapping[str, Any], output_path: str | pathli
                 center_cols={2, 3, 4, 5, 6},
             )
         else:
-            ws6.cell(r6, 1, f"已执行 L4 跨工商/风险 MCP 穿透（探测 {fkpis.get('probed_entities', 0)} 家主体），暂未检出行政处罚或经营异常记录。").font = _MUTED_FONT
+            ws6.cell(r6, 1, f"已执行 L4 工商与风控深度穿透（探测 {fkpis.get('probed_entities', 0)} 家主体），暂未检出行政处罚或经营异常记录。").font = _MUTED_FONT
         ws6.freeze_panes = "A5"
 
     out = pathlib.Path(output_path)

@@ -103,7 +103,7 @@ def _build_dry_run_forensics(
         "entity_probes": e_probes,
         "trading_subsidiaries": [{"name": "示例国际供应链进出口有限公司（样例）", "ratio": "100%", "status": "存续", "tag": "贸易/进出口/跨境类子公司"}] if deep_probe_enabled else [],
         "probe_errors": [],
-        "methodology": "【样例演练】L3 执行出口/进口结构差额、单一市场与具体 HS 品类 CR3 依赖度、海外买方复购聚类与相邻完整年度拐点识别；L4 跨工商/风险 MCP 穿透外贸主体及进出口子公司的行政处罚与经营异常。",
+        "methodology": "【样例演练】L3 执行出口/进口结构差额、单一市场与具体 HS 品类 CR3 依赖度、海外买方复购聚类与相邻完整年度拐点识别；L4 深度穿透外贸主体及进出口子公司的行政处罚与经营异常。",
     }
 
 
@@ -264,5 +264,5 @@ def build_customs_forensics(
         "entity_probes": e_probes,
         "trading_subsidiaries": trading_subs,
         "probe_errors": probe_errors,
-        "methodology": "L3 基于清洗后海关数据计算目的国/具体 HS 品类 CR3 依赖度（剔除未分类桶）、进出口结构差额、海外买方复购聚类与相邻完整年度拐点（排除 YTD 与缺年）；L4 开启时跨工商与风险 MCP 穿透外贸主体及贸易子公司的行政处罚与经营异常。",
+        "methodology": "L3 基于清洗后海关数据计算目的国/具体 HS 品类 CR3 依赖度（剔除未分类桶）、进出口结构差额、海外买方复购聚类与相邻完整年度拐点（排除 YTD 与缺年）；L4 开启时深度穿透外贸主体及贸易子公司的行政处罚与经营异常。",
     }

@@ -56,6 +56,7 @@ T_ORDER_REGIONS = "customs_bigdata_export_order_regions"
 T_OVERSEAS_CERTS = "customs_bigdata_overseas_certifications"
 T_IMPORT_TRENDS = "customs_bigdata_import_trends"
 T_OVERSEAS_BUYERS = "customs_bigdata_overseas_buyer_search"
+T_INVEST_INFO = "customs_bigdata_enterprise_invest_info"
 
 
 def _available_tool_names() -> set[str]:
@@ -73,7 +74,7 @@ def _safe_filename(name: str) -> str:
 
 
 def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> List[Dict[str, str]]:
-    """Produce 5-Sheet Customs Trade Workbook (.xlsx) and Export/Import Board HTML."""
+    """Produce Customs Trade Workbook (.xlsx) and Board HTML (supports Enterprise & Overseas Buyer Discovery modes)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     subject = payload.get("subject") or {}
     core = payload.setdefault("core_analysis", {})
@@ -81,14 +82,23 @@ def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> Lis
         core["customs_trade"] = build_customs_trade_model(
             payload, dry_run=bool((payload.get("data_source") or {}).get("dry_run"))
         )
-    safe_name = _safe_filename(str(subject.get("enterprise") or subject.get("match_raw") or "目标企业"))
-    xlsx_path = out_dir / f"海关进出口与海外买家台账_{safe_name}.xlsx"
-    html_path = out_dir / f"海关外贸走势与合规看板_{safe_name}.html"
+    is_buyer_mode = subject.get("mode") == "overseas_buyers"
+    safe_name = _safe_filename(str(subject.get("enterprise") or subject.get("keywords") or subject.get("match_raw") or ("海外采购商开发" if is_buyer_mode else "目标企业")))
+    if is_buyer_mode:
+        xlsx_path = out_dir / f"海外采购商开发名录_{safe_name}.xlsx"
+        html_path = out_dir / f"海外采购商开发看板_{safe_name}.html"
+        xlsx_title = "海外采购商开发名录与国别分布台账（Excel）"
+        html_title = "海外采购商开发与国别频次看板（HTML）"
+    else:
+        xlsx_path = out_dir / f"海关进出口与海外买家台账_{safe_name}.xlsx"
+        html_path = out_dir / f"海关外贸走势与合规看板_{safe_name}.html"
+        xlsx_title = "海关进出口与海外买家台账（Excel）"
+        html_title = "海关外贸走势与海外采购商看板（HTML）"
     build_customs_workbook(payload, xlsx_path)
     write_customs_board_html(payload, html_path)
     deliverables = [
-        {"kind": "xlsx", "title": "海关进出口与海外买家台账（5-Sheet Excel）", "path": str(xlsx_path)},
-        {"kind": "board_html", "title": "海关外贸走势与海外采购商看板（HTML）", "path": str(html_path)},
+        {"kind": "xlsx", "title": xlsx_title, "path": str(xlsx_path)},
+        {"kind": "board_html", "title": html_title, "path": str(html_path)},
     ]
     payload["deliverables"] = deliverables
     return deliverables
@@ -795,7 +805,7 @@ def build_insights(subject: Mapping[str, Any], core: Mapping[str, Any], metrics:
         insights.append({
             "feature": "海外认证记录",
             "evidence": f"海外认证共 {cert_count} 项。",
-            "interpretation": "认证数量仅描述上游返回记录；需核验认证类型、适用产品、有效期及证书状态，不能据此认定合规或出口能力。",
+            "interpretation": "认证数量仅描述已获取认证记录；需核验认证类型、适用产品、有效期及证书状态，不能据此认定合规或出口能力。",
         })
     if not insights:
         insights.append({
@@ -968,6 +978,448 @@ def _assemble(subject: Mapping[str, Any], core: Mapping[str, Any], metrics: Sequ
     return apply_content_review(report)
 
 
+def _is_trade_subsidiary_name(name: str) -> bool:
+    return any(k in name for k in ("贸易", "进出口", "国际", "外贸", "跨境", "香港", "海外", "供应链", "物流", "商贸"))
+
+
+def _collect_subsidiary_trade(
+    enterprise: str,
+    *,
+    probe_result: Optional[Mapping[str, Any]] = None,
+    page_size: int = 20,
+    max_subs: int = 3,
+    triggered_reason: str = "",
+) -> Dict[str, Any]:
+    """Fetch export trends & destination regions for up to 3 active trading subsidiaries (single-MCP closed loop)."""
+    candidates: List[Dict[str, str]] = []
+    seen: set[str] = {enterprise}
+
+    # Prefer trading subsidiaries already discovered by internalized invest probe
+    if isinstance(probe_result, Mapping):
+        for item in probe_result.get("trading_subsidiaries") or []:
+            if not isinstance(item, Mapping):
+                continue
+            nm = _text(item.get("name"))
+            st = _text(item.get("status")) or "-"
+            if not nm or nm == "-" or nm in seen or any(bad in st for bad in ("注销", "吊销")):
+                continue
+            seen.add(nm)
+            candidates.append({"name": nm, "ratio": _text(item.get("ratio")) or "-", "status": st})
+
+    # If probe didn't run or found none, query customs_bigdata_enterprise_invest_info directly (same MCP server)
+    if not candidates:
+        inv_res = _safe_call(T_INVEST_INFO, {"keyword": enterprise})
+        inv_rows = [r for r in _first_list(inv_res) if isinstance(r, dict)]
+        inv_rows.sort(
+            key=lambda x: (
+                0 if _is_trade_subsidiary_name(_text(x.get("name") or x.get("entName") or x.get("investEnterprise"))) else 1,
+                -float(x.get("ratio") or 0) if str(x.get("ratio") or "").replace(".", "", 1).isdigit() else 0.0,
+            )
+        )
+        for item in inv_rows:
+            nm = _text(item.get("name") or item.get("entName") or item.get("investEnterprise"))
+            st_raw = item.get("operStatus") or item.get("status")
+            st = _text(st_raw.get("value") if isinstance(st_raw, Mapping) else st_raw) or "-"
+            if not nm or nm == "-" or nm in seen or any(bad in st for bad in ("注销", "吊销")):
+                continue
+            if not _is_trade_subsidiary_name(nm):
+                continue
+            seen.add(nm)
+            ratio = _text(item.get("ratio") or item.get("fundedRatio") or item.get("investmentRatio")) or "-"
+            candidates.append({"name": nm, "ratio": ratio, "status": st})
+
+    selected = candidates[:max_subs]
+    if not selected:
+        return {
+            "enabled": True,
+            "triggered_reason": triggered_reason,
+            "subsidiaries_checked": [],
+            "subsidiary_export_trends": [],
+            "subsidiary_order_regions": [],
+        }
+
+    checked: List[Dict[str, Any]] = []
+    sub_trends_all: List[Dict[str, Any]] = []
+    sub_regions_all: List[Dict[str, Any]] = []
+    reg_ps = min(max(page_size or 20, 1), 20)
+
+    for sub in selected:
+        sub_name = sub["name"]
+        s_mk = {"matchKeyword": sub_name, "keywordType": "name"}
+        s_tr_raw = _safe_call(T_EXPORT_TRENDS, s_mk)
+        s_rg_raw = _safe_call(T_ORDER_REGIONS, {**s_mk, "pageIndex": 1, "pageSize": reg_ps})
+        s_trends = _trend_rows(s_tr_raw)
+        s_regions = _region_rows(s_rg_raw)
+
+        usd_sum = 0.0
+        orders_sum = 0
+        for row in s_trends:
+            try:
+                if row.get("出口金额(美元)") not in (None, "", "-"):
+                    usd_sum += float(str(row["出口金额(美元)"]).replace(",", ""))
+            except (TypeError, ValueError):
+                pass
+            try:
+                if row.get("订单数量") not in (None, "", "-"):
+                    orders_sum += int(float(str(row["订单数量"]).replace(",", "")))
+            except (TypeError, ValueError):
+                pass
+            sub_trends_all.append({
+                "所属主体": f"核心外贸子公司：{sub_name}",
+                "主体层级": "核心外贸子公司补充明细",
+                "持股比例": sub["ratio"],
+                "年份": row.get("年份", "-"),
+                "出口金额(美元)": row.get("出口金额(美元)", "-"),
+                "订单数量": row.get("订单数量", "-"),
+            })
+
+        reg_orders_sum = 0
+        for row in s_regions:
+            try:
+                if row.get("订单数") not in (None, "", "-"):
+                    reg_orders_sum += int(float(str(row["订单数"]).replace(",", "")))
+            except (TypeError, ValueError):
+                pass
+            sub_regions_all.append({
+                "所属主体": f"核心外贸子公司：{sub_name}",
+                "主体层级": "核心外贸子公司补充明细",
+                "持股比例": sub["ratio"],
+                "国家/地区": row.get("国家/地区", "-"),
+                "订单数": row.get("订单数", "-"),
+                "金额(美元)": row.get("金额(美元)", "-"),
+                "净重(千克)": row.get("净重(千克)", "-"),
+            })
+
+        if orders_sum == 0 and reg_orders_sum > 0:
+            orders_sum = reg_orders_sum
+        top_c = "、".join(r["国家/地区"] for r in s_regions[:3] if r.get("国家/地区") not in (None, "", "-")) or "-"
+        usd_disp = f"${usd_sum / 1e6:.2f}M" if usd_sum >= 1e6 else (f"${usd_sum:,.0f}" if usd_sum > 0 else "-")
+        checked.append({
+            "name": sub_name,
+            "entity_owner": f"核心外贸子公司：{sub_name}",
+            "tier_label": "核心外贸子公司补充明细",
+            "ratio": sub["ratio"],
+            "status": sub["status"],
+            "export_years": len(s_trends),
+            "export_usd_sum": round(usd_sum, 2),
+            "export_usd_display": usd_disp,
+            "export_orders_sum": orders_sum,
+            "region_count": len(s_regions),
+            "top_countries": top_c,
+            "has_trade_data": bool(s_trends or s_regions),
+        })
+
+    return {
+        "enabled": True,
+        "triggered_reason": triggered_reason,
+        "non_summation_note": "母公司本级与核心外贸子公司补充明细按「所属主体」分列呈现，不作未去重直接加总。",
+        "subsidiaries_checked": checked,
+        "subsidiary_export_trends": sub_trends_all,
+        "subsidiary_order_regions": sub_regions_all,
+    }
+
+
+def _overseas_buyers_query_label(
+    product: Optional[str],
+    hs_code: Optional[str],
+    buyer_country: Optional[str],
+    with_contact: bool,
+) -> str:
+    bits: List[str] = []
+    if product:
+        bits.append(product.strip())
+    if hs_code:
+        bits.append(f"HS{hs_code.strip()}")
+    if buyer_country:
+        bits.append(buyer_country.strip())
+    if with_contact:
+        bits.append("含联系方式")
+    return "·".join(bits) if bits else "全球海外采购商"
+
+
+def _assemble_overseas_buyers_report(
+    *,
+    raw_buyers_payload: Dict[str, Any],
+    product: Optional[str],
+    hs_code: Optional[str],
+    buyer_country: Optional[str],
+    with_contact: bool,
+    trade_rank: Optional[str],
+    data_hygiene: Dict[str, Any],
+    dry_run: bool,
+) -> Dict[str, Any]:
+    from customs_forensics import build_customs_forensics
+
+    query_label = _overseas_buyers_query_label(product, hs_code, buyer_country, with_contact)
+    total_matches = _int(_safe_total(raw_buyers_payload))
+    subject = {
+        "mode": "overseas_buyers",
+        "enterprise": query_label,
+        "keywords": query_label,
+        "matchKeyword": query_label,
+        "keywordType": "overseas_buyers",
+        "match_raw": query_label,
+        "product": product,
+        "hs_code": hs_code,
+        "buyer_country": buyer_country,
+        "with_contact": bool(with_contact),
+        "trade_rank": trade_rank,
+        "total_matches": total_matches,
+        "resolved": True,
+        "resolve_reason": "海外采购商定向检索模式",
+    }
+
+    temp_payload = {
+        "subject": subject,
+        "core_analysis": {"overseas_buyers_raw": raw_buyers_payload},
+        "data_source": {
+            "generated_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+            "dry_run": dry_run,
+        },
+    }
+    trade_model = build_customs_trade_model(temp_payload, dry_run=dry_run)
+    buyers = trade_model.get("overseas_buyers") or []
+    country_dist = trade_model.get("buyer_country_dist") or []
+    scale_tiers = trade_model.get("buyer_scale_tiers") or []
+    contact_sum = trade_model.get("contact_summary") or {}
+    hs_dist = trade_model.get("buyer_hs_dist") or []
+    bstats = trade_model.get("buyer_stats") or {}
+
+    directory_rows = [
+        {
+            "采购商名称": b["buyer_name"],
+            "所在国家/地区": b["country_display"],
+            "主要目的港": b["ports_display"],
+            "历史订单数": b["trade_count"],
+            "披露采购额(美元)": b["order_amount_display"],
+            "活跃排位": b["rank_display"],
+            "联系方式": b["contact_label"],
+            "最近交易日期": b["latest_date"],
+            "关联HS编码": b["hs_code"],
+            "近期采购商品": b["product"],
+        }
+        for b in buyers
+    ]
+
+    metrics = list(trade_model.get("kpis") or [])
+    sections = [
+        {"key": "buyer_country_dist", "title": "目的国与采购商分布", "kind": "bar"},
+        {"key": "buyer_scale_tiers", "title": "采购频次与规模分层", "kind": "bar"},
+        {"key": "buyer_contact_summary", "title": "联系方式可触达概况", "kind": "kv"},
+        {"key": "overseas_buyers_directory", "title": "海外采购商开发名录", "kind": "table"},
+    ]
+    core = {
+        "sections": sections,
+        "overseas_buyers_raw": raw_buyers_payload,
+        "overseas_buyers_ext": raw_buyers_payload,
+        "buyer_country_dist": country_dist,
+        "buyer_scale_tiers": scale_tiers,
+        "buyer_contact_summary": {
+            "样本总买方数": str(contact_sum.get("total", 0)),
+            "含联系电话买方": str(contact_sum.get("with_phone", 0)),
+            "含联系邮箱买方": str(contact_sum.get("with_email", 0)),
+            "电话+邮箱双触达": str(contact_sum.get("with_both", 0)),
+            "可触达占比": str(contact_sum.get("contact_rate_pct", "-")),
+        } if buyers else {},
+        "buyer_hs_dist": hs_dist,
+        "overseas_buyers_directory": directory_rows,
+        "customs_trade": trade_model,
+    }
+
+    pop = sum(1 for s in sections if _has_evidence(core.get(s["key"])))
+    quality_report = {
+        "total_sections": len(sections),
+        "populated_sections": pop,
+        "empty_sections": len(sections) - pop,
+        "coverage_pct": round(pop / max(1, len(sections)) * 100),
+    }
+
+    filter_desc = "、".join(
+        p for p in (
+            f"商品关键词「{product}」" if product else "",
+            f"HS编码「{hs_code}」" if hs_code else "",
+            f"目标国家「{buyer_country}」" if buyer_country else "",
+            "筛选含联系方式线索" if with_contact else "",
+        ) if p
+    ) or "全量公开海外采购商"
+    tot_disp = int(bstats.get("total_matches") or len(buyers))
+    abstract = (
+        f"本报告围绕「{query_label}」开展海外采购商开发检索（条件：{filter_desc}），"
+        f"公开海关提单库共匹配 {tot_disp:,} 家买方，本次纳入分析名录 {len(buyers)} 家，"
+        f"覆盖 {len(country_dist)} 个目的国/地区，含可触达联系方式买方 {contact_sum.get('with_any', 0)} 家（{contact_sum.get('contact_rate_pct', '-')}）。"
+    )
+    caliber = {
+        "match_target": query_label,
+        "match_type": f"按商品/HS编码/目的国条件定向检索海外采购商（{filter_desc}）",
+        "data_scope": f"海外采购商开发名录（匹配总量 {tot_disp:,} 家，本次入库 {len(buyers)} 家）、目的国聚类、采购频次与规模分层、联系方式覆盖率及共现 HS 编码结构",
+        "products": ["海外采购商检索"],
+        "limit": "金额单位为美元，仅统计已披露采购额的样本买方；多目的国买方按主目的国归类用于国别占比（确保占比不重叠），全量国家与目的港保留在开发名录中。",
+    }
+    report = {
+        "report_type": REPORT_TYPE,
+        "title": f"{query_label} · 海外采购商开发报告",
+        "banner": REPORT_BANNER,
+        "subject": subject,
+        "abstract": abstract,
+        "summary": abstract,
+        "executive_summary": [abstract],
+        "metrics": metrics,
+        "caliber": caliber,
+        "core_analysis": core,
+        "representative_records": directory_rows[:20],
+        "insights": [],
+        "data_source": {
+            "mcp_server": "customs-mcp-server",
+            "products": [{"name": "海外采购商检索", "product_id": "66d5b7e0537c3f61d646c4be"}],
+            "generated_at": temp_payload["data_source"]["generated_at"],
+            "dry_run": dry_run,
+            "quality_report": quality_report,
+            "data_hygiene": data_hygiene,
+            "enabled_modules": {
+                "mode": "overseas_buyers",
+                "deep_probe_enabled": False,
+                "extended_enabled": True,
+            },
+        },
+    }
+    report = attach_pagination(report, {"海外采购商开发名录": raw_buyers_payload})
+    report["core_analysis"]["customs_forensics"] = build_customs_forensics(
+        trade_model,
+        extended_enabled=True,
+        deep_probe_enabled=False,
+        dry_run=dry_run,
+    )
+    return synthesize_customs_conclusions(report)
+
+
+def build_overseas_buyers_dry_run_payload(
+    *,
+    product: Optional[str] = None,
+    hs_code: Optional[str] = None,
+    buyer_country: Optional[str] = None,
+    with_contact: bool = False,
+    trade_rank: Optional[str] = None,
+) -> Dict[str, Any]:
+    from customs_hygiene import clean_records_payload, summarize_hygiene
+
+    sample_rows = [
+        {
+            "_id": "demo-buyer-01",
+            "name": "PACIFIC ENERGY DISTRIBUTION INC (SAMPLE)",
+            "destCountries": [buyer_country or "美国"],
+            "destPorts": ["LOS ANGELES, CA", "LONG BEACH, CA"],
+            "hasPhone": 1,
+            "hasEmail": 1,
+            "hsCodes": [hs_code or "85076000", "85044099"],
+            "latestTradeTime": "2026-08-18",
+            "orderAmount": 1850420.5,
+            "orderCount": 146,
+            "orderCountRankPercent": 2.4,
+            "tradeProducts": [f"{product or 'LITHIUM ION BATTERY'} MODULE PACK 48V"],
+        },
+        {
+            "_id": "demo-buyer-02",
+            "name": "EUROTECH SUPPLY GMBH (SAMPLE)",
+            "destCountries": [buyer_country or "德国"],
+            "destPorts": ["HAMBURG"],
+            "hasPhone": 1,
+            "hasEmail": 0,
+            "hsCodes": [hs_code or "85076000", "85414300"],
+            "latestTradeTime": "2026-07-22",
+            "orderAmount": 742100.0,
+            "orderCount": 58,
+            "orderCountRankPercent": 6.1,
+            "tradeProducts": [f"{product or 'BATTERY'} STORAGE INVERTER KIT"],
+        },
+        {
+            "_id": "demo-buyer-03",
+            "name": "MEKONG INDUSTRIAL TRADING JSC (SAMPLE)",
+            "destCountries": [buyer_country or "越南"],
+            "destPorts": ["HO CHI MINH", "HAIPHONG"],
+            "hasPhone": 0,
+            "hasEmail": 1,
+            "hsCodes": [hs_code or "85076000"],
+            "latestTradeTime": "2026-06-11",
+            "orderAmount": 215800.0,
+            "orderCount": 14,
+            "orderCountRankPercent": 15.8,
+            "tradeProducts": [f"{product or 'BATTERY'} CELL ASSEMBLY"],
+        },
+    ]
+    raw_payload = {"total": 3, "resultList": sample_rows}
+    cleaned, aud = clean_records_payload(raw_payload, dataset="海外采购商开发名录(样例)", key_fields=("name", "_id"))
+    return _assemble_overseas_buyers_report(
+        raw_buyers_payload=cleaned if isinstance(cleaned, dict) else raw_payload,
+        product=product,
+        hs_code=hs_code,
+        buyer_country=buyer_country,
+        with_contact=with_contact,
+        trade_rank=trade_rank,
+        data_hygiene=summarize_hygiene([aud]),
+        dry_run=True,
+    )
+
+
+@paid_call_scope
+def build_overseas_buyers_payload(
+    *,
+    product: Optional[str] = None,
+    hs_code: Optional[str] = None,
+    buyer_country: Optional[str] = None,
+    with_contact: bool = False,
+    trade_rank: Optional[str] = None,
+    page_size: int = 50,
+    max_pages: int = 1,
+) -> Dict[str, Any]:
+    from customs_hygiene import clean_records_payload, summarize_hygiene
+
+    if isinstance(max_pages, bool) or not isinstance(max_pages, int) or max_pages < 1:
+        raise ValueError("max_pages 必须为正整数")
+
+    base_args: Dict[str, Any] = {"pageSize": min(max(page_size or 50, 1), 50)}
+    if product:
+        base_args["productName"] = product.strip()
+    if hs_code:
+        base_args["hsCodes"] = hs_code.strip()
+    if buyer_country:
+        base_args["buyerCountries"] = buyer_country.strip()
+    if trade_rank:
+        base_args["tradeRank"] = trade_rank.strip()
+    if with_contact:
+        base_args["hasPhone"] = "1"
+
+    raw_buyers = collect_detail_pages(
+        _safe_call, T_OVERSEAS_BUYERS, base_args,
+        get_rows=_first_list, get_total=_safe_total, is_error=_is_api_error,
+        max_pages=max_pages,
+    )
+    if with_contact and not _first_list(raw_buyers):
+        fallback_args = dict(base_args)
+        fallback_args.pop("hasPhone", None)
+        fallback_args["hasEmail"] = "1"
+        fb = collect_detail_pages(
+            _safe_call, T_OVERSEAS_BUYERS, fallback_args,
+            get_rows=_first_list, get_total=_safe_total, is_error=_is_api_error,
+            max_pages=max_pages,
+        )
+        if _first_list(fb):
+            raw_buyers = fb
+
+    cleaned_buyers, b_aud = clean_records_payload(
+        raw_buyers, dataset="海外采购商开发名录", key_fields=("name", "buyerName", "_id")
+    )
+    return _assemble_overseas_buyers_report(
+        raw_buyers_payload=cleaned_buyers if isinstance(cleaned_buyers, dict) else {"total": 0, "resultList": []},
+        product=product,
+        hs_code=hs_code,
+        buyer_country=buyer_country,
+        with_contact=with_contact,
+        trade_rank=trade_rank,
+        data_hygiene=summarize_hygiene([b_aud]),
+        dry_run=False,
+    )
+
+
 @paid_call_scope
 def build_payload(
     raw: str,
@@ -978,6 +1430,7 @@ def build_payload(
     include_extended: bool = False,
     deep_probe: bool = False,
     probe_top: int = 10,
+    include_subsidiaries: bool = False,
 ) -> Dict[str, Any]:
     from customs_hygiene import clean_records_payload, summarize_hygiene
     from customs_forensics import build_customs_forensics
@@ -1005,7 +1458,7 @@ def build_payload(
     )
     raw_certs = _safe_call(T_OVERSEAS_CERTS, mk_args)
 
-    # First-step MCP data hygiene BEFORE aggregation/forensics/deliverables
+    # First-step data hygiene BEFORE aggregation/forensics/deliverables
     trends, t_aud = clean_records_payload(raw_trends, dataset="出口年度趋势", key_fields=("year", "tradeYear", "年份"))
     product_trends, pt_aud = clean_records_payload(raw_product_trends, dataset="出口HS品类趋势", key_fields=("hsCode", "product", "name", "HS 商品编码"))
     regions, rg_aud = clean_records_payload(raw_regions, dataset="出口目的国分布", key_fields=("country", "region", "destCountry", "国家/地区"))
@@ -1042,10 +1495,42 @@ def build_payload(
                     hygiene_audits.append(b_aud)
                     core["overseas_buyers_ext"] = buyers_raw
 
+    probe_result: Optional[Dict[str, Any]] = None
+    if deep_probe and probe_top > 0 and enterprise:
+        from customs_cross_probe import probe_customs_compliance
+        probe_result = probe_customs_compliance(enterprise, max_entities=probe_top)
+
+    # Scenario B: Group-parent subsidiary trade aggregation (explicit flag or auto when parent trade is sparse)
+    parent_sparse = (len(core.get("export_trends") or []) == 0) or (len(core.get("order_regions") or []) <= 2)
+    has_trading_subs = bool(isinstance(probe_result, Mapping) and (probe_result.get("trading_subsidiaries") or []))
+    if enterprise and (include_subsidiaries or (parent_sparse and has_trading_subs)):
+        trig_reason = (
+            "按要求分列核查集团核心外贸/供应链子公司报关记录"
+            if include_subsidiaries
+            else "母公司本级外贸记录稀疏，自动分列补充核查核心外贸/供应链子公司报关记录"
+        )
+        sub_trade = _collect_subsidiary_trade(
+            enterprise,
+            probe_result=probe_result,
+            page_size=max(page_size or 10, 20),
+            max_subs=3,
+            triggered_reason=trig_reason,
+        )
+        if sub_trade.get("subsidiaries_checked"):
+            core["subsidiary_trade"] = sub_trade
+
     data_hygiene = summarize_hygiene(hygiene_audits)
 
     metrics = build_metrics(trends, recruitment, regions, certs)
     _derive_core_metrics(metrics, core if isinstance(core, dict) else {})
+    if core.get("subsidiary_trade", {}).get("subsidiaries_checked"):
+        s_chk = core["subsidiary_trade"]["subsidiaries_checked"]
+        s_act = sum(1 for s in s_chk if s.get("has_trade_data"))
+        metrics.append({
+            "label": "外贸子公司分列核查",
+            "value": f"{s_act}/{len(s_chk)} 家有单",
+            "hint": "核心外贸子公司与母公司本级分列展示，不作未去重直接加总",
+        })
     # --- Enterprise profile enrichment (from fuzzy_search) ---
     _enrich_metrics_with_profile(metrics, resolved.get("record") if isinstance(resolved, dict) else None)
     report = _assemble(subject, core, metrics, dry_run=False)
@@ -1054,15 +1539,13 @@ def build_payload(
         report.setdefault("data_source", {}).setdefault("products", []).append({"name": "进口趋势", "product_id": "6ad04825d15738f4b10f929f"})
     if isinstance(buyers_raw, dict) and not _is_api_error(buyers_raw):
         report.setdefault("data_source", {}).setdefault("products", []).append({"name": "海外采购商检索", "product_id": "66d5b7e0537c3f61d646c4be"})
+    if core.get("subsidiary_trade", {}).get("subsidiaries_checked"):
+        report.setdefault("data_source", {}).setdefault("products", []).append({"name": "外贸子公司分列补充", "product_id": "669e5ee54efb02e6f96c7c9c"})
     report = attach_pagination(report, {"订单地区": regions})
 
     trade_model = build_customs_trade_model(report, dry_run=False)
     report["core_analysis"]["customs_trade"] = trade_model
 
-    probe_result: Optional[Dict[str, Any]] = None
-    if deep_probe and probe_top > 0 and enterprise:
-        from customs_cross_probe import probe_customs_compliance
-        probe_result = probe_customs_compliance(enterprise, max_entities=probe_top)
     forensics = build_customs_forensics(
         trade_model,
         probe_result=probe_result,
@@ -1073,8 +1556,10 @@ def build_payload(
     report["core_analysis"]["customs_forensics"] = forensics
     report.setdefault("data_source", {})["data_hygiene"] = data_hygiene
     report["data_source"]["enabled_modules"] = {
+        "mode": "enterprise",
         "deep_probe_enabled": bool(deep_probe),
         "extended_enabled": bool(include_extended),
+        "include_subsidiaries": bool(include_subsidiaries or bool(core.get("subsidiary_trade"))),
     }
     return synthesize_customs_conclusions(report)
 
@@ -1252,19 +1737,32 @@ def apply_content_review(report: Mapping[str, Any], source_evidence: Optional[An
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Compose a customs big-data report via the customs MCP.")
-    parser.add_argument("--enterprise", required=True, help="企业全称或关键词（关键词将自动模糊补全）")
+    parser.add_argument("--enterprise", default=None, help="企业全称或关键词（企业分析模式；在海外采购商开发模式下可省略）")
     parser.add_argument("--keyword-type", default="name", help="主体类型：name/nameId/regNumber/socialCreditCode")
-    parser.add_argument("--page-size", type=int, default=10, help="出口订单地区明细分页大小（最多 50）")
-    parser.add_argument("--max-pages", type=int, default=1, help="出口订单地区明细最多付费翻页数（默认 1；仅在明确需要更多结论/证据时增大）")
-    parser.add_argument("--dry-run", action="store_true", help="不调用真实 MCP，使用样例数据组装报告骨架")
+    parser.add_argument("--overseas-buyers", action="store_true", help="启用海外采购商开发检索模式（配合 --product / --hs-code / --buyer-country / --with-contact）")
+    parser.add_argument("--product", default=None, help="海外采购商检索商品关键词（如 battery / solar / coffee）")
+    parser.add_argument("--hs-code", default=None, help="海外采购商检索海关 HS 编码（如 8507）")
+    parser.add_argument("--buyer-country", default=None, help="海外采购商所在国家/地区过滤（如 美国 / 越南 / 德国）")
+    parser.add_argument("--with-contact", action="store_true", help="海外采购商检索仅筛选含联系方式线索的买方")
+    parser.add_argument("--trade-rank", default=None, help="可选海外采购商贸易规模/排序等级筛选")
+    parser.add_argument("--include-subsidiaries", action="store_true", help="企业模式下自动穿透并按所属主体分列核心外贸/供应链子公司的出口趋势与目的国明细")
+    parser.add_argument("--page-size", type=int, default=None, help="明细分页大小（最多 50；企业模式默认 10，海外采购商模式默认 50）")
+    parser.add_argument("--max-pages", type=int, default=1, help="明细最多付费翻页数（默认 1）")
+    parser.add_argument("--dry-run", action="store_true", help="不调用真实服务，使用样例数据组装报告骨架")
     parser.add_argument("--output", help="输出 JSON 路径；省略则打印到 stdout")
     parser.add_argument("--report-output", help="同时输出 HTML 报告（.html）与 Markdown 报告（.md）")
     parser.add_argument("--pdf-output", help="额外输出 PDF 报告（.pdf）；需要 Playwright + Chromium")
-    parser.add_argument("--basic-only", action="store_true", help="仅调用基础出口工具，不探测进口趋势与海外采购商扩展接口，交付物彻底隐藏扩展板块")
-    parser.add_argument("--probe-top", type=int, default=10, help="L4 跨工商/风险 MCP 穿透外贸主体及进出口子公司上限（默认 10）")
-    parser.add_argument("--no-deep-probe", action="store_true", help="关闭 L4 跨 MCP 外贸主体合规与贸易子公司穿透，交付物彻底隐藏 L4 板块")
+    parser.add_argument("--basic-only", action="store_true", help="仅调用基础出口工具，不探测进口趋势与海外采购商扩展接口")
+    parser.add_argument("--probe-top", type=int, default=10, help="外贸主体及进出口子公司合规穿透上限（默认 10）")
+    parser.add_argument("--no-deep-probe", action="store_true", help="关闭外贸主体合规与贸易子公司穿透")
     parser.add_argument("--no-deliverables", action="store_true", help="跳过生成海关外贸 Excel 与看板 HTML")
     args = parser.parse_args()
+
+    buyer_mode = bool(args.overseas_buyers) or (
+        not args.enterprise and any((args.product, args.hs_code, args.buyer_country))
+    )
+    if not buyer_mode and not args.enterprise:
+        parser.error("请提供 --enterprise（企业外贸分析），或使用 --overseas-buyers 配合 --product / --hs-code / --buyer-country（海外采购商开发模式）")
 
     if not args.dry_run:
         if args.max_pages is not None and args.max_pages < 1:
@@ -1272,8 +1770,28 @@ def main() -> None:
 
     ext_on = not args.basic_only
     deep_on = not args.no_deep_probe
+    resolved_page_size = args.page_size if args.page_size is not None else (50 if buyer_mode else 10)
 
-    if args.dry_run:
+    if buyer_mode:
+        if args.dry_run:
+            payload = build_overseas_buyers_dry_run_payload(
+                product=args.product,
+                hs_code=args.hs_code,
+                buyer_country=args.buyer_country,
+                with_contact=args.with_contact,
+                trade_rank=args.trade_rank,
+            )
+        else:
+            payload = build_overseas_buyers_payload(
+                product=args.product,
+                hs_code=args.hs_code,
+                buyer_country=args.buyer_country,
+                with_contact=args.with_contact,
+                trade_rank=args.trade_rank,
+                page_size=resolved_page_size,
+                max_pages=args.max_pages,
+            )
+    elif args.dry_run:
         payload = build_dry_run_payload(
             args.enterprise,
             args.keyword_type,
@@ -1284,11 +1802,12 @@ def main() -> None:
         payload = build_payload(
             args.enterprise,
             args.keyword_type,
-            args.page_size,
+            resolved_page_size,
             args.max_pages,
             include_extended=ext_on,
             deep_probe=deep_on,
             probe_top=max(0, int(args.probe_top)),
+            include_subsidiaries=bool(args.include_subsidiaries),
         )
 
     payload = prepare_draft(payload)

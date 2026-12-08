@@ -103,17 +103,17 @@ def _pagination_gate(report: Mapping[str, Any]) -> Dict[str, Any]:
     }
 
 
-def _detail_conf(sample_n: int, gate: Mapping[str, Any], *, is_stats: bool = False, is_l4: bool = False) -> Tuple[str, float]:
-    if is_l4:
-        return "高置信(跨源核验)", 1.0
+def _detail_conf(sample_n: int, gate: Mapping[str, Any], *, is_stats: bool = False, is_deep: bool = False) -> Tuple[str, float]:
+    if is_deep:
+        return "高置信(多维核验)", 1.0
     if is_stats:
         return "高置信(全量统计)", 0.95
     trunc = gate.get("truncated") or []
     if sample_n >= 30:
         return f"中置信(样本{sample_n}条)", 0.85
     if trunc and sample_n > 0:
-        lbl, f, t = trunc[0]
-        return f"样本观察({f}/{t}条，建议--max-pages 5)", 0.68
+        _, f, t = trunc[0]
+        return f"样本观察({f}/{t}条，可扩样复核)", 0.68
     if sample_n > 0:
         return f"样本观察(样本{sample_n}条)", 0.72
     return "线索观察(待补采)", 0.60
@@ -157,7 +157,6 @@ def _apply_conclusions(
     if not findings:
         return report
 
-    # Deduplicate by headline prefix and rank by severity * confidence
     seen: set[str] = set()
     uniq: List[Dict[str, Any]] = []
     for item in sorted(findings, key=lambda x: (-float(x.get("score") or 0), x.get("headline", ""))):
@@ -171,7 +170,6 @@ def _apply_conclusions(
     for idx, item in enumerate(top, 1):
         item["rank"] = idx
 
-    # Store structured conclusions under forensics (never affects quality_report section count)
     core = report.setdefault("core_analysis", {})
     fobj = core.get(forensics_key)
     if isinstance(fobj, dict):
@@ -179,13 +177,11 @@ def _apply_conclusions(
     else:
         report["synthesized_conclusions"] = top
 
-    # 1. Wire executive_summary: preserve leading gap lines, then Top 5 ranked conclusions
     existing_exec = list(report.get("executive_summary") or [])
     gap_lines = [str(x) for x in existing_exec if any(str(x).startswith(p) for p in _GAP_PREFIXES)]
     new_exec = gap_lines + [c["summary_line"] for c in top[:5]]
     report["executive_summary"] = list(dict.fromkeys(new_exec))
 
-    # 2. Wire insights: prepend actionable forensic insights + retain protected compliance insights
     old_insights = [x for x in (report.get("insights") or []) if isinstance(x, Mapping)]
     protected: List[Dict[str, Any]] = []
     other_informative: List[Dict[str, Any]] = []
@@ -207,7 +203,6 @@ def _apply_conclusions(
     ]
     report["insights"] = synth_insights + protected + other_informative[:2]
 
-    # 3. Consolidate boundary disclaimer once in caliber.limit
     caliber = report.get("caliber")
     if isinstance(caliber, dict):
         gate = _pagination_gate(report)
@@ -216,7 +211,7 @@ def _apply_conclusions(
             extra_bits.append(consolidated_limit_note)
         if gate["small_truncated"]:
             lbl, f, t = gate["truncated"][0]
-            gate_txt = f"采样边界提示：{lbl}当前仅采集 {f}/{t} 条，明细级规律标注为「样本观察」，如需全量统计请使用 --max-pages 5 或更高预算。"
+            gate_txt = f"采样边界提示：{lbl}当前采集 {f}/{t} 条，明细规律按样本观察解读，可按需扩大分页采样范围复核。"
             if "采样边界提示" not in str(caliber.get("limit") or ""):
                 extra_bits.append(gate_txt)
         if extra_bits:
@@ -225,7 +220,64 @@ def _apply_conclusions(
     return report
 
 
+def _extract_overseas_buyers_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
+    core = report.get("core_analysis") or {}
+    model = core.get("customs_trade") or {}
+    buyers = list(model.get("overseas_buyers") or [])
+    country_dist = list(model.get("buyer_country_dist") or [])
+    contact_sum = dict(model.get("contact_summary") or {})
+    stats = dict(model.get("buyer_stats") or {})
+    gate = _pagination_gate(report)
+    n_buyers = len(buyers)
+    if n_buyers == 0:
+        return []
+
+    out: List[Dict[str, Any]] = []
+    conf, cs = _detail_conf(n_buyers, gate)
+    total_matches = int(stats.get("total_matches") or n_buyers)
+
+    if country_dist:
+        top1 = country_dist[0]
+        cr3_cnt = sum(c["buyer_count"] for c in country_dist[:3])
+        cr3_pct = cr3_cnt / n_buyers * 100.0
+        top_names = "、".join(f"{c['country']}({c['buyer_count']}家/{c['share_pct']})" for c in country_dist[:3])
+        out.append(_mk(
+            "核心发现", conf, cs, "海外采购商国别分布",
+            f"全库匹配 {total_matches:,} 家买方，入库 {n_buyers} 家覆盖 {len(country_dist)} 国，前三市场合计占约 {cr3_pct:.1f}%（{top_names}）",
+            f"第一大目的国为「{top1['country']}」（{top1['buyer_count']} 家，含高频买方 {top1['freq20_count']} 家、样本订单 {top1['orders_sum']} 笔）",
+            "优先围绕前三主力目的国配置外贸开发资源，并针对主要目的港核对海运与清关合规要求",
+        ))
+
+    freq20 = int(stats.get("freq20_count") or 0)
+    med_orders = int(stats.get("median_orders") or 0)
+    tot_usd = float(stats.get("total_usd") or 0.0)
+    usd_txt = f"，已披露采购额合计 ${tot_usd / 1e6:.2f}M" if tot_usd >= 1e6 else (f"，已披露采购额合计 ${tot_usd:,.0f}" if tot_usd > 0 else "")
+    top_buyer = buyers[0]
+    out.append(_mk(
+        "核心发现", conf, cs, "采购频次与大买家分层",
+        f"样本中高频稳定买方(≥20单)达 {freq20} 家（占比约 {freq20 / n_buyers * 100:.1f}%），中位订单 {med_orders} 笔{usd_txt}",
+        f"头部买方「{top_buyer['buyer_name']}」（{top_buyer['country']}）历史订单 {top_buyer['order_count']} 笔，最近交易 {top_buyer['latest_date']}",
+        "按历史订单频次与最近交易时间排序，优先重点跟进近 12 个月仍有活跃提单的稳定复购买方",
+    ))
+
+    any_c = int(contact_sum.get("with_any") or 0)
+    with_p = int(contact_sum.get("with_phone") or 0)
+    with_e = int(contact_sum.get("with_email") or 0)
+    c_rate = any_c / n_buyers * 100.0
+    out.append(_mk(
+        "高关注" if c_rate >= 60 else "中关注", conf, cs, "联系方式可触达评估",
+        f"名录中含可触达联系方式买方 {any_c}/{n_buyers} 家（约 {c_rate:.1f}%），其中含电话 {with_p} 家、含邮箱 {with_e} 家",
+        f"电话+邮箱双触达买方 {int(contact_sum.get('with_both') or 0)} 家，暂无联系方式标识 {int(contact_sum.get('without_contact') or 0)} 家",
+        "优先导出含电话/邮箱标识的高频采购商开展首轮精准破冰，其余头部买方结合官网与社媒补充寻源",
+    ))
+    return out
+
+
 def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
+    subj = report.get("subject") or {}
+    if subj.get("mode") == "overseas_buyers":
+        return _extract_overseas_buyers_findings(report)
+
     core = report.get("core_analysis") or {}
     f = core.get("customs_forensics") or {}
     fk = f.get("summary_kpis") or {}
@@ -233,11 +285,11 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
     out: List[Dict[str, Any]] = []
 
     deps = list(f.get("dependency_analysis") or [])
-    for d in deps[:2]:
+    for d in deps[:3]:
         conf, cs = _detail_conf(0, gate, is_stats=True)
         out.append(_mk(
-            "中关注" if any(k in str(d.get("risk_level") or "") for k in ("高", "较集中")) else "核心发现",
-            conf, cs, f"L3{d.get('dimension') or '外贸结构依赖'}",
+            "中关注" if any(k in str(d.get("risk_level") or "") for k in ("高", "较集中", "子公司承担主力")) else "核心发现",
+            conf, cs, str(d.get("dimension") or "外贸结构依赖"),
             f"{d.get('dimension', '依赖度')}：{d.get('metric_value') or '-'}（{d.get('risk_level', '-')}）",
             str(d.get("note") or "-"),
             "评估单一目的国关税壁垒与核心 HS 品类周期波动对出口订单的敏感性，分散区域与品类风险",
@@ -248,28 +300,41 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
         conf, cs = _detail_conf(len(infl), gate, is_stats=True)
         p0 = infl[0]
         out.append(_mk(
-            "核心发现", conf, cs, "L3出口年度拐点趋势",
+            "核心发现", conf, cs, "出口年度拐点趋势",
             f"{p0.get('period', '最新期')}：{p0.get('change_text', '-')}（另识别多次复购买方 {fk.get('repeat_buyer_count', 0)} 家）",
             str(p0.get("note") or "已自动区分完整年度与当前未完整年度(YTD)"),
             "结合海外认证清单与外贸团队招聘节奏研判海外市场扩张持续性",
         ))
 
+    sub_checked = list(f.get("subsidiary_trade_summary") or [])
+    active_subs = [s for s in sub_checked if s.get("has_trade_data")]
+    if active_subs:
+        conf, cs = _detail_conf(len(active_subs), gate, is_deep=True)
+        top_s = active_subs[0]
+        out.append(_mk(
+            "高关注" if not (core.get("export_trends") or []) else "核心发现",
+            conf, cs, "集团外贸子公司分列核查",
+            f"核查 {len(sub_checked)} 家核心外贸/供应链子公司，其中 {len(active_subs)} 家存在独立报关记录（代表：{top_s.get('name')}，已获取 {top_s.get('export_orders_sum', 0)} 单 / {top_s.get('region_count', 0)} 国）",
+            "母公司本级与核心外贸子公司补充明细已严格按「所属主体」分列展示，不作未去重直接加总",
+            "评估集团真实出海体量时对照母公司与外贸子公司分列台账，并核实是否存在内部转口或代理报关安排",
+        ))
+
     tsubs = list(f.get("trading_subsidiaries") or [])
     eps = list(f.get("entity_probes") or [])
     if eps or tsubs:
-        conf, cs = _detail_conf(len(eps), gate, is_l4=True)
+        conf, cs = _detail_conf(len(eps), gate, is_deep=True)
         sub_txt = f"（代表：{tsubs[0].get('name')}）" if tsubs else ""
         out.append(_mk(
-            "核心发现", conf, cs, "L4外贸关联子公司与合规穿透",
-            f"穿透 {len(eps)} 家关联主体，识别 {len(tsubs)} 家外贸/供应链关联子公司{sub_txt}，合规预警 {fk.get('compliance_alerts', 0)} 项",
-            "跨 enterprise 与 risk 核查出口主体信用及贸易合规底座",
-            "核验集团出口订单是否通过贸易/供应链子公司报关，避免漏计集团真实外贸规模",
+            "核心发现", conf, cs, "外贸关联主体合规核查",
+            f"核查 {len(eps)} 家关联主体，识别 {len(tsubs)} 家外贸/供应链关联子公司{sub_txt}，合规预警 {fk.get('compliance_alerts', 0)} 项",
+            "结合对外投资、行政处罚与经营异常公开记录核查出口主体信用底座",
+            "核验集团出口订单是否通过贸易/供应链子公司报关，避免漏判集团外贸主阵地及合规风险",
         ))
     return out
 
 
 def synthesize_customs_conclusions(report: Dict[str, Any]) -> Dict[str, Any]:
-    """Synthesize top ranked, numbered, confidence-tagged, actionable conclusions from L3+L4 forensics."""
+    """Synthesize top ranked, numbered, confidence-tagged, actionable conclusions."""
     if not isinstance(report, dict) or _is_blocked_or_empty(report):
         return report
     findings = _extract_findings(report)
@@ -279,5 +344,5 @@ def synthesize_customs_conclusions(report: Dict[str, Any]) -> Dict[str, Any]:
         report,
         "customs_forensics",
         findings,
-        consolidated_limit_note="所有口径局限与样本边界已统一收口至本附录，结论严格基于已返回客观数据与标注置信度。",
+        consolidated_limit_note="所有口径局限与样本边界已统一收口至本附录，结论严格基于已获取客观数据与标注置信度。",
     )

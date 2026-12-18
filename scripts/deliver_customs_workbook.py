@@ -11,7 +11,7 @@ import openpyxl
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
-from customs_trade_model import build_customs_trade_model
+from customs_trade_model import build_customs_trade_model, format_source_ratio
 
 
 _NAVY_FILL = PatternFill("solid", fgColor="FF0B3768")
@@ -51,7 +51,7 @@ def _banner(ws, max_col: int, title: str, subtitle: str) -> int:
     return 4
 
 
-def _table(ws, start_row: int, headers: Sequence[str], rows: Sequence[Sequence[Any]], widths: Sequence[float], *, wrap_cols: set[int] | None = None, center_cols: set[int] | None = None, empty_msg: str = "当前未返回该维度明细记录。") -> int:
+def _table(ws, start_row: int, headers: Sequence[str], rows: Sequence[Sequence[Any]], widths: Sequence[float], *, wrap_cols: set[int] | None = None, center_cols: set[int] | None = None, empty_msg: str = "本次查阅未取得明细。") -> int:
     wrap_cols = wrap_cols or set()
     center_cols = center_cols or set()
     ws.row_dimensions[start_row].height = 26
@@ -89,6 +89,40 @@ def _table(ws, start_row: int, headers: Sequence[str], rows: Sequence[Sequence[A
     return cur + 1
 
 
+def _trade_record_note(value: Any) -> Any:
+    if not isinstance(value, str):
+        return value
+    replacements = {
+        "出口/进口金额按已获取年度汇总展示，可能含当年未完整年度(YTD)，不保证序列连续且不等于海关全量统计。": "金额汇总采用本次查阅取得的年度记录，可能含当年尚未结束时披露的数据。未取得记录的年份留空。",
+        "当年未完整年度(YTD)": "当年截至最近一次披露",
+        "当年未完整年度（YTD）": "当年截至最近一次披露",
+        "当年当年截至最近一次披露": "当年截至最近一次披露",
+        "母公司本级美元合计，不等同海关全量": "母公司本次查阅到的年度出口额合计，以美元计。",
+        "地区数量仅说明上游产品返回的订单地区计数，不能单独评价市场多元化程度或经营稳健性。": "地区数量按本次查阅的出口订单统计。评价市场集中度还需核对各地区的订单或金额占比。",
+        "本次海外采购商开发检索命中总计": "本次查询匹配",
+        "核查海关/外贸原始明细": "已查阅外贸记录",
+        "清洗后有效": "核对后保留",
+        "标注年份/负值异常": "年份或负数金额待核对的有",
+        "全量涉足国家与目的港完整保留在开发名录明细中": "其他关联国家和目的港均列在名录明细中",
+        "已返回年度": "有公开记录",
+
+        "未完整年度(YTD)": "当年截至最近一次披露",
+        "未完整年度（YTD）": "当年截至最近一次披露",
+        "当前响应": "本次查阅的",
+        "已获行政处罚": "公开行政处罚",
+        "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）": "在已查阅的当前及历史公开记录中未见异常或诉讼。",
+        "当前及历史清洁": "已查阅记录未见异常",
+        "相邻完整年度实采对比": "按相邻两个完整年度的已披露数值计算。",
+        "已自动排除当前未完整年度": "只比较完整年度。",
+        "未披露目的国聚合桶已隔离": "未披露目的国的合计记录单列",
+        "不作未去重直接加总": "按所属企业分别统计",
+        "（未插值补齐）": "",
+    }
+    for original, edited in replacements.items():
+        value = value.replace(original, edited)
+    return value
+
+
 def _build_overseas_buyers_workbook(payload: Mapping[str, Any], model: Mapping[str, Any], output_path: pathlib.Path) -> pathlib.Path:
     ds = payload.get("data_source") or {}
     hygiene = ds.get("data_hygiene") if isinstance(ds.get("data_hygiene"), Mapping) else {}
@@ -105,13 +139,16 @@ def _build_overseas_buyers_workbook(payload: Mapping[str, Any], model: Mapping[s
     ws1.title = "海外采购商开发总览"
     sub1 = f"生成时间：{model['generated_at']} | 金额单位：美元（仅汇总样本已披露金额）"
     if hygiene.get("summary_text"):
-        sub1 += f" | 首步核查：{hygiene['summary_text']}"
+        sub1 += f" ｜ {_trade_record_note(hygiene['summary_text'])}"
     r = _banner(ws1, 3, f"{model['subject_name']} · 海外采购商开发总览", sub1)
-    ws1.cell(r, 1, "一、开发检索核心指标").font = _SEC_FONT
+    ws1.cell(r, 1, "一、采购商查询概况").font = _SEC_FONT
     r = _table(
         ws1, r + 1,
         ["指标名称", "当前值", "口径说明"],
-        [[k["label"], k["value"], k["hint"]] for k in (model.get("kpis") or [])],
+        [
+            ["有联系方式的采购商" if k["label"] in ("可触达联系方式", "有联系方式联系方式") else k["label"], k["value"], k["hint"]]
+            for k in (model.get("kpis") or [])
+        ],
         [28, 28, 56],
         wrap_cols={2, 3},
     )
@@ -125,18 +162,18 @@ def _build_overseas_buyers_workbook(payload: Mapping[str, Any], model: Mapping[s
             center_cols={2, 3},
         )
     if contact_sum:
-        ws1.cell(r, 1, "三、联系方式可触达覆盖概况").font = _SEC_FONT
+        ws1.cell(r, 1, "三、联系方式披露情况").font = _SEC_FONT
         c_rows = [[x["label"], x["count"], f"{x['count'] / max(1, len(buyers)) * 100:.1f}%"] for x in (contact_sum.get("breakdown") or [])]
         r = _table(ws1, r + 1, ["联系方式类型", "买方家数", "样本占比"], c_rows, [28, 18, 22], center_cols={2, 3})
-    ws1.cell(r, 1, "四、口径边界与开发研判要点").font = _SEC_FONT
-    disc_rows = [["口径边界", d, "严格保留样本覆盖边界"] for d in (model.get("disclosures") or [])]
-    ins_rows = [[i.get("feature", "-"), i.get("evidence", "-"), i.get("interpretation", "-")] for i in (model.get("insights") or [])]
-    _table(ws1, r + 1, ["维度", "客观事实依据", "外贸开发建议"], disc_rows + ins_rows, [24, 48, 48], wrap_cols={2, 3})
+    ws1.cell(r, 1, "四、统计范围和采购商核查建议").font = _SEC_FONT
+    disc_rows = [["统计范围", _trade_record_note(str(d)), None] for d in (model.get("disclosures") or [])]
+    ins_rows = [[i.get("feature", "-"), _trade_record_note(i.get("evidence", "-")), _trade_record_note(i.get("interpretation", "-"))] for i in (model.get("insights") or [])]
+    _table(ws1, r + 1, ["事项", "公开记录及说明", "跟进建议"], disc_rows + ins_rows, [24, 48, 48], wrap_cols={2, 3})
     ws1.freeze_panes = "A6"
 
     # Sheet 2: 海外采购商开发名录
     ws2 = wb.create_sheet("海外采购商开发名录")
-    r2 = _banner(ws2, 11, f"{model['subject_name']} · 海外采购商开发名录", f"共入库 {len(buyers)} 家买方，按历史订单频次与采购额降序排列")
+    r2 = _banner(ws2, 11, f"{model['subject_name']} · 海外采购商开发名录", f"本表列出 {len(buyers)} 家采购商，按历史订单数和已披露采购额排序。")
     b_rows = [
         [
             idx + 1,
@@ -155,7 +192,7 @@ def _build_overseas_buyers_workbook(payload: Mapping[str, Any], model: Mapping[s
     ]
     _table(
         ws2, r2,
-        ["序号", "采购商名称", "所在国家/地区", "主要目的港", "历史订单数", "披露采购额(美元)", "活跃排位", "联系电话", "联系邮箱", "最近交易日期", "关联HS与采购商品"],
+        ["序号", "采购商名称", "所在国家/地区", "主要目的港", "历史订单数", "披露采购额(美元)", "采购活跃度", "联系电话", "联系邮箱", "最近交易日期", "关联HS与采购商品"],
         b_rows,
         [8, 34, 16, 24, 13, 18, 12, 10, 10, 14, 46],
         wrap_cols={2, 4, 11},
@@ -176,13 +213,13 @@ def _build_overseas_buyers_workbook(payload: Mapping[str, Any], model: Mapping[s
         ],
         [20, 14, 14, 18, 16, 16, 20],
         center_cols={2, 3, 4, 5},
-        empty_msg="当前未汇总到目的国分布数据。",
+        empty_msg="本次查阅未取得目的国分布。",
     )
     ws3.freeze_panes = "A5"
 
     # Sheet 4: 关联HS编码分布
     ws4 = wb.create_sheet("关联HS编码分布")
-    r4 = _banner(ws4, 3, f"{model['subject_name']} · 采购商共现 HS 编码 TOP12", "统计目标采购商历史提单中共现频率最高的 6 位 HS 编码前缀")
+    r4 = _banner(ws4, 3, f"{model['subject_name']} · 采购商关联商品编码（前 12 项）", "按关联采购商家数统计历史提单中的六位 HS 编码。")
     _table(
         ws4, r4,
         ["HS 编码前缀", "覆盖采购商家数", "覆盖买方占比"],
@@ -232,9 +269,9 @@ def build_customs_workbook(payload: Mapping[str, Any], output_path: str | pathli
     # Sheet 1: 外贸趋势总览
     ws1 = wb.active
     ws1.title = "外贸趋势总览"
-    sub1 = f"生成时间：{model['generated_at']} | 金额单位：美元（仅已获取年度，不等同海关全量）"
+    sub1 = f"生成时间：{model['generated_at']} | 金额以美元计，只汇总已取得记录的年度。"
     if hygiene.get("summary_text"):
-        sub1 += f" | 首步核查：{hygiene['summary_text']}"
+        sub1 += f" ｜ {_trade_record_note(hygiene['summary_text'])}"
     r = _banner(ws1, 3, f"{model['subject_name']} · 外贸进出口与海外合规总览", sub1)
     ws1.cell(r, 1, "一、外贸关键指标").font = _SEC_FONT
     kpi_rows = []
@@ -243,48 +280,48 @@ def build_customs_workbook(payload: Mapping[str, Any], output_path: str | pathli
         if not extended_enabled and "海外买家" in lbl:
             lbl = "纳入出口目的国"
             val = f"{len(model['regions'])} 国"
-            hint = "当前响应出口目的国样本数"
-        kpi_rows.append([lbl, val, hint])
+            hint = "本次查阅记录涉及的出口目的国数"
+        kpi_rows.append([lbl, val, _trade_record_note(hint)])
     if forensics:
         kpi_rows.append([
-            "市场与 HS 品类 CR3 依赖度",
+            "出口目的国及商品的前三项占比",
             f"市场 {fkpis.get('market_cr3_text', '-')} ｜ HS {fkpis.get('hs_cr3_text', '-')}",
-            "已剥离“其他/未分类”桶并排除 YTD 同比失真",
+            "商品占比按已识别的 HS 编码计算，年度同比采用完整年度。",
         ])
     if deep_probe_enabled and forensics:
         kpi_rows.append([
-            "外贸主体与贸易子公司合规核查",
-            f"已核查 {fkpis.get('probed_entities', 0)} 家（风险提示 {fkpis.get('compliance_alerts', 0)} 家）",
-            "详见外贸合规与关联主体核查工作表",
+            "贸易相关企业的合规记录",
+            f"已核查 {fkpis.get('probed_entities', 0)} 家（当前/近12月 {fkpis.get('current_compliance_alerts', 0)} 项 ｜ 历史已结 {fkpis.get('historical_compliance_records', 0)} 项）",
+            _trade_record_note(str(fkpis.get("risk_dual_verdict", "详见「外贸合规与关联主体核查」工作表"))),
         ])
     r = _table(ws1, r + 1, ["指标名称", "当前值", "口径提示"], kpi_rows, [28, 28, 52], wrap_cols={2, 3})
 
     if forensics.get("dependency_analysis"):
-        ws1.cell(r, 1, "二、市场与品类依赖度及贸易结构核查").font = _SEC_FONT
-        dep_rows = [[x["dimension"], x["metric_value"], f"[{x['risk_level']}] {x['note']}"] for x in (forensics.get("dependency_analysis") or [])]
-        r = _table(ws1, r + 1, ["分析维度", "结构指标", "风险研判与口径"], dep_rows, [26, 42, 46], wrap_cols={2, 3})
+        ws1.cell(r, 1, "二、出口市场及商品集中度").font = _SEC_FONT
+        dep_rows = [[x["dimension"], x["metric_value"], _trade_record_note(str(x["note"]))] for x in (forensics.get("dependency_analysis") or [])]
+        r = _table(ws1, r + 1, ["分析维度", "结构指标", "风险事项及统计范围"], dep_rows, [26, 42, 46], wrap_cols={2, 3})
 
     if forensics.get("inflection_points"):
-        ws1.cell(r, 1, "三、相邻完整年度拐点识别（排除 YTD 与缺年）").font = _SEC_FONT
-        inf_rows = [[x["period"], x["change_text"], x["note"]] for x in (forensics.get("inflection_points") or [])]
+        ws1.cell(r, 1, "三、相邻完整年度的贸易变化").font = _SEC_FONT
+        inf_rows = [[x["period"], x["change_text"], _trade_record_note(str(x["note"]))] for x in (forensics.get("inflection_points") or [])]
         r = _table(ws1, r + 1, ["周期/拐点", "变化事实", "口径说明"], inf_rows, [24, 42, 46], wrap_cols={2, 3})
 
-    ws1.cell(r, 1, "边界披露与研判要点").font = _SEC_FONT
-    disc_rows = [["边界提示", d, "严格保留缺年、YTD 及分主体口径"] for d in model["disclosures"]]
-    ins_rows = [[i.get("feature", "-"), i.get("evidence", "-"), i.get("interpretation", "-")] for i in model["insights"]]
-    _table(ws1, r + 1, ["维度", "证据事实", "风控/外贸解读"], disc_rows + ins_rows, [22, 46, 48], wrap_cols={2, 3})
+    ws1.cell(r, 1, "统计范围及注意事项").font = _SEC_FONT
+    disc_rows = [["统计范围", _trade_record_note(str(d)), None] for d in model["disclosures"]]
+    ins_rows = [[i.get("feature", "-"), _trade_record_note(i.get("evidence", "-")), _trade_record_note(i.get("interpretation", "-"))] for i in model["insights"]]
+    _table(ws1, r + 1, ["事项", "公开记录及说明", "解读"], disc_rows + ins_rows, [22, 46, 48], wrap_cols={2, 3})
     ws1.freeze_panes = "A6"
 
     # Sheet 2: 出口与进口年度对比 (with 所属主体 column when subsidiaries present)
     ws2 = wb.create_sheet("出口与进口年度对比" if extended_enabled else "出口年度序列趋势")
     if extended_enabled:
-        r2 = _banner(ws2, 7, f"{model['subject_name']} · 出口与进口年度序列对比", "缺年保留空白不插值；当前年度标注 YTD 未完整年度；母公司与子公司分列不盲目加总")
+        r2 = _banner(ws2, 7, f"{model['subject_name']} · 出口与进口年度序列对比", "缺少记录的年份留空。当年仅统计已披露月份；母公司与子公司分列。")
         ws2.cell(r2, 1, "母公司本级年度进出口序列").font = _SEC_FONT
         r2 = _table(
             ws2,
             r2 + 1,
             ["所属主体", "年份", "年度口径说明", "出口金额(美元)", "出口订单数", "进口金额(美元)", "进口订单数"],
-            [["母公司本级", y["year"], y["note"], y["export_usd"], y["export_orders"], y["import_usd"], y["import_orders"]] for y in model["yearly_trade"]],
+            [["母公司本级", y["year"], _trade_record_note(y["note"]), y["export_usd"], y["export_orders"], y["import_usd"], y["import_orders"]] for y in model["yearly_trade"]],
             [18, 12, 22, 18, 14, 18, 14],
             center_cols={1, 2, 3},
             empty_msg="母公司本级当前未返回出口或进口年度趋势记录。",
@@ -296,18 +333,18 @@ def build_customs_workbook(payload: Mapping[str, Any], output_path: str | pathli
             ws2,
             r2 + 1,
             ["所属主体", "年份", "年度口径说明", "出口金额(美元)", "出口订单数"],
-            [["母公司本级", y["year"], y["note"], y["export_usd"], y["export_orders"]] for y in model["yearly_trade"]],
+            [["母公司本级", y["year"], _trade_record_note(y["note"]), y["export_usd"], y["export_orders"]] for y in model["yearly_trade"]],
             [18, 14, 24, 22, 18],
             center_cols={1, 2, 3},
             empty_msg="母公司本级当前未返回出口年度趋势记录。",
         )
     sub_trends = list(sub_trade.get("subsidiary_export_trends") or [])
     if sub_trends:
-        ws2.cell(r2, 1, "核心外贸子公司补充明细 · 年度出口趋势（与母公司本级分列，不作未去重直接加总）").font = _SEC_FONT
+        ws2.cell(r2, 1, "核心外贸子公司补充明细 · 年度出口趋势（与母公司记录分列）").font = _SEC_FONT
         _table(
             ws2, r2 + 1,
             ["所属主体", "主体层级", "持股比例", "年份", "出口金额(美元)", "订单数量"],
-            [[x.get("所属主体"), x.get("主体层级"), x.get("持股比例"), x.get("年份"), x.get("出口金额(美元)"), x.get("订单数量")] for x in sub_trends],
+            [[x.get("所属主体"), x.get("主体层级"), format_source_ratio(x.get("持股比例")), x.get("年份"), x.get("出口金额(美元)"), x.get("订单数量")] for x in sub_trends],
             [32, 22, 12, 12, 18, 14],
             wrap_cols={1},
             center_cols={2, 3, 4},
@@ -316,7 +353,7 @@ def build_customs_workbook(payload: Mapping[str, Any], output_path: str | pathli
 
     # Sheet 3: HS编码与品类结构
     ws3 = wb.create_sheet("HS编码与品类结构")
-    r3 = _banner(ws3, 4, f"{model['subject_name']} · HS 编码结构（可识别编码 vs 未分类桶）", "将具体 HS 编码与“其他/未分类”桶分开列示，避免误作单一品类")
+    r3 = _banner(ws3, 4, f"{model['subject_name']} · 商品编码及未分类记录", "具体商品编码与「其他或未分类」记录分列。")
     ws3.cell(r3, 1, "已识别具体 HS 商品编码").font = _SEC_FONT
     r3 = _table(
         ws3,
@@ -357,11 +394,11 @@ def build_customs_workbook(payload: Mapping[str, Any], output_path: str | pathli
     )
     sub_regions = list(sub_trade.get("subsidiary_order_regions") or [])
     if sub_regions:
-        ws4.cell(r4, 1, "核心外贸子公司补充明细 · 出口目的国分布（与母公司分列，不作未去重直接加总）").font = _SEC_FONT
+        ws4.cell(r4, 1, "核心外贸子公司补充明细 · 出口目的国分布（与母公司分列）").font = _SEC_FONT
         r4 = _table(
             ws4, r4 + 1,
             ["所属主体", "主体层级", "持股比例", "国家/地区", "订单数", "金额(美元)", "净重(千克)"],
-            [[x.get("所属主体"), x.get("主体层级"), x.get("持股比例"), x.get("国家/地区"), x.get("订单数"), x.get("金额(美元)"), x.get("净重(千克)")] for x in sub_regions],
+            [[x.get("所属主体"), x.get("主体层级"), format_source_ratio(x.get("持股比例")), x.get("国家/地区"), x.get("订单数"), x.get("金额(美元)"), x.get("净重(千克)")] for x in sub_regions],
             [32, 22, 12, 18, 12, 18, 16],
             wrap_cols={1},
             center_cols={2, 3},
@@ -377,7 +414,7 @@ def build_customs_workbook(payload: Mapping[str, Any], output_path: str | pathli
                 [22, 14, 14, 42, 10, 10, 10],
                 wrap_cols={4},
             )
-        ws4.cell(r4, 1, "海外采购商线索（基于主营/热门 HS 编码扩展检索）").font = _SEC_FONT
+        ws4.cell(r4, 1, "海外采购商线索（按主营商品及常见 HS 编码查询）").font = _SEC_FONT
         _table(
             ws4,
             r4 + 1,
@@ -391,7 +428,7 @@ def build_customs_workbook(payload: Mapping[str, Any], output_path: str | pathli
 
     # Sheet 5: 海外认证与外贸团队
     ws5 = wb.create_sheet("海外认证与外贸团队")
-    r5 = _banner(ws5, 4, f"{model['subject_name']} · 海外认证与外贸招聘画像", f"海外认证 {len(model['certs'])} 项 | 外贸团队字段 {len(model['recruitment_kv'])} 项")
+    r5 = _banner(ws5, 4, f"{model['subject_name']} · 海外认证与外贸招聘", f"海外认证 {len(model['certs'])} 项 | 招聘信息项 {len(model['recruitment_kv'])} 项")
     ws5.cell(r5, 1, "海外合规认证清单").font = _SEC_FONT
     r5 = _table(
         ws5,
@@ -403,15 +440,15 @@ def build_customs_workbook(payload: Mapping[str, Any], output_path: str | pathli
         center_cols={1},
         empty_msg="当前未返回海外产品认证记录。",
     )
-    ws5.cell(r5, 1, "外贸招聘团队画像（职能线索，不等同独立电商证实）").font = _SEC_FONT
+    ws5.cell(r5, 1, "外贸招聘岗位及职能").font = _SEC_FONT
     _table(
         ws5,
         r5 + 1,
-        ["画像维度", "字段值"],
+        ["招聘信息", "字段值"],
         [[kv["label"], kv["value"]] for kv in model["recruitment_kv"]],
         [24, 72],
         wrap_cols={2},
-        empty_msg="当前未返回外贸招聘画像数据。",
+        empty_msg="本次查阅未取得相关招聘记录。",
     )
     ws5.freeze_panes = "A5"
 
@@ -420,8 +457,8 @@ def build_customs_workbook(payload: Mapping[str, Any], output_path: str | pathli
         ws_sub = wb.create_sheet("外贸子公司分列核查")
         rs = _banner(
             ws_sub, 8,
-            f"{model['subject_name']} · 核心外贸/供应链子公司分列核查台账",
-            "母公司本级与核心外贸子公司补充明细严格分列展示，不作未去重直接加总。",
+            f"{model['subject_name']} · 外贸及供应链子公司的贸易记录",
+            "母公司与子公司的数据可能涉及同一业务，本表按主体分别列出记录。",
         )
         parent_usd = sum(float(r.get("amount_usd") or 0) for r in (model.get("export_trends") or []))
         parent_orders = sum(int(r.get("orders") or 0) for r in (model.get("export_trends") or []))
@@ -434,7 +471,7 @@ def build_customs_workbook(payload: Mapping[str, Any], output_path: str | pathli
         ]]
         for s in sub_checked:
             comp_rows.append([
-                s["name"], "核心外贸子公司补充明细", s.get("ratio", "-"),
+                s["name"], "核心外贸子公司补充明细", format_source_ratio(s.get("ratio", "-")),
                 s.get("export_years", 0), s.get("export_usd_display", "-"), s.get("export_orders_sum", 0),
                 s.get("region_count", 0), s.get("top_countries", "-"),
             ])
@@ -453,30 +490,31 @@ def build_customs_workbook(payload: Mapping[str, Any], output_path: str | pathli
         ws6 = wb.create_sheet("外贸合规与关联主体核查")
         r6 = _banner(
             ws6, 7,
-            f"{model['subject_name']} · 外贸主体及进出口关联子公司合规核查",
-            "穿透对外投资与行政处罚/经营异常记录，核验贸易实体合规状态。",
+            f"{model['subject_name']} · 贸易相关企业的合规记录",
+            "当前在列及近12个月新增记录与较早或已移出的记录分列。",
         )
         e_probes = list(forensics.get("entity_probes") or [])
         if e_probes:
             ep_rows = [
                 [
-                    x.get("name"), x.get("role"), x.get("ratio"),
-                    f"{x.get('risk_score', '-')} / {x.get('risk_level', '-')}",
-                    x.get("penalty_count", 0), x.get("anomaly_count", 0),
+                    x.get("name"), x.get("role"), format_source_ratio(x.get("ratio")),
+                    x.get("compliance_tier") or x.get("risk_level") or "当前及历史清洁",
+                    f"{x.get('current_alert_count', 0)}（罚{x.get('current_penalty_count', 0)}/异{x.get('current_anomaly_count', 0)}）",
+                    f"{x.get('historical_record_count', 0)}（罚{x.get('historical_penalty_count', 0)}/异{x.get('historical_anomaly_count', 0)}）",
                     x.get("compliance_flags"),
                 ]
                 for x in e_probes
             ]
             _table(
                 ws6, r6,
-                ["核查主体", "角色定位", "持股比例", "风险评分/等级", "行政处罚", "经营异常", "外贸合规排查提示"],
+                ["核查主体", "角色定位", "持股比例", "核查结果", "当前/近12月风险", "历史已结记录", "外贸合规排查提示"],
                 ep_rows,
-                [30, 18, 12, 16, 12, 12, 38],
+                [30, 18, 12, 20, 16, 16, 40],
                 wrap_cols={1, 7},
                 center_cols={2, 3, 4, 5, 6},
             )
         else:
-            ws6.cell(r6, 1, f"已执行工商与风控深度核查（核查 {fkpis.get('probed_entities', 0)} 家主体），暂未检出行政处罚或经营异常记录。").font = _MUTED_FONT
+            ws6.cell(r6, 1, f"已执行工商与合规时效核查（核查 {fkpis.get('probed_entities', 0)} 家主体），当前及历史均未检出行政处罚或经营异常记录。").font = _MUTED_FONT
         ws6.freeze_panes = "A5"
 
     out.parent.mkdir(parents=True, exist_ok=True)

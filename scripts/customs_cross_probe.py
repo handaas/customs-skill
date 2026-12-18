@@ -12,6 +12,8 @@ import pathlib
 import sys
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
+from mcp_server_wrapper import local_stdio_env
+
 
 # 单 MCP 闭环配置：生产环境严格仅连接当前 Skill 专属 MCP 服务（customs-mcp-server）；
 # 仅在研发测试阶段显式设置 HANDAAS_ALLOW_EXPERIMENTAL_CROSS_MCP=1 时才允许跨源实验探查。
@@ -88,13 +90,8 @@ def _get_connection(domain: str = "own") -> Optional[Dict[str, str]]:
     return _get_experimental_connection(domain)
 
 
-def _resolve_wrapper_path() -> Optional[pathlib.Path]:
-    here = pathlib.Path(__file__).resolve()
-    for base in (here.parents[1], here.parents[2] if len(here.parents) > 2 else here.parents[1]):
-        cand = base / "assets" / "mcp_server_wrapper.py"
-        if cand.is_file():
-            return cand
-    return None
+def _resolve_wrapper_path() -> pathlib.Path:
+    return pathlib.Path(__file__).resolve().parent / "mcp_server_wrapper.py"
 
 def _sys_exec() -> str:
     py = os.environ.get("HANDAAS_MCP_PYTHON", "").strip()
@@ -165,7 +162,7 @@ def _first_list(raw: Any) -> List[Dict[str, Any]]:
     if isinstance(obj, list):
         return [x for x in obj if isinstance(x, dict)]
     if isinstance(obj, dict):
-        for k in ("resultList", "investList", "items", "list", "rows", "records", "data"):
+        for k in ("punishmentList", "anomalyList", "resultList", "investList", "items", "list", "rows", "records", "data"):
             v = obj.get(k)
             if isinstance(v, list):
                 return [x for x in v if isinstance(x, dict)]
@@ -175,7 +172,7 @@ def _first_list(raw: Any) -> List[Dict[str, Any]]:
 def _total_of(raw: Any, fallback_len: int) -> int:
     obj = _as_result(raw)
     if isinstance(obj, dict):
-        for k in ("total", "totalCount", "count"):
+        for k in ("punishmentCount", "anomalyCount", "total", "totalCount", "count"):
             iv = _int_val(obj.get(k))
             if iv is not None:
                 return iv
@@ -296,8 +293,10 @@ class _SiblingClient:
                 tok = conn.get("token", "")
                 if tok and "token=" not in conn["url"]:
                     headers["Authorization"] = f"Bearer {tok}"
+                from mcp_client import _make_sse_safe_http_client
+
                 hc = await self._stack.enter_async_context(
-                    httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(60, read=120), follow_redirects=True)
+                    _make_sse_safe_http_client(httpx, headers=headers, timeout=httpx.Timeout(60, read=120), follow_redirects=True)
                 )
                 streams = await self._stack.enter_async_context(streamable_http_client(url=conn["url"], http_client=hc))
                 r, w, *_ = streams
@@ -307,8 +306,8 @@ class _SiblingClient:
                 spath = pathlib.Path(conn["server_path"])
                 cwd = str(spath.resolve().parents[1])
                 wp = _resolve_wrapper_path()
-                wrapper_args = [str(wp), str(spath)] if wp else [str(spath), "stdio"]
-                params = StdioServerParameters(command=_sys_exec(), args=wrapper_args, env=None, cwd=cwd)
+                wrapper_args = [str(wp), str(spath)]
+                params = StdioServerParameters(command=_sys_exec(), args=wrapper_args, env=local_stdio_env(), cwd=cwd)
                 streams = await self._stack.enter_async_context(stdio_client(params))
                 r, w, *_ = streams
             session = await self._stack.enter_async_context(ClientSession(r, w))
@@ -382,57 +381,111 @@ async def _probe_async(enterprise: str, max_entities: int) -> Dict[str, Any]:
 
         probe_queue = [{"name": enterprise, "role": "外贸主主体", "ratio": "100%"}] + sub_targets
 
+        import risk_time_split as _rts
+
         async def _one(t: Dict[str, str]) -> Dict[str, Any]:
             nm = t["name"]
-            sc_res, pen_res, abn_res = await asyncio.gather(
-                cli.call("enterprise-risk", "enterprise_risk_insight_score", {"matchKeyword": nm, "keywordType": "name"}),
+            pen_res, abn_res = await asyncio.gather(
                 cli.call("enterprise-risk", "customs_bigdata_penalties", {"matchKeyword": nm, "keywordType": "name"}),
                 cli.call("enterprise-risk", "customs_bigdata_business_anomalies", {"matchKeyword": nm, "keywordType": "name"}),
             )
-            if _is_err(sc_res) and _is_err(pen_res) and _is_err(abn_res):
-                errors.append(f"{nm}: 风险MCP穿透失败")
+            if _is_err(pen_res) and _is_err(abn_res):
+                errors.append(f"{nm}: 风险核查接口不可用")
 
-            sc = _as_result(sc_res) if not _is_err(sc_res) else {}
             pen_rows = _first_list(pen_res) if not _is_err(pen_res) else []
             abn_rows = _first_list(abn_res) if not _is_err(abn_res) else []
             pen_cnt = _total_of(pen_res, len(pen_rows)) if not _is_err(pen_res) else 0
             abn_cnt = _total_of(abn_res, len(abn_rows)) if not _is_err(abn_res) else 0
 
+            pen_split = _rts.split_records_by_recency(
+                pen_rows, ("punishDecisionDate", "decisionDate", "punishDate", "publishDate")
+            )
+            abn_split = _rts.split_records_by_recency(
+                abn_rows, ("createDate", "putDate"), remove_keys=("removeDate",), status_keys=("removeReason",)
+            )
+            cur_pen = int(pen_split["current_count"])
+            hist_pen = int(pen_split["historical_count"])
+            cur_abn = int(abn_split["current_count"])
+            hist_abn = int(abn_split["historical_count"])
+            cur_tot = cur_pen + cur_abn
+            hist_tot = hist_pen + hist_abn
+
+            tagged_pens = [{**r, "_entity_name": nm, "_entity_role": t["role"]} for r in pen_rows]
+            tagged_abns = [{**r, "_entity_name": nm, "_entity_role": t["role"]} for r in abn_rows]
+
             customs_pen_hits = sum(
                 1 for r in pen_rows
                 if any(k in json.dumps(r, ensure_ascii=False) for k in ("海关", "外汇", "税务", "商检", "口岸", "报关", "走私"))
             )
-            score_v = sc.get("score") if isinstance(sc, dict) else None
-            risk_level = _text(sc.get("riskLevel") or sc.get("grade")) or "-" if isinstance(sc, dict) else "-"
 
             flags: List[str] = []
+            if cur_pen > 0:
+                flags.append(f"近12月行政处罚({cur_pen})")
+            if cur_abn > 0:
+                flags.append(f"当前在列/近12月经营异常({cur_abn})")
             if customs_pen_hits > 0:
-                flags.append(f"海关/外汇/税务类处罚({customs_pen_hits})")
-            elif pen_cnt > 0:
-                flags.append(f"行政处罚({pen_cnt})")
-            if abn_cnt > 0:
-                flags.append(f"经营异常({abn_cnt})")
+                flags.append(f"含海关/税汇相关处罚({customs_pen_hits})")
+            if hist_pen > 0:
+                flags.append(f"历史行政处罚({hist_pen})")
+            if hist_abn > 0:
+                flags.append(f"历史已移出经营异常({hist_abn})")
 
-            has_alert = bool(pen_cnt > 0 or abn_cnt > 0)
+            if cur_tot > 0:
+                tier = "当前/近12月高关注"
+            elif hist_tot > 0:
+                tier = "当前清洁·仅存历史记录"
+            else:
+                tier = "当前及历史清洁"
+
+            has_alert = bool(cur_tot > 0)
+            has_any_record = bool(pen_cnt > 0 or abn_cnt > 0)
             return {
                 "name": nm,
                 "role": t["role"],
                 "ratio": t["ratio"],
-                "risk_score": str(score_v) if score_v is not None else "-",
-                "risk_level": risk_level,
+                "risk_score": "-",
+                "risk_level": tier,
+                "compliance_tier": tier,
                 "penalty_count": pen_cnt,
                 "anomaly_count": abn_cnt,
-                "compliance_flags": "、".join(flags) or "暂未检出行政处罚或经营异常",
+                "current_penalty_count": cur_pen,
+                "historical_penalty_count": hist_pen,
+                "current_anomaly_count": cur_abn,
+                "historical_anomaly_count": hist_abn,
+                "current_alert_count": cur_tot,
+                "historical_record_count": hist_tot,
+                "compliance_flags": "、".join(flags) or "当前及历史均未检出行政处罚或经营异常",
                 "has_alert": has_alert,
+                "has_any_record": has_any_record,
+                "_penalties_raw": tagged_pens,
+                "_anomalies_raw": tagged_abns,
             }
 
         results = await asyncio.gather(*(_one(t) for t in probe_queue[:max_entities]))
 
+    all_penalties: List[Dict[str, Any]] = []
+    all_anomalies: List[Dict[str, Any]] = []
+    clean_results: List[Dict[str, Any]] = []
+    for item in results:
+        all_penalties.extend(item.pop("_penalties_raw", []))
+        all_anomalies.extend(item.pop("_anomalies_raw", []))
+        clean_results.append(item)
+
+    import risk_time_split as _rts
+    dual_track = _rts.analyze_risk_bundle_dual(
+        penalties=all_penalties,
+        anomalies=all_anomalies,
+    )
+
     return {
-        "entity_probes": results,
+        "entity_probes": clean_results,
         "trading_subsidiaries": trading_subs[:10],
-        "probed_count": len(results),
-        "alert_count": sum(1 for x in results if x["has_alert"]),
+        "probed_count": len(clean_results),
+        "alert_count": sum(1 for x in clean_results if x["has_alert"]),
+        "historical_only_count": sum(1 for x in clean_results if (not x["has_alert"]) and x.get("has_any_record")),
+        "penalties_raw": all_penalties,
+        "anomalies_raw": all_anomalies,
+        "risk_dual_track": dual_track,
         "errors": errors[:10],
     }
 

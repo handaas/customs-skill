@@ -265,10 +265,10 @@ def _extract_overseas_buyers_findings(report: Mapping[str, Any]) -> List[Dict[st
     with_e = int(contact_sum.get("with_email") or 0)
     c_rate = any_c / n_buyers * 100.0
     out.append(_mk(
-        "高关注" if c_rate >= 60 else "中关注", conf, cs, "联系方式可触达评估",
-        f"名录中含可触达联系方式买方 {any_c}/{n_buyers} 家（约 {c_rate:.1f}%），其中含电话 {with_p} 家、含邮箱 {with_e} 家",
-        f"电话+邮箱双触达买方 {int(contact_sum.get('with_both') or 0)} 家，暂无联系方式标识 {int(contact_sum.get('without_contact') or 0)} 家",
-        "优先导出含电话/邮箱标识的高频采购商开展首轮精准破冰，其余头部买方结合官网与社媒补充寻源",
+        "高关注" if c_rate >= 60 else "中关注", conf, cs, "联系方式披露评估",
+        f"名录中留有联系方式的买方 {any_c}/{n_buyers} 家（约 {c_rate:.1f}%），其中含电话 {with_p} 家、含邮箱 {with_e} 家",
+        f"留有电话和邮箱买方 {int(contact_sum.get('with_both') or 0)} 家，暂无联系方式标识 {int(contact_sum.get('without_contact') or 0)} 家",
+        "有多次采购记录的企业可先核实采购联系人。联系方式缺失时，可查阅企业官网。",
     ))
     return out
 
@@ -324,11 +324,14 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
     if eps or tsubs:
         conf, cs = _detail_conf(len(eps), gate, is_deep=True)
         sub_txt = f"（代表：{tsubs[0].get('name')}）" if tsubs else ""
+        cur_a = int(fk.get("current_compliance_alerts") or 0)
+        hist_r = int(fk.get("historical_compliance_records") or 0)
+        verdict = str(fk.get("risk_dual_verdict") or "当前及历史均未见公开处罚或经营异常")
         out.append(_mk(
-            "核心发现", conf, cs, "外贸关联主体合规核查",
-            f"核查 {len(eps)} 家关联主体，识别 {len(tsubs)} 家外贸/供应链关联子公司{sub_txt}，合规预警 {fk.get('compliance_alerts', 0)} 项",
-            "结合对外投资、行政处罚与经营异常公开记录核查出口主体信用底座",
-            "核验集团出口订单是否通过贸易/供应链子公司报关，避免漏判集团外贸主阵地及合规风险",
+            "高关注" if cur_a > 0 else "核心发现", conf, cs, "外贸关联主体合规时效核查",
+            f"核查 {len(eps)} 家关联主体，识别 {len(tsubs)} 家外贸/供应链关联子公司{sub_txt}；当前在列/近12月风险 {cur_a} 项，历史已结/已移出 {hist_r} 项",
+            f"时效分层研判：{verdict}（严格区分当前存续风险与12个月前/已移出历史记录）",
+            "优先核验当前存续/近12月异常主体并对照外贸子公司分列台账确认真实报关主体信用底座",
         ))
     return out
 
@@ -344,5 +347,5 @@ def synthesize_customs_conclusions(report: Dict[str, Any]) -> Dict[str, Any]:
         report,
         "customs_forensics",
         findings,
-        consolidated_limit_note="所有口径局限与样本边界已统一收口至本附录，结论严格基于已获取客观数据与标注置信度。",
+        consolidated_limit_note="各项指标的统计范围、资料来源和未披露事项见本附录。",
     )

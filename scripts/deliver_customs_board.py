@@ -61,7 +61,7 @@ def _render_overseas_buyers_board_html(payload: Mapping[str, Any], model: Mappin
     if c_breakdown:
         charts.append(
             _chart_block(
-                "可触达联系方式构成（电话/邮箱覆盖）",
+                "有联系方式联系方式构成（电话/邮箱覆盖）",
                 "pie",
                 {"type": "pie", "donut": True, "data": [{"name": x["label"], "value": int(x["count"])} for x in c_breakdown]},
             )
@@ -125,18 +125,27 @@ def _render_overseas_buyers_board_html(payload: Mapping[str, Any], model: Mappin
         f'<option value="{_esc(c["country"])}">{_esc(c["country"])} ({c["buyer_count"]})</option>'
         for c in country_dist
     )
-    buyer_tr = "".join(
-        f'<tr data-country="{_esc(b["country"])}" data-contact="{_esc(b["contact_label"])}">'
-        f'<td><strong>{_esc(b["buyer_name"])}</strong></td>'
-        f'<td>{_esc(b["country_display"])}</td>'
-        f'<td>{_esc(b["ports_display"])}</td>'
-        f'<td>{_esc(b["trade_count"])}</td>'
-        f'<td>{_esc(b["order_amount_display"])}</td>'
-        f'<td><span class="badge">{_esc(b["contact_label"])}</span></td>'
-        f'<td>{_esc(b["latest_date"])}</td>'
-        f'<td><code>{_esc(b["hs_code"])}</code><div style="font-size:11.5px;color:var(--muted);margin-top:3px;">{_esc(b["product"])}</div></td></tr>'
-        for b in buyers
-    ) or '<tr><td colspan="8" style="color:#64748b;">当前检索条件下暂未匹配到海外采购商记录。</td></tr>'
+    buyer_limit = 25
+    buyer_tr_parts: List[str] = []
+    for idx, b in enumerate(buyers):
+        ec = ' class="row-extra"' if idx >= buyer_limit else ""
+        buyer_tr_parts.append(
+            f'<tr{ec} data-country="{_esc(b["country"])}" data-contact="{_esc(b["contact_label"])}">'
+            f'<td><strong>{_esc(b["buyer_name"])}</strong></td>'
+            f'<td>{_esc(b["country_display"])}</td>'
+            f'<td>{_esc(b["ports_display"])}</td>'
+            f'<td>{_esc(b["trade_count"])}</td>'
+            f'<td>{_esc(b["order_amount_display"])}</td>'
+            f'<td><span class="badge">{_esc(b["contact_label"])}</span></td>'
+            f'<td>{_esc(b["latest_date"])}</td>'
+            f'<td><code>{_esc(b["hs_code"])}</code><div style="font-size:11.5px;color:var(--muted);margin-top:3px;">{_esc(b["product"])}</div></td></tr>'
+        )
+    buyer_tr = "".join(buyer_tr_parts) or '<tr><td colspan="8" style="color:#64748b;">当前检索条件下暂未匹配到海外采购商记录。</td></tr>'
+    buyer_fold_btn = (
+        f'<button class="btn-mini" type="button" data-open="0" data-total="{len(buyers)}" data-limit="{buyer_limit}" '
+        f'onclick="toggleFold(\'buyerBody\',this,\'buyerCnt\')">展开全部 {len(buyers)} 家</button>'
+        if len(buyers) > buyer_limit else ""
+    )
 
     buyers_json = json.dumps({"subject": model.get("subject_name"), "rows": buyers}, ensure_ascii=False).replace("</", "<\\/")
 
@@ -165,10 +174,13 @@ body.theme-dark{{--bg:#0b1220;--card:#111a2e;--ink:#e2e8f0;--muted:#94a3b8;--nav
 body.theme-dark .panel-title{{color:var(--accent);}}
 .chart-canvas{{width:100%;height:280px;}}
 .badge{{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--badge);color:var(--badge-fg);font-size:11.5px;}}
+.btn-mini{{border:1px solid var(--border);background:var(--bg);color:var(--ink);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;}}
+.btn-mini:hover{{background:var(--navy);color:#fff;border-color:var(--navy);}}
+.row-extra{{display:none;}}tr.row-extra[data-expanded="1"],tr.row-extra[data-open="1"]{{display:table-row;}}
 .filter-bar{{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center;}}
 .filter-bar input,.filter-bar select{{padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--ink);font-size:13px;}}
 table{{width:100%;border-collapse:collapse;font-size:12.5px;}}th{{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;}}td{{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top;}}
-@media print{{.actions,.filter-bar{{display:none !important;}}}}
+@media print{{.actions,.filter-bar,.btn-mini{{display:none !important;}}}}
 </style>
 </head>
 <body>
@@ -196,7 +208,10 @@ table{{width:100%;border-collapse:collapse;font-size:12.5px;}}th{{background:var
     </div>
   </div>
   <div class="card">
-    <div class="panel-title">海外采购商开发名录（共 <span id="buyerCnt">{len(buyers)}</span> 家）</div>
+    <div class="panel-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <span>海外采购商开发名录（显示 <span id="buyerCnt">{min(len(buyers), buyer_limit)}</span> / 共 {len(buyers)} 家）</span>
+      {buyer_fold_btn}
+    </div>
     <div class="filter-bar">
       <input id="buyerQ" type="search" placeholder="筛选采购商名称 / 港口 / HS编码 / 商品..." oninput="filterBuyers()">
       <select id="buyerCountrySel" onchange="filterBuyers()">{countries_opt}</select>
@@ -219,15 +234,30 @@ table{{width:100%;border-collapse:collapse;font-size:12.5px;}}th{{background:var
 <script>{vendor_js}</script>
 <script>
 const BUYER_DATA = {buyers_json};
+function toggleFold(bodyId,btn,cntId){{
+  var tb=document.getElementById(bodyId);if(!tb)return;
+  var open=btn.getAttribute('data-open')!=='1';
+  btn.setAttribute('data-open',open?'1':'0');
+  tb.querySelectorAll('tr.row-extra').forEach(function(tr){{
+    tr.setAttribute('data-expanded',open?'1':'0');
+    tr.style.display=open?'table-row':'none';
+  }});
+  btn.textContent=open?('收起至前 '+btn.getAttribute('data-limit')+' 家'):('展开全部 '+btn.getAttribute('data-total')+' 家');
+  var vis=0;tb.querySelectorAll('tr').forEach(function(tr){{if(window.getComputedStyle(tr).display !== 'none')vis++;}});
+  var el=document.getElementById(cntId);if(el)el.textContent=vis;
+}}
 function filterBuyers(){{
   var q=(document.getElementById('buyerQ').value||'').trim().toLowerCase();
   var ct=document.getElementById('buyerCountrySel').value||'';
   var cc=document.getElementById('buyerContactSel').value||'';
+  var filtering=!!(q||ct||cc);
   var vis=0;
   document.querySelectorAll('#buyerBody tr[data-country]').forEach(function(tr){{
     var ok=(!q||tr.textContent.toLowerCase().indexOf(q)>=0)&&(!ct||tr.getAttribute('data-country')===ct)&&(!cc||tr.getAttribute('data-contact')===cc);
-    tr.style.display=ok?'':'none';
-    if(ok)vis++;
+    var foldOk=filtering||tr.getAttribute('data-expanded')==='1'||!tr.classList.contains('row-extra');
+    var show=ok&&foldOk;
+    tr.style.display=show?'table-row':'none';
+    if(show)vis++;
   }});
   var el=document.getElementById('buyerCnt');if(el)el.textContent=vis;
 }}
@@ -293,35 +323,62 @@ def render_customs_board_html(payload: Mapping[str, Any]) -> str:
 
     charts: List[str] = []
     et = list(model.get("export_trends") or [])
+    it = list(model.get("import_trends") or [])
     if et:
         charts.append(
             _chart_block(
-                "母公司本级出口年度趋势（美元；不含缺年插值）",
+                "母公司本级出口年度趋势（百万美元；不含缺年插值）",
                 "line",
                 {
                     "type": "line",
                     "area": True,
+                    "unit": "M",
                     "x": [f"{r['year']}{'(YTD)' if r.get('is_ytd') else ''}" for r in et],
-                    "series": [{"name": "出口金额(美元)", "data": [r["amount_usd"] for r in et]}],
+                    "series": [{"name": "出口额(百万美元)", "data": [round(float(r["amount_usd"]) / 1e6, 2) for r in et]}],
+                },
+            )
+        )
+    if extended_enabled and it and any(float(r.get("import_amount_usd") or 0) > 0 for r in it):
+        charts.append(
+            _chart_block(
+                "母公司本级进口年度趋势（万美元；双向供应链核查）",
+                "bar",
+                {
+                    "type": "bar",
+                    "orient": "v",
+                    "unit": "万$",
+                    "names": [str(r["year"]) for r in it],
+                    "values": [round(float(r.get("import_amount_usd") or 0) / 1e4, 2) for r in it],
                 },
             )
         )
     regs = list(model.get("regions") or [])
-    if regs:
-        top_r = regs[:10][::-1]
-        charts.append(
-            _chart_block(
-                "母公司本级出口目的国样本 TOP10（订单数）",
-                "bar",
-                {"type": "bar", "orient": "h", "names": [r["country"][:16] for r in top_r], "values": [r["orders"] for r in top_r]},
+    valid_regs_chart = [r for r in regs if not str(r.get("country") or "").startswith("未披露目的国") and str(r.get("country") or "-") != "-"]
+    if valid_regs_chart:
+        use_usd_r = any(float(r.get("amount_usd") or 0) > 0 for r in valid_regs_chart)
+        top_r = sorted(valid_regs_chart, key=lambda r: -(float(r.get("amount_usd") or 0) if use_usd_r else int(r.get("orders") or 0)))[:12][::-1]
+        if use_usd_r:
+            charts.append(
+                _chart_block(
+                    f"母公司本级全量出口目的国 TOP{len(top_r)}（百万美元，共 {len(valid_regs_chart)} 国）",
+                    "bar",
+                    {"type": "bar", "orient": "h", "unit": "M", "names": [r["country"][:16] for r in top_r], "values": [round(float(r["amount_usd"]) / 1e6, 2) for r in top_r]},
+                )
             )
-        )
+        else:
+            charts.append(
+                _chart_block(
+                    f"母公司本级出口目的国 TOP{len(top_r)}（订单数，共 {len(valid_regs_chart)} 国）",
+                    "bar",
+                    {"type": "bar", "orient": "h", "names": [r["country"][:16] for r in top_r], "values": [r["orders"] for r in top_r]},
+                )
+            )
     hs = list(model.get("hs_specific") or [])
     if hs:
         top_h = hs[:10][::-1]
         charts.append(
             _chart_block(
-                "具体 HS 编码订单分布（不含未分类桶）",
+                "具体 HS 编码订单分布（不含未分类记录）",
                 "bar",
                 {"type": "bar", "orient": "h", "names": [h["hs_code"][:18] for h in top_h], "values": [h["orders"] for h in top_h]},
             )
@@ -368,10 +425,12 @@ def render_customs_board_html(payload: Mapping[str, Any]) -> str:
             f'<div class="kh">{_esc(hint)}</div></div>'
         )
     if deep_probe_enabled and forensics:
+        cur_a = int(fkpis.get("current_compliance_alerts") or 0)
+        hist_r = int(fkpis.get("historical_compliance_records") or 0)
         kpi_cards.append(
-            f'<div class="kpi"><div class="kl">外贸主体合规核查</div>'
+            f'<div class="kpi"><div class="kl">外贸主体合规时效核查</div>'
             f'<div class="kv">{_esc(fkpis.get("probed_entities", 0))} 家</div>'
-            f'<div class="kh">处罚/异常提示 {_esc(fkpis.get("compliance_alerts", 0))} 家</div></div>'
+            f'<div class="kh">当前/近12月 {cur_a} 项 ｜ 历史已结 {hist_r} 项</div></div>'
         )
     kpi_html = "".join(kpi_cards)
 
@@ -463,34 +522,44 @@ def render_customs_board_html(payload: Mapping[str, Any]) -> str:
             f'{sub_reg_html}</div>'
         )
 
-    # Compliance & Trading Subsidiaries panel
+    # Compliance & Trading Subsidiaries panel (Current vs Historical dual-track)
     compliance_panel = ""
     if deep_probe_enabled and forensics:
         e_probes = list(forensics.get("entity_probes") or [])
         if e_probes:
             ep_tr = "".join(
                 f'<tr><td><strong>{_esc(x.get("name"))}</strong></td><td>{_esc(x.get("role"))} ({_esc(x.get("ratio"))})</td>'
-                f'<td>{_esc(x.get("risk_score"))} / {_esc(x.get("risk_level"))}</td>'
-                f'<td>{_esc(x.get("penalty_count", 0))}</td><td>{_esc(x.get("anomaly_count", 0))}</td>'
+                f'<td><span class="badge">{_esc(x.get("compliance_tier") or x.get("risk_level") or "当前及历史清洁")}</span></td>'
+                f'<td>{_esc(x.get("current_alert_count", 0))}（罚{_esc(x.get("current_penalty_count", 0))}/异{_esc(x.get("current_anomaly_count", 0))}）</td>'
+                f'<td>{_esc(x.get("historical_record_count", 0))}（罚{_esc(x.get("historical_penalty_count", 0))}/异{_esc(x.get("historical_anomaly_count", 0))}）</td>'
                 f'<td>{_esc(x.get("compliance_flags"))}</td></tr>'
                 for x in e_probes
             )
             compliance_panel = (
-                f'<div class="card"><div class="panel-title">外贸主体与贸易子公司合规核查（已核查 {len(e_probes)} 家）</div>'
-                '<table><thead><tr><th>核查主体</th><th>股权角色</th><th>风险评分/等级</th><th>行政处罚</th><th>经营异常</th><th>合规提示</th></tr></thead>'
+                f'<div class="card"><div class="panel-title">外贸主体与贸易子公司合规时效核查（已核查 {len(e_probes)} 家 · 当前/近12月 vs 历史已结）</div>'
+                '<table><thead><tr><th>核查主体</th><th>股权角色</th><th>时效分层评级</th><th>当前/近12月风险</th><th>历史已结记录</th><th>核查明细提示</th></tr></thead>'
                 f'<tbody>{ep_tr}</tbody></table></div>'
             )
         else:
             compliance_panel = (
-                '<div class="card"><div class="panel-title">外贸主体与贸易子公司合规核查</div>'
-                f'<p style="font-size:12.5px;color:var(--muted);margin:0;">已核查工商与风控记录 {_esc(fkpis.get("probed_entities", 0))} 家主体，暂未检出行政处罚或经营异常。</p></div>'
+                '<div class="card"><div class="panel-title">外贸主体与贸易子公司合规时效核查</div>'
+                f'<p style="font-size:12.5px;color:var(--muted);margin:0;">已核查工商与合规记录 {_esc(fkpis.get("probed_entities", 0))} 家主体，当前及历史均未检出行政处罚或经营异常。</p></div>'
             )
 
-    reg_rows = "".join(
-        f'<tr><td><span class="badge">母公司本级</span></td><td><strong>{_esc(r["country"])}</strong></td><td>{_esc(r["orders_display"])}</td>'
-        f'<td>{_esc(r["amount_display"])}</td><td>{_esc(r["weight_display"])}</td></tr>'
-        for r in regs
-    ) or '<tr><td colspan="5" style="color:#64748b;">当前母公司本级未返回目的国分布样本。</td></tr>'
+    reg_limit = 20
+    reg_tr_parts: List[str] = []
+    for idx, r in enumerate(regs):
+        ec = ' class="row-extra"' if idx >= reg_limit else ""
+        reg_tr_parts.append(
+            f'<tr{ec}><td><span class="badge">母公司本级</span></td><td><strong>{_esc(r["country"])}</strong></td><td>{_esc(r["orders_display"])}</td>'
+            f'<td>{_esc(r["amount_display"])}</td><td>{_esc(r["weight_display"])}</td></tr>'
+        )
+    reg_rows = "".join(reg_tr_parts) or '<tr><td colspan="5" style="color:#64748b;">当前母公司本级未返回目的国分布样本。</td></tr>'
+    reg_fold_btn = (
+        f'<button class="btn-mini" type="button" data-open="0" data-total="{len(regs)}" data-limit="{reg_limit}" '
+        f'onclick="toggleRegFold(\'regBody\',this,\'regCnt\')">展开全部 {len(regs)} 条</button>'
+        if len(regs) > reg_limit else ""
+    )
 
     buyer_card_html = ""
     if extended_enabled:
@@ -537,9 +606,12 @@ body.theme-dark .panel-title{{color:var(--accent);}}
 .chart-canvas{{width:100%;height:280px;}}
 .badge-wrap{{display:flex;flex-wrap:wrap;gap:8px;}}
 .badge{{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--badge);color:var(--badge-fg);font-size:12px;}}
+.btn-mini{{border:1px solid var(--border);background:var(--bg);color:var(--ink);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;}}
+.btn-mini:hover{{background:var(--navy);color:#fff;border-color:var(--navy);}}
+.row-extra{{display:none;}}tr.row-extra[data-expanded="1"],tr.row-extra[data-open="1"]{{display:table-row;}}
 .filter-bar input{{padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--ink);font-size:13px;min-width:260px;margin-bottom:10px;}}
 table{{width:100%;border-collapse:collapse;font-size:13px;}}th{{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;}}td{{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top;}}
-@media print{{.actions,.filter-bar{{display:none !important;}}}}
+@media print{{.actions,.filter-bar,.btn-mini{{display:none !important;}}}}
 </style>
 </head>
 <body>
@@ -566,19 +638,40 @@ table{{width:100%;border-collapse:collapse;font-size:13px;}}th{{background:var(-
     <div class="badge-wrap">{cert_badges}</div>
   </div>
   <div class="card">
-    <div class="panel-title">出口目的国分布明细（母公司本级）</div>
-    <div class="filter-bar"><input id="regFilter" type="search" placeholder="筛选国家或地区..." oninput="filterTable('regFilter','regBody')"></div>
+    <div class="panel-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <span>出口目的国分布明细（母公司本级 · 显示 <span id="regCnt">{min(len(regs), reg_limit)}</span> / 共 {len(regs)} 条）</span>
+      {reg_fold_btn}
+    </div>
+    <div class="filter-bar"><input id="regFilter" type="search" placeholder="筛选国家或地区..." oninput="filterTable('regFilter','regBody','regCnt')"></div>
     <table><thead><tr><th>所属主体</th><th>国家/地区</th><th>订单数</th><th>金额(美元)</th><th>净重(千克)</th></tr></thead><tbody id="regBody">{reg_rows}</tbody></table>
   </div>
   {buyer_card_html}
 </div>
 <script>{vendor_js}</script>
 <script>
-function filterTable(inputId, bodyId){{
-  var q=(document.getElementById(inputId).value||'').trim().toLowerCase();
-  document.querySelectorAll('#'+bodyId+' tr').forEach(function(tr){{
-    tr.style.display=(!q||tr.textContent.toLowerCase().indexOf(q)>=0)?'':'none';
+function toggleRegFold(bodyId,btn,cntId){{
+  var tb=document.getElementById(bodyId);if(!tb)return;
+  var open=btn.getAttribute('data-open')!=='1';
+  btn.setAttribute('data-open',open?'1':'0');
+  tb.querySelectorAll('tr.row-extra').forEach(function(tr){{
+    tr.setAttribute('data-expanded',open?'1':'0');
+    tr.style.display=open?'table-row':'none';
   }});
+  btn.textContent=open?('收起至前 '+btn.getAttribute('data-limit')+' 条'):('展开全部 '+btn.getAttribute('data-total')+' 条');
+  var vis=0;tb.querySelectorAll('tr').forEach(function(tr){{if(window.getComputedStyle(tr).display !== 'none')vis++;}});
+  var el=document.getElementById(cntId);if(el)el.textContent=vis;
+}}
+function filterTable(inputId, bodyId, cntId){{
+  var q=(document.getElementById(inputId).value||'').trim().toLowerCase();
+  var vis=0;
+  document.querySelectorAll('#'+bodyId+' tr').forEach(function(tr){{
+    var ok=!q||tr.textContent.toLowerCase().indexOf(q)>=0;
+    var foldOk=!!q||tr.getAttribute('data-expanded')==='1'||!tr.classList.contains('row-extra');
+    var show=ok&&foldOk;
+    tr.style.display=show?'table-row':'none';
+    if(show)vis++;
+  }});
+  if(cntId){{var el=document.getElementById(cntId);if(el)el.textContent=vis;}}
 }}
 (function(){{
   if(typeof echarts==='undefined'||typeof handaasChartOption!=='function')return;

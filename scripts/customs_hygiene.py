@@ -76,7 +76,20 @@ def clean_records_payload(
             list_key = "result"
         if list_key is None:
             rows = []
-            for k in ("resultList", "trendList", "buyerList", "certList", "items", "list", "records", "rows", "data"):
+            for k in (
+                "resultList",
+                "exportTrend",
+                "importTrend",
+                "exportGoodsOrderDistribution",
+                "trendList",
+                "buyerList",
+                "certList",
+                "items",
+                "list",
+                "records",
+                "rows",
+                "data",
+            ):
                 if isinstance(container.get(k), list):
                     list_key = k
                     rows = container[k]
@@ -103,6 +116,17 @@ def clean_records_payload(
 
         item_label = next((str(row.get(k))[:36] for k in key_fields if row.get(k) not in (None, "")), "-")
         out_row = dict(row)
+
+        if any(k in ("destCountry", "country", "国家/地区") for k in key_fields):
+            dc = str(out_row.get("destCountry") or out_row.get("country") or out_row.get("国家/地区") or "").strip()
+            if not dc or dc.casefold() in _SENTINELS:
+                cnt_v = out_row.get("count") or out_row.get("订单数") or 0
+                out_row["destCountry"] = "未披露目的国（提单未标注）"
+                anomalies.append({
+                    "dataset": dataset,
+                    "item": "未披露目的国",
+                    "issue": f"提单未标注目的国（聚合 {cnt_v} 笔订单，已单独隔离不混入有效国别计数与集中度）",
+                })
 
         for dk in date_fields:
             if dk in out_row and out_row[dk] not in (None, "", "-"):

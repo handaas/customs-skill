@@ -5,7 +5,24 @@ from __future__ import annotations
 import datetime as dt
 import re
 from collections import Counter
+from decimal import Decimal, InvalidOperation
 from typing import Any, Dict, List, Mapping
+
+
+def format_source_ratio(value: Any) -> str:
+    """Trade subsidiaries use fractions up to one and percentage points above one."""
+    text = _text(value)
+    if "%" in text or text == "-":
+        return text
+    try:
+        ratio = Decimal(text)
+    except InvalidOperation:
+        return text
+    if not ratio.is_finite():
+        return "-"
+    if abs(ratio) <= 1:
+        ratio *= 100
+    return f"{format(ratio.normalize(), 'f')}%"
 
 
 def _num(val: Any) -> float | None:
@@ -35,6 +52,20 @@ def _is_unclassified_hs(code: Any) -> bool:
     return txt in ("", "-", "其他", "其它") or "未分类" in txt
 
 
+def _is_undisclosed_country(name: Any) -> bool:
+    s = str(name or "").strip()
+    return s in ("", "-", "未知", "未披露") or s.startswith("未披露目的国")
+
+
+def _compute_hhi(values: List[float]) -> float:
+    """Compute Herfindahl-Hirschman Index on a 0..10000 scale from positive shares."""
+    pos = [v for v in values if v > 0]
+    tot = sum(pos)
+    if tot <= 0:
+        return 0.0
+    return round(sum((v / tot * 100.0) ** 2 for v in pos), 1)
+
+
 def _flag_bool(val: Any) -> bool:
     if isinstance(val, bool):
         return val
@@ -48,7 +79,7 @@ def _parse_import_trends(raw: Any) -> List[Dict[str, Any]]:
     if not isinstance(raw, Mapping):
         return []
     items = []
-    for k in ("resultList", "trendList", "list", "items", "data"):
+    for k in ("importTrend", "resultList", "trendList", "list", "items", "data"):
         if isinstance(raw.get(k), list):
             items = raw[k]
             break
@@ -186,7 +217,9 @@ def _build_overseas_buyers_model(payload: Mapping[str, Any], *, dry_run: bool) -
     total_matches = _num(subject.get("total_matches"))
     if total_matches is None and isinstance(raw_buyers, Mapping):
         total_matches = _num(raw_buyers.get("total"))
-    total_matches_int = int(total_matches) if total_matches is not None else len(buyers)
+    total_matches_int = int(total_matches) if total_matches is not None else None
+    total_display = f"{total_matches_int:,} 家" if total_matches_int is not None else "待核实"
+    scope_total_text = f"检索命中 {total_display}" if total_matches_int is not None else "当前缺少可合并的买方总量"
 
     # Country distribution (non-overlapping by primary country)
     by_country: Dict[str, List[Dict[str, Any]]] = {}
@@ -280,7 +313,7 @@ def _build_overseas_buyers_model(payload: Mapping[str, Any], *, dry_run: bool) -
     ]
 
     disclosures: List[str] = [
-        f"本次海外采购商开发检索命中总计 {total_matches_int:,} 家候选买方，当前纳入分析与开发名录共 {n_buyers} 家样本；金额单位为美元，仅汇总已披露采购额的样本买方。",
+        f"本次海外采购商开发{scope_total_text}，当前纳入分析与开发名录共 {n_buyers} 家样本；金额单位为美元，仅汇总已披露采购额的样本买方。",
         "多目的国采购商按主目的国归类用于国别占比统计（确保占比不重叠），全量涉足国家与目的港完整保留在开发名录明细中。",
     ]
     if subject.get("product") and any("\u4e00" <= ch <= "\u9fff" for ch in str(subject.get("product"))):
@@ -290,7 +323,7 @@ def _build_overseas_buyers_model(payload: Mapping[str, Any], *, dry_run: bool) -
 
     usd_kpi = f"${total_usd / 1e6:.2f}M" if total_usd >= 1e6 else (f"${total_usd:,.0f}" if total_usd > 0 else "-")
     kpis = [
-        {"label": "海外采购商总量", "value": f"{total_matches_int:,} 家", "hint": "当前检索条件下公开提单库匹配买方总数"},
+        {"label": "海外采购商总量", "value": total_display, "hint": "当前检索条件下公开提单库匹配买方总数"},
         {"label": "纳入分析名录", "value": f"{n_buyers} 家", "hint": f"覆盖 {len(buyer_country_dist)} 个目的国/地区"},
         {"label": "高频稳定买方(≥20单)", "value": f"{freq20_total} 家", "hint": f"占比约 {freq20_total / n_buyers * 100:.1f}%；中位订单 {med_orders} 笔" if n_buyers else "按历史订单频次分层"},
         {"label": "可触达联系方式", "value": f"{any_contact} 家（{contact_rate:.1f}%）", "hint": f"含电话 {contact_summary['with_phone']} 家 / 含邮箱 {contact_summary['with_email']} 家"},
@@ -305,6 +338,8 @@ def _build_overseas_buyers_model(payload: Mapping[str, Any], *, dry_run: bool) -
             "hs_code": _text(subject.get("hs_code")),
             "buyer_country": _text(subject.get("buyer_country")),
             "with_contact": bool(subject.get("with_contact")),
+            "trade_period": _text(subject.get("trade_period")),
+            "sampled_hs_codes": list(subject.get("sampled_hs_codes") or []),
         },
         "generated_at": _text(ds.get("generated_at")),
         "dry_run": bool(dry_run or ds.get("dry_run")),

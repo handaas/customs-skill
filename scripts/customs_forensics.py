@@ -53,7 +53,7 @@ def _build_overseas_buyers_forensics(trade_model: Mapping[str, Any], *, dry_run:
             "dimension": "海外买方采购频次与规模分层",
             "metric_value": f"高频稳定买方(≥20单) {freq20} 家（占比约 {freq20_pct:.1f}%）｜中位订单 {med_orders} 笔{usd_txt}",
             "risk_level": "稳定复购占比高" if freq20_pct >= 40 else "成长与试单为主",
-            "note": f"全量命中 {int(stats.get('total_matches') or n_buyers):,} 家；优先对接高频稳定与近期仍有提单活跃的买方",
+            "note": f"本次样本 {n_buyers:,} 家；优先对接高频稳定与近期仍有提单活跃的买方",
         })
 
     any_c = int(contact_sum.get("with_any") or 0)
@@ -62,10 +62,10 @@ def _build_overseas_buyers_forensics(trade_model: Mapping[str, Any], *, dry_run:
     c_rate = (any_c / n_buyers * 100.0) if n_buyers else 0.0
     if n_buyers > 0:
         dependency_analysis.append({
-            "dimension": "可触达联系方式覆盖率",
-            "metric_value": f"可触达 {any_c}/{n_buyers} 家（约 {c_rate:.1f}%）｜含电话 {with_p} 家、含邮箱 {with_e} 家",
-            "risk_level": "触达条件良好" if c_rate >= 50 else ("部分可触达" if c_rate > 0 else "需补充寻源"),
-            "note": "含电话与邮箱双触达的高频采购商可优先进入首轮外贸开发清单",
+            "dimension": "有联系方式联系方式覆盖率",
+            "metric_value": f"有联系方式 {any_c}/{n_buyers} 家（约 {c_rate:.1f}%）｜含电话 {with_p} 家、含邮箱 {with_e} 家",
+            "risk_level": "联系方式较完整" if c_rate >= 50 else ("部分留有联系方式" if c_rate > 0 else "需补充寻源"),
+            "note": "同时留有电话和邮箱的高频采购商可优先进入首轮外贸开发清单",
         })
 
     hs_cr3_text = "-"
@@ -112,7 +112,7 @@ def _build_overseas_buyers_forensics(trade_model: Mapping[str, Any], *, dry_run:
         "trading_subsidiaries": [],
         "subsidiary_trade_summary": [],
         "probe_errors": [],
-        "methodology": "基于公开海外采购商提单检索结果，按主目的国聚类分布、历史采购频次分层、联系方式可触达率与共现 HS 编码结构形成量化开发优先级。",
+        "methodology": "基于公开海外采购商提单检索结果，按主目的国聚类分布、历史采购频次分层、联系方式披露率与共现 HS 编码结构形成量化开发优先级。",
     }
 
 
@@ -166,7 +166,7 @@ def _build_dry_run_forensics(
             "note": "基于当前目的国样本订单数推算，需关注关税与区域贸易政策波动",
         },
         {
-            "dimension": "具体 HS 品类 CR3 集中度（剔除未分类桶）",
+            "dimension": "具体 HS 品类 CR3 集中度（剔除未分类记录）",
             "metric_value": "【样例演练】核心具体 HS 编码 CR3 约 81.0%（推算）",
             "risk_level": "品类高度集中",
             "note": "未分类“其他”桶已单独剥离，不混入主力品类判断",
@@ -237,24 +237,33 @@ def build_customs_forensics(
 
     dependency_analysis: List[Dict[str, str]] = []
 
-    # 1. Single-market & CR3 dependency (from regions orders / amount)
+    # 1. Single-market, CR3 & HHI dependency (strictly excluding undisclosed-country buckets)
     market_cr3_text = "-"
-    if regions:
-        use_amt = sum(float(r.get("amount_usd") or 0) for r in regions) > 0
+    market_hhi = 0.0
+    valid_regions = [
+        r for r in regions
+        if _s(r.get("country"), "-") not in ("-", "未知", "未披露")
+        and not _s(r.get("country"), "").startswith("未披露目的国")
+    ]
+    undisclosed_regions = [r for r in regions if r not in valid_regions]
+    if valid_regions:
+        use_amt = sum(float(r.get("amount_usd") or 0) for r in valid_regions) > 0
         key_name = "amount_usd" if use_amt else "orders"
-        ranked_r = sorted(regions, key=lambda r: -float(r.get(key_name) or 0))
+        ranked_r = sorted(valid_regions, key=lambda r: -float(r.get(key_name) or 0))
         tot_r = sum(float(r.get(key_name) or 0) for r in ranked_r)
         if tot_r > 0:
             top1_pct = float(ranked_r[0].get(key_name) or 0) / tot_r * 100
             cr3_pct = sum(float(r.get(key_name) or 0) for r in ranked_r[:3]) / tot_r * 100
-            market_cr3_text = f"约 {cr3_pct:.1f}%（推算）"
-            risk_lvl = "单一市场高依赖" if top1_pct >= 50 else ("区域较集中" if cr3_pct >= 75 else "市场相对分散")
+            market_hhi = round(sum((float(r.get(key_name) or 0) / tot_r * 100.0) ** 2 for r in ranked_r), 1)
+            market_cr3_text = f"约 {cr3_pct:.1f}%（HHI {market_hhi:.0f}，推算）"
+            risk_lvl = "单一市场高依赖" if (top1_pct >= 50 or market_hhi >= 2500) else ("区域较集中" if (cr3_pct >= 75 or market_hhi >= 1500) else "全球多元分散")
             top_names = "、".join(_s(r.get("country")) for r in ranked_r[:3])
+            und_note = f"；另有 {len(undisclosed_regions)} 条未披露目的国聚合桶已隔离" if undisclosed_regions else ""
             dependency_analysis.append({
-                "dimension": "目的国单一市场与 CR3 依赖度",
-                "metric_value": f"Top1({ranked_r[0]['country']}) 约 {top1_pct:.1f}% ｜ CR3({top_names}) 约 {cr3_pct:.1f}%（推算）",
+                "dimension": "目的国单一市场、CR3 与 HHI 集中度",
+                "metric_value": f"Top1({ranked_r[0]['country']}) 约 {top1_pct:.1f}% ｜ CR3({top_names}) 约 {cr3_pct:.1f}% ｜ HHI {market_hhi:.0f}（推算）",
                 "risk_level": risk_lvl,
-                "note": f"按母公司本级已获取 {len(regions)} 个目的国样本{'金额' if use_amt else '订单数'}推算",
+                "note": f"按母公司本级有效 {len(valid_regions)} 个目的国{'出口额' if use_amt else '订单数'}推算{und_note}",
             })
 
     # 2. Specific HS-category CR3 dependency (strictly excluding unclassified bucket)
@@ -266,17 +275,17 @@ def build_customs_forensics(
         top1_h = int(ranked_h[0].get("orders") or 0) / tot_spec * 100
         cr3_h = sum(int(h.get("orders") or 0) for h in ranked_h[:3]) / tot_spec * 100
         hs_cr3_text = f"约 {cr3_h:.1f}%（推算）"
-        uncls_note = f"；另有未分类桶 {tot_uncls} 单已剥离" if tot_uncls > 0 else ""
+        uncls_note = f"；另有未分类记录 {tot_uncls} 单未计入" if tot_uncls > 0 else ""
         dependency_analysis.append({
             "dimension": "具体 HS 品类 CR3 集中度",
             "metric_value": f"Top1({ranked_h[0]['hs_code']}) 约 {top1_h:.1f}% ｜ CR3 约 {cr3_h:.1f}%（推算）",
             "risk_level": "单一品类高依赖" if top1_h >= 60 else ("核心品类聚焦" if cr3_h >= 80 else "品类多元"),
-            "note": f"严格剔除“其他/未分类”桶后计算{uncls_note}",
+            "note": f"按已分类记录计算{uncls_note}",
         })
     elif tot_uncls > 0:
         dependency_analysis.append({
             "dimension": "HS 品类分类缺口提示",
-            "metric_value": f"仅获取未分类桶 {tot_uncls} 单，具体 HS 编码 0 条",
+            "metric_value": f"仅获取未分类记录 {tot_uncls} 单，具体 HS 编码 0 条",
             "risk_level": "分类缺口",
             "note": "无法基于未分类记录评估产品结构集中度",
         })
@@ -347,10 +356,21 @@ def build_customs_forensics(
                         "note": "相邻完整年度实采对比",
                     })
 
-    # 6. Compliance & trading subsidiary probes
+    # 6. Compliance & trading subsidiary probes (Current vs Historical dual-track)
     e_probes = list((probe_result or {}).get("entity_probes") or []) if deep_probe_enabled else []
     trading_subs = list((probe_result or {}).get("trading_subsidiaries") or []) if deep_probe_enabled else []
     probe_errors = list((probe_result or {}).get("errors") or []) if deep_probe_enabled else []
+    risk_dual_track = dict((probe_result or {}).get("risk_dual_track") or {}) if deep_probe_enabled else {}
+    cur_alerts = sum(int(x.get("current_alert_count") or 0) for x in e_probes)
+    hist_records = sum(int(x.get("historical_record_count") or 0) for x in e_probes)
+    if deep_probe_enabled and e_probes:
+        verdict = _s(risk_dual_track.get("verdict"), "当前及历史公开维度均未见异常或处罚")
+        dependency_analysis.append({
+            "dimension": "外贸主体及关联子公司合规时效分层",
+            "metric_value": f"核查 {len(e_probes)} 家主体 ｜ 当前在列/近12月风险 {cur_alerts} 项 ｜ 历史已结/已移出 {hist_records} 项",
+            "risk_level": "当前高关注" if cur_alerts > 0 else ("仅存历史记录" if hist_records > 0 else "当前及历史清洁"),
+            "note": verdict,
+        })
 
     active_subs = [s for s in sub_checked if s.get("has_trade_data")]
     if sub_checked:
@@ -374,13 +394,19 @@ def build_customs_forensics(
         "deep_probe_enabled": bool(deep_probe_enabled),
         "summary_kpis": {
             "market_cr3_text": market_cr3_text,
+            "market_hhi": market_hhi,
+            "valid_region_count": len(valid_regions),
             "hs_cr3_text": hs_cr3_text,
             "inflection_count": len(inflection_points),
             "repeat_buyer_count": repeat_buyer_count,
             "probed_entities": len(e_probes),
             "compliance_alerts": sum(1 for x in e_probes if x.get("has_alert")),
+            "current_compliance_alerts": cur_alerts,
+            "historical_compliance_records": hist_records,
+            "risk_dual_verdict": _s(risk_dual_track.get("verdict"), "当前及历史清洁"),
             "active_trading_subsidiaries": len(active_subs),
         },
+        "risk_dual_track": risk_dual_track,
         "dependency_analysis": dependency_analysis,
         "buyer_clustering": buyer_clustering,
         "inflection_points": inflection_points,
@@ -388,5 +414,5 @@ def build_customs_forensics(
         "trading_subsidiaries": trading_subs,
         "subsidiary_trade_summary": sub_checked,
         "probe_errors": probe_errors,
-        "methodology": "基于清洗后海关数据计算目的国/具体 HS 品类 CR3 依赖度（剔除未分类桶）、进出口结构差额、海外买方复购聚类、相邻完整年度拐点（排除 YTD 与缺年），并按需穿透外贸主体及核心贸易子公司的分列报关记录与合规状态。",
+        "methodology": "基于清洗后海关数据计算目的国/具体 HS 品类 CR3 依赖度（剔除未分类记录）、进出口结构差额、海外买方复购聚类、相邻完整年度拐点（排除 YTD 与缺年），并按需穿透外贸主体及核心贸易子公司的分列报关记录与合规状态。",
     }

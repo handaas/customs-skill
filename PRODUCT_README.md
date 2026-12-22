@@ -28,28 +28,28 @@
 
 复制最接近的问法，换成您的信息即可。点击文件名查看成品，或浏览[全部示例](examples/README.md)。
 
-### 评估合作方，出口增长是否依赖少数市场？
+### 场景一：评估合作方，出口增长是否依赖少数市场？
 
 > 帮我看宁德时代新能源科技股份有限公司近几个完整年度的进出口变化。出口主要靠哪些国家和商品？请把外贸子公司和母公司的记录分开，并提示近期合规事项。
 
 **您会得到**：按年度、目的国和商品编码整理的贸易明细，配有主要市场占比和主体合规记录，便于核实出口波动来自哪里。  
 **交付文件**：[Word 专报](examples/customs_catl/海关进出口与合规分析专报_宁德时代新能源科技股份有限公司.docx) · [Excel 台账](examples/customs_catl/海关进出口与海外买家台账_宁德时代新能源科技股份有限公司.xlsx) · [JSON 数据](examples/customs_catl/data.json) ｜ [单企进出口与合规诊断 · 示例说明](examples/customs_catl/README.md)
 
-### 选择出海地区，哪些市场已有同行进入？
+### 场景二：选择出海地区，哪些市场已有同行进入？
 
 > 对比宁德时代和阳光电源的出口目的地。哪些国家两家都有出口记录，哪些只查到一家的记录？再对照历年出口额和近期外贸招聘。
 
 **您会得到**：共同市场和仅一方出现的目的地清单，以及两家企业的出口走势。可再按商品编码核实是否在当地销售同类产品。  
 **交付文件**：[Word 专报](examples/customs_compare_newenergy/出海格局横向对标专报_宁德时代_vs_阳光电源.docx) · [Excel 台账](examples/customs_compare_newenergy/出海格局横向对标台账_宁德时代_vs_阳光电源.xlsx) · [JSON 数据](examples/customs_compare_newenergy/data.json) ｜ [多企出海格局横向对标 · 示例说明](examples/customs_compare_newenergy/README.md)
 
-### 要直接联系采购方，怎样从提单里筛掉货代？
+### 场景三：要直接联系采购方，怎样从提单里筛掉货代？
 
 > 我们出口逆变器。请找德国采购 inverter 且有公开邮箱的终端买家，把疑似货代移到单独名单。优先看近一年多次采购的企业，再列出它们常一起采购的商品编码。
 
 **您会得到**：按活跃度和采购频次分组的买家跟进表，附公开联系方式、物流中介标记及关联商品，可据此准备首封开发信。  
 **交付文件**：[Word 专报](examples/customs_buyers_de_inverter/海外采购商精准拓客专报_德国·inverter·含邮箱.docx) · [Excel 台账](examples/customs_buyers_de_inverter/海外采购商精准拓客CRM台账_德国·inverter·含邮箱.xlsx) · [JSON 数据](examples/customs_buyers_de_inverter/data.json) ｜ [海外精准采购商分层拓客 · 示例说明](examples/customs_buyers_de_inverter/README.md)
 
-### 刚开拓一个国家，先从哪些买家和港口入手？
+### 场景四：刚开拓一个国家，先从哪些买家和港口入手？
 
 > 我想把电池卖到美国。请用 battery 查当地采购商，保留有公开电话或邮箱的企业，按订单频次和常用目的港整理。
 

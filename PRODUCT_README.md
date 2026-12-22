@@ -22,16 +22,39 @@
 
 查国内企业外贸时，提供企业全称即可；如母公司通过外贸或供应链子公司报关，可注明“一并分列核心外贸子公司”。找海外买方时，无需国内企业名，直接给出英文商品名或 6 位商品编码、目标国家与是否要求邮箱/电话即可。
 
-## 🧭 六个方向，按业务问题选用
+## 🧭 使用场景：怎么提问，能得到什么
 
-| 您想知道 | 可以查看 | 适合用在 |
-| --- | --- | --- |
-| 📈 企业的出口是在扩张还是回落？ | 多年出口与进口趋势、完整年度同比峰值与当年进度单列 | 评估客户外贸景气度与跨境物流需求 |
-| 🌐 出口高度依赖单一国家吗？ | 全量目的国排名、第一大市场占比、前三集中度与市场集中指数 | 研判关税、地缘风险与区域多元化空间 |
-| ⚔️ 和同行在哪些海外市场正面交锋？ | 多企重合出口目的国、各自独占前沿市场与核心商品编码对照 | 制定出海差异化选国策略与海外团队布局 |
-| 🎯 提单里的买家哪些是能直接合作的直客？ | 自动剥离货代/物流通道方后的终端工业与分销直客分层名录 | 外贸团队精准开发、分批跟进与客户池搭建 |
-| 🧩 买家除了主品类还一起买什么？ | 历史提单高频共现 6 位商品编码与高频清关目的港 | 设计配套组合报价与港口仓配衔接方案 |
-| 🛡️ 外贸主体及关联子公司合规吗？ | 关联外贸子公司分列、当前在列/近 12 个月与历史已结双轨合规 | 供应链准入审查与外贸授信风控核验 |
+查进出口表现，提供报关企业名称。找海外买家，提供目标国家、英文商品名或 6 位商品编码；如果只接受有邮箱或电话的买家，也请写明。
+
+复制最接近的问法，换成您的信息即可。点击文件名查看成品，或浏览[全部示例](examples/README.md)。
+
+### 评估合作方，出口增长是否依赖少数市场？
+
+> 帮我看宁德时代新能源科技股份有限公司近几个完整年度的进出口变化。出口主要靠哪些国家和商品？请把外贸子公司和母公司的记录分开，并提示近期合规事项。
+
+**您会得到**：按年度、目的国和商品编码整理的贸易明细，配有主要市场占比和主体合规记录，便于核实出口波动来自哪里。  
+**交付文件**：[Word 专报](examples/customs_catl/海关进出口与合规分析专报_宁德时代新能源科技股份有限公司.docx) · [Excel 台账](examples/customs_catl/海关进出口与海外买家台账_宁德时代新能源科技股份有限公司.xlsx) · [JSON 数据](examples/customs_catl/data.json) ｜ [单企进出口与合规诊断 · 示例说明](examples/customs_catl/README.md)
+
+### 选择出海地区，哪些市场已有同行进入？
+
+> 对比宁德时代和阳光电源的出口目的地。哪些国家两家都有出口记录，哪些只查到一家的记录？再对照历年出口额和近期外贸招聘。
+
+**您会得到**：共同市场和仅一方出现的目的地清单，以及两家企业的出口走势。可再按商品编码核实是否在当地销售同类产品。  
+**交付文件**：[Word 专报](examples/customs_compare_newenergy/出海格局横向对标专报_宁德时代_vs_阳光电源.docx) · [Excel 台账](examples/customs_compare_newenergy/出海格局横向对标台账_宁德时代_vs_阳光电源.xlsx) · [JSON 数据](examples/customs_compare_newenergy/data.json) ｜ [多企出海格局横向对标 · 示例说明](examples/customs_compare_newenergy/README.md)
+
+### 要直接联系采购方，怎样从提单里筛掉货代？
+
+> 我们出口逆变器。请找德国采购 inverter 且有公开邮箱的终端买家，把疑似货代移到单独名单。优先看近一年多次采购的企业，再列出它们常一起采购的商品编码。
+
+**您会得到**：按活跃度和采购频次分组的买家跟进表，附公开联系方式、物流中介标记及关联商品，可据此准备首封开发信。  
+**交付文件**：[Word 专报](examples/customs_buyers_de_inverter/海外采购商精准拓客专报_德国·inverter·含邮箱.docx) · [Excel 台账](examples/customs_buyers_de_inverter/海外采购商精准拓客CRM台账_德国·inverter·含邮箱.xlsx) · [JSON 数据](examples/customs_buyers_de_inverter/data.json) ｜ [海外精准采购商分层拓客 · 示例说明](examples/customs_buyers_de_inverter/README.md)
+
+### 刚开拓一个国家，先从哪些买家和港口入手？
+
+> 我想把电池卖到美国。请用 battery 查当地采购商，保留有公开电话或邮箱的企业，按订单频次和常用目的港整理。
+
+**您会得到**：匹配买家总数、本次收录的企业名录、常用港口和联系方式覆盖情况，适合先选地区，再核实买方身份。  
+**交付文件**：[Word 专报](examples/customs_overseas_battery/海外采购商开发专报_battery·美国·含联系方式.docx) · [Excel 台账](examples/customs_overseas_battery/海外采购商开发名录_battery·美国·含联系方式.xlsx) · [JSON 数据](examples/customs_overseas_battery/data.json) ｜ [全球海外采购商快速开发 · 示例说明](examples/customs_overseas_battery/README.md)
 
 ## 🔬 示例解读｜提单里搜出的海外买家，有多少是真直客？
 
@@ -76,24 +99,6 @@
 | 📄 Word 专报 | 📊 Excel 台账 | 🧱 JSON 数据 |
 | --- | --- | --- |
 | 出海战略汇报、客户分析与正式归档 | 直客/货代分表、联系方式筛选与跟进记录 | 二次分析与对接外贸管理系统 |
-
-### 📂 适用场景与交付组合
-
-| 适用场景 | 交付组合 | 推荐关注 |
-| --- | --- | --- |
-| 单企进出口与合规诊断 | Word 专报 + Excel 台账 + JSON 数据 | 完整年度出口峰值、目的国与商品编码集中度、子公司分列与双轨合规 |
-| 多企出海格局横向对标 | Word 专报 + Excel 台账 + JSON 数据 | 多年出口周期对照、重合市场与独占前沿市场、外贸招聘动向 |
-| 海外精准采购商分层拓客 | Word 专报 + Excel 台账 + JSON 数据 | 全库与可触达池对照、货代剥离、直客分层跟进清单与共现编码 |
-| 全球海外采购商快速开发 | Word 专报 + Excel 台账 + JSON 数据 | 目标国买方分布、高频清关目的港、订单频次分层与电话/邮箱覆盖 |
-
-**快速查看示例交付物**（更多说明见 [示例总览](examples/README.md)）：
-
-| 示例场景 | 快速查看 |
-| --- | --- |
-| 德国·inverter·含邮箱 · 海外采购商精准拓客与CRM报告 | [Word](examples/customs_buyers_de_inverter/海外采购商精准拓客专报_德国·inverter·含邮箱.docx) · [Excel](examples/customs_buyers_de_inverter/海外采购商精准拓客CRM台账_德国·inverter·含邮箱.xlsx) · [JSON](examples/customs_buyers_de_inverter/data.json) · [说明](examples/customs_buyers_de_inverter/README.md) |
-| 宁德时代新能源科技股份有限公司 海关大数据报告 | [Word](examples/customs_catl/海关进出口与合规分析专报_宁德时代新能源科技股份有限公司.docx) · [Excel](examples/customs_catl/海关进出口与海外买家台账_宁德时代新能源科技股份有限公司.xlsx) · [JSON](examples/customs_catl/data.json) · [说明](examples/customs_catl/README.md) |
-| 宁德时代 vs 阳光电源 · 出海格局横向对标报告 | [Word](examples/customs_compare_newenergy/出海格局横向对标专报_宁德时代_vs_阳光电源.docx) · [Excel](examples/customs_compare_newenergy/出海格局横向对标台账_宁德时代_vs_阳光电源.xlsx) · [JSON](examples/customs_compare_newenergy/data.json) · [说明](examples/customs_compare_newenergy/README.md) |
-| battery·美国·含联系方式 · 海外采购商开发报告 | [Word](examples/customs_overseas_battery/海外采购商开发专报_battery·美国·含联系方式.docx) · [Excel](examples/customs_overseas_battery/海外采购商开发名录_battery·美国·含联系方式.xlsx) · [JSON](examples/customs_overseas_battery/data.json) · [说明](examples/customs_overseas_battery/README.md) |
 
 ## 💡 使用数据时，请留意
 

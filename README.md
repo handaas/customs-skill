@@ -120,15 +120,28 @@ python3 customs-skill/scripts/verify_gate.py customs-skill/output/customs_catl
 | `compare`（多企出海对标） | `出海格局横向对标专报_<主体>.docx` | `出海格局横向对标台账_<主体>.xlsx` | `data.json` |
 | `targeted_buyers`（精准拓客 CRM） | `海外采购商精准拓客专报_<主题>.docx` | `海外采购商精准拓客CRM台账_<主题>.xlsx` | `data.json` |
 
+### 快速查看示例交付物
+
+全部业务场景示例成品已整理在 [examples/README.md](examples/README.md)，点击下方链接可直接快速查看：
+
+| 示例场景 | 模式 | 快速查看 |
+| --- | --- | --- |
+| 德国·inverter·含邮箱 · 海外采购商精准拓客与CRM报告 | `targeted_buyers` | [Word](examples/customs_buyers_de_inverter/海外采购商精准拓客专报_德国·inverter·含邮箱.docx) · [Excel](examples/customs_buyers_de_inverter/海外采购商精准拓客CRM台账_德国·inverter·含邮箱.xlsx) · [JSON](examples/customs_buyers_de_inverter/data.json) · [说明](examples/customs_buyers_de_inverter/README.md) |
+| 宁德时代新能源科技股份有限公司 海关大数据报告 | `enterprise` | [Word](examples/customs_catl/海关进出口与合规分析专报_宁德时代新能源科技股份有限公司.docx) · [Excel](examples/customs_catl/海关进出口与海外买家台账_宁德时代新能源科技股份有限公司.xlsx) · [JSON](examples/customs_catl/data.json) · [说明](examples/customs_catl/README.md) |
+| 宁德时代 vs 阳光电源 · 出海格局横向对标报告 | `compare` | [Word](examples/customs_compare_newenergy/出海格局横向对标专报_宁德时代_vs_阳光电源.docx) · [Excel](examples/customs_compare_newenergy/出海格局横向对标台账_宁德时代_vs_阳光电源.xlsx) · [JSON](examples/customs_compare_newenergy/data.json) · [说明](examples/customs_compare_newenergy/README.md) |
+| battery·美国·含联系方式 · 海外采购商开发报告 | `overseas_buyers` | [Word](examples/customs_overseas_battery/海外采购商开发专报_battery·美国·含联系方式.docx) · [Excel](examples/customs_overseas_battery/海外采购商开发名录_battery·美国·含联系方式.xlsx) · [JSON](examples/customs_overseas_battery/data.json) · [说明](examples/customs_overseas_battery/README.md) |
+
 ## 目录结构与延伸阅读
 
 ```text
 customs-skill/
 ├── README.md                      # 安装、配置与使用指南
+├── PRODUCT_README.md              # 面向业务用户的产品介绍与场景说明
 ├── SKILL.md                       # 智能体使用契约、场景路由与写作规范
 ├── requirements.txt               # 本 Skill 独立运行依赖
 ├── agents/openai.yaml             # 智能体元数据定义
 ├── assets/config.example.json     # 脱敏示例配置
+├── examples/                      # 业务场景示例交付物与说明（见 examples/README.md）
 ├── references/
 │   ├── deliverable-spec.md        # 交付物规格说明
 │   └── mcp-tools-reference.md     # MCP 工具参考 — customs-mcp-server
@@ -143,5 +156,7 @@ customs-skill/
 ```
 
 - [使用流程、意图路由与执行契约（SKILL.md）](SKILL.md)
+- [产品介绍与业务场景说明（PRODUCT_README.md）](PRODUCT_README.md)
+- [业务场景示例交付物总览（examples/README.md）](examples/README.md)
 - [交付物规格说明（`customs-skill`）](references/deliverable-spec.md)
 - [MCP 工具参考 — customs-mcp-server](references/mcp-tools-reference.md)

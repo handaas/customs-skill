@@ -86,6 +86,15 @@
 | 海外精准采购商分层拓客 | Word 专报 + Excel 台账 + JSON 数据 | 全库与可触达池对照、货代剥离、直客分层跟进清单与共现编码 |
 | 全球海外采购商快速开发 | Word 专报 + Excel 台账 + JSON 数据 | 目标国买方分布、高频清关目的港、订单频次分层与电话/邮箱覆盖 |
 
+**快速查看示例交付物**（更多说明见 [示例总览](examples/README.md)）：
+
+| 示例场景 | 快速查看 |
+| --- | --- |
+| 德国·inverter·含邮箱 · 海外采购商精准拓客与CRM报告 | [Word](examples/customs_buyers_de_inverter/海外采购商精准拓客专报_德国·inverter·含邮箱.docx) · [Excel](examples/customs_buyers_de_inverter/海外采购商精准拓客CRM台账_德国·inverter·含邮箱.xlsx) · [JSON](examples/customs_buyers_de_inverter/data.json) · [说明](examples/customs_buyers_de_inverter/README.md) |
+| 宁德时代新能源科技股份有限公司 海关大数据报告 | [Word](examples/customs_catl/海关进出口与合规分析专报_宁德时代新能源科技股份有限公司.docx) · [Excel](examples/customs_catl/海关进出口与海外买家台账_宁德时代新能源科技股份有限公司.xlsx) · [JSON](examples/customs_catl/data.json) · [说明](examples/customs_catl/README.md) |
+| 宁德时代 vs 阳光电源 · 出海格局横向对标报告 | [Word](examples/customs_compare_newenergy/出海格局横向对标专报_宁德时代_vs_阳光电源.docx) · [Excel](examples/customs_compare_newenergy/出海格局横向对标台账_宁德时代_vs_阳光电源.xlsx) · [JSON](examples/customs_compare_newenergy/data.json) · [说明](examples/customs_compare_newenergy/README.md) |
+| battery·美国·含联系方式 · 海外采购商开发报告 | [Word](examples/customs_overseas_battery/海外采购商开发专报_battery·美国·含联系方式.docx) · [Excel](examples/customs_overseas_battery/海外采购商开发名录_battery·美国·含联系方式.xlsx) · [JSON](examples/customs_overseas_battery/data.json) · [说明](examples/customs_overseas_battery/README.md) |
+
 ## 💡 使用数据时，请留意
 
 - **区分完整自然年与当年进度。** 年度同比与峰值均基于完整自然年对比，当年尚未结束的累计数据会单独标注，不直接与上年全年做同比；缺少年份不做推算补齐。

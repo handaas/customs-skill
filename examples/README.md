@@ -1,18 +1,17 @@
-# customs-skill：已验收示例
+# customs-skill：业务场景示例交付物
 
-本目录只展示 **6 个完全通过的真实正向场景**（最低要求4例）。
+本目录与 [README.md](../README.md)、[PRODUCT_README.md](../PRODUCT_README.md) 中的业务场景一一对应，提供可直接打开查阅的最新完整交付物组合。
 
-每例均为真实、非空、非缓存调用；技术检查、独立业务检查和离线浏览器检查全部通过。不把空数据、报错处理或仅生成页面计作通过。历史验收记录保留在本地 test-records/；本目录的 HTML/Markdown 由原 JSON 重渲染，不代表重新查询或重新验收。
+| 场景标题 | 模式 | 示例对象 | 快速查看交付物 |
+| --- | --- | --- | --- |
+| [德国·inverter·含邮箱 · 海外采购商精准拓客与CRM报告](customs_buyers_de_inverter/README.md) | `targeted_buyers` | 德国·inverter·含邮箱 | [Word](customs_buyers_de_inverter/海外采购商精准拓客专报_德国·inverter·含邮箱.docx) · [Excel](customs_buyers_de_inverter/海外采购商精准拓客CRM台账_德国·inverter·含邮箱.xlsx) · [JSON](customs_buyers_de_inverter/data.json) |
+| [宁德时代新能源科技股份有限公司 海关大数据报告](customs_catl/README.md) | `enterprise` | 宁德时代新能源科技股份有限公司 | [Word](customs_catl/海关进出口与合规分析专报_宁德时代新能源科技股份有限公司.docx) · [Excel](customs_catl/海关进出口与海外买家台账_宁德时代新能源科技股份有限公司.xlsx) · [JSON](customs_catl/data.json) |
+| [宁德时代 vs 阳光电源 · 出海格局横向对标报告](customs_compare_newenergy/README.md) | `compare` | 宁德时代 vs 阳光电源 | [Word](customs_compare_newenergy/出海格局横向对标专报_宁德时代_vs_阳光电源.docx) · [Excel](customs_compare_newenergy/出海格局横向对标台账_宁德时代_vs_阳光电源.xlsx) · [JSON](customs_compare_newenergy/data.json) |
+| [battery·美国·含联系方式 · 海外采购商开发报告](customs_overseas_battery/README.md) | `overseas_buyers` | battery·美国·含联系方式 | [Word](customs_overseas_battery/海外采购商开发专报_battery·美国·含联系方式.docx) · [Excel](customs_overseas_battery/海外采购商开发名录_battery·美国·含联系方式.xlsx) · [JSON](customs_overseas_battery/data.json) |
 
-| 场景 | 真实使用需求 | 报告 |
-|---|---|---|
-| [新能源汽车出口画像](01-ev-export/README.md) | 请分析比亚迪股份有限公司的出口趋势、产品趋势、地区分布和海外认证。 | [HTML](01-ev-export/report.html) / [MD](01-ev-export/report.md) / [JSON](01-ev-export/report.json) |
-| [动力电池出口画像](02-battery-export/README.md) | 请查看宁德时代新能源科技股份有限公司的出口产品、地区和认证线索。 | [HTML](02-battery-export/report.html) / [MD](02-battery-export/report.md) / [JSON](02-battery-export/report.json) |
-| [家电出口结构](03-home-appliance-export/README.md) | 请分析海尔智家股份有限公司的出口产品结构与区域分布。 | [HTML](03-home-appliance-export/report.html) / [MD](03-home-appliance-export/report.md) / [JSON](03-home-appliance-export/report.json) |
-| [电子制造出口能力](05-electronics-contract-export/README.md) | 请评估立讯精密工业股份有限公司的外贸活跃度、产品和地区覆盖。 | [HTML](05-electronics-contract-export/report.html) / [MD](05-electronics-contract-export/report.md) / [JSON](05-electronics-contract-export/report.json) |
-| [手机厂商出口地区](06-smartphone-emerging-markets/README.md) | 请分析深圳传音控股股份有限公司的出口订单地区与产品趋势。 | [HTML](06-smartphone-emerging-markets/report.html) / [MD](06-smartphone-emerging-markets/report.md) / [JSON](06-smartphone-emerging-markets/report.json) |
-| [企业简称外贸解析](07-fuzzy-export-match/README.md) | 请用“美的集团”查询海关数据，并明确匹配主体。 | [HTML](07-fuzzy-export-match/report.html) / [MD](07-fuzzy-export-match/report.md) / [JSON](07-fuzzy-export-match/report.json) |
+## 说明与归档
 
-- [逐例验收结果](results.json) · [业务复核](review.json) · [证据摘要](evidence-index.json)
-- 完整测试记录仅存于本地 test-records/live-replaced-20261027/（仅本地审计用，不随本目录发布），不属于可展示示例。
-- 当前数据与结论限于原查询时点及公开样本；覆盖率不代表准确率或低风险。
+- 场景元数据清单：[scenarios.json](scenarios.json)
+- 以上示例均由实测数据按当前规范离线复编而成；各项指标口径、样本边界及局限详见各场景子目录 `README.md` 与报告文末「口径与边界」。
+- 早期历史验收批次（2026-10-27）原始记录保留在本地 `test-records/live-replaced-20261027/`（仅本地审计留档，不随远端仓库发布）。
+- 若场景包含 HTML 交互看板/报告，支持在浏览器中直接打开、离线交互筛选以及通过打印功能导出 PDF。

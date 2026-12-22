@@ -1,0 +1,5754 @@
+{
+  "schema_version": "v3",
+  "report_type": "customs_analysis",
+  "title": "宁德时代 vs 阳光电源 · 进出口情况比较报告",
+  "banner": "海关大数据报告",
+  "subject": {
+    "mode": "compare",
+    "scenario_mode": "compare",
+    "enterprise": "宁德时代 vs 阳光电源",
+    "matchKeyword": "宁德时代新能源科技股份有限公司、阳光电源股份有限公司",
+    "keywordType": "compare",
+    "match_raw": "宁德时代新能源科技股份有限公司,阳光电源股份有限公司",
+    "peers": [
+      "宁德时代新能源科技股份有限公司",
+      "阳光电源股份有限公司"
+    ],
+    "resolved": true
+  },
+  "abstract": "【全周期出海体量与增速】「阳光电源」出口规模占优，周期节奏分化明显：「宁德时代」覆盖 10 个出口年度（2016–2026），已披露出口合计 $2.92B（25,487 单），最近完整年（2025）出口 $190.56M（同比 -80.9%（2025 vs 2024））；「阳光电源」覆盖 15 个出口年度（2009–2026），已披露出口合计 $5.94B（260,439 单），最近完整年（2025）出口 $1.13B（同比 +69.6%（2025 vs 2024））。同时各方均保留多年度进口记录（宁德时代 进口合计 $19.82M；阳光电源 进口合计 $11.66M），呈现以出口主导、关键物料双向协同的全球供应链特征。",
+  "summary": "【全周期出海体量与增速】「阳光电源」出口规模占优，周期节奏分化明显：「宁德时代」覆盖 10 个出口年度（2016–2026），已披露出口合计 $2.92B（25,487 单），最近完整年（2025）出口 $190.56M（同比 -80.9%（2025 vs 2024））；「阳光电源」覆盖 15 个出口年度（2009–2026），已披露出口合计 $5.94B（260,439 单），最近完整年（2025）出口 $1.13B（同比 +69.6%（2025 vs 2024））。同时各方均保留多年度进口记录（宁德时代 进口合计 $19.82M；阳光电源 进口合计 $11.66M），呈现以出口主导、关键物料双向协同的全球供应链特征。",
+  "executive_summary": [
+    "【全周期出海体量与增速】「阳光电源」出口规模占优，周期节奏分化明显：「宁德时代」覆盖 10 个出口年度（2016–2026），已披露出口合计 $2.92B（25,487 单），最近完整年（2025）出口 $190.56M（同比 -80.9%（2025 vs 2024））；「阳光电源」覆盖 15 个出口年度（2009–2026），已披露出口合计 $5.94B（260,439 单），最近完整年（2025）出口 $1.13B（同比 +69.6%（2025 vs 2024））。同时各方均保留多年度进口记录（宁德时代 进口合计 $19.82M；阳光电源 进口合计 $11.66M），呈现以出口主导、关键物料双向协同的全球供应链特征。",
+    "【全量版图与重合/独占市场】重合市场 38 国，「阳光电源」覆盖广度领先：「宁德时代」覆盖有效目的国 49 国（Top1 为「德国」占约 44.5%，CR3 约 78.0%，HHI 2742/高度集中）；「阳光电源」覆盖有效目的国 81 国（Top1 为「印度」占约 43.2%，CR3 约 80.3%，HHI 2665/高度集中）。双方正面重合出口国共 38 国（头部重合：「印度」($2.58B)、「波兰」($1.41B)、「德国」($1.37B)、「越南」($927.09M)）；独占市场分别达 宁德时代 11 国、阳光电源 43 国，适合按「重合阵地正面抢单 + 独占前沿错位开拓」制定出海策略。",
+    "【HS品类结构与出海人才脉冲】「宁德时代」近3月外贸岗位发布情况领跑：「宁德时代」核心具体 HS 品类为 850760(锂离子蓄电池,7,367单)、8507600000(锂离子蓄电池,2,312单)、85076090(锂离子蓄电池,2,279单)（CR3 约 90.9%），近3月外贸招聘 5,146 岗（占累计 15.6%，涉海外/境外据点 16 处）；「阳光电源」核心具体 HS 品类为 85049090(变压器/逆变器零件,36,457单)、73181500(钢铁螺钉及螺栓紧固件,22,452单)、85361090(电路熔断器,14,009单)（CR3 约 55.4%），近3月外贸招聘 2,014 岗（占累计 9.0%，涉海外/境外据点 18 处）。建议围绕双方核心 HS 品类配套件与境外本地化招聘据点研判区域产能与渠道扩张重心。",
+    "【近期与历史合规记录核查】当前存续及近12月风险清洁：「宁德时代」核查 12 家关联主体（当前/近12月风险 0 项，历史已结记录 0 项）；「阳光电源」核查 12 家关联主体（当前/近12月风险 0 项，历史已结记录 1 项）。综合时效分层结论：当前清洁 · 仅存历史记录（近12月无新增实质风险，历史风险已过窗口或已移出）（时间切分点 2025-12-09）。其中检出 1 项 12 个月前已结/已移出历史记录，均不构成当前贸易履约障碍。"
+  ],
+  "executive_highlights": [
+    {
+      "tone": "navy",
+      "tag": "全周期出海体量与增速",
+      "title": "「阳光电源」出口规模占优，周期节奏分化明显",
+      "body": "「宁德时代」覆盖 10 个出口年度（2016–2026），已披露出口合计 $2.92B（25,487 单），最近完整年（2025）出口 $190.56M（同比 -80.9%（2025 vs 2024））；「阳光电源」覆盖 15 个出口年度（2009–2026），已披露出口合计 $5.94B（260,439 单），最近完整年（2025）出口 $1.13B（同比 +69.6%（2025 vs 2024））。同时各方均保留多年度进口记录（宁德时代 进口合计 $19.82M；阳光电源 进口合计 $11.66M），呈现以出口主导、关键物料双向协同的全球供应链特征。"
+    },
+    {
+      "tone": "ok",
+      "tag": "全量版图与重合/独占市场",
+      "title": "重合市场 38 国，「阳光电源」覆盖广度领先",
+      "body": "「宁德时代」覆盖有效目的国 49 国（Top1 为「德国」占约 44.5%，CR3 约 78.0%，HHI 2742/高度集中）；「阳光电源」覆盖有效目的国 81 国（Top1 为「印度」占约 43.2%，CR3 约 80.3%，HHI 2665/高度集中）。双方正面重合出口国共 38 国（头部重合：「印度」($2.58B)、「波兰」($1.41B)、「德国」($1.37B)、「越南」($927.09M)）；独占市场分别达 宁德时代 11 国、阳光电源 43 国，适合按「重合阵地正面抢单 + 独占前沿错位开拓」制定出海策略。"
+    },
+    {
+      "tone": "accent",
+      "tag": "HS品类结构与出海人才脉冲",
+      "title": "「宁德时代」近3月外贸岗位发布情况领跑",
+      "body": "「宁德时代」核心具体 HS 品类为 850760(锂离子蓄电池,7,367单)、8507600000(锂离子蓄电池,2,312单)、85076090(锂离子蓄电池,2,279单)（CR3 约 90.9%），近3月外贸招聘 5,146 岗（占累计 15.6%，涉海外/境外据点 16 处）；「阳光电源」核心具体 HS 品类为 85049090(变压器/逆变器零件,36,457单)、73181500(钢铁螺钉及螺栓紧固件,22,452单)、85361090(电路熔断器,14,009单)（CR3 约 55.4%），近3月外贸招聘 2,014 岗（占累计 9.0%，涉海外/境外据点 18 处）。建议围绕双方核心 HS 品类配套件与境外本地化招聘据点研判区域产能与渠道扩张重心。"
+    },
+    {
+      "tone": "ok",
+      "tag": "近期与历史合规记录核查",
+      "title": "当前存续及近12月风险清洁",
+      "body": "「宁德时代」核查 12 家关联主体（当前/近12月风险 0 项，历史已结记录 0 项）；「阳光电源」核查 12 家关联主体（当前/近12月风险 0 项，历史已结记录 1 项）。综合时效分层结论：当前清洁 · 仅存历史记录（近12月无新增实质风险，历史风险已过窗口或已移出）（时间切分点 2025-12-09）。其中检出 1 项 12 个月前已结/已移出历史记录，均不构成当前贸易履约障碍。"
+    }
+  ],
+  "metrics": [
+    {
+      "label": "参与对标企业",
+      "value": "2 家",
+      "hint": "宁德时代新能源科技股份有限公司、阳光电源股份有限公司"
+    },
+    {
+      "label": "已披露出口总额合计",
+      "value": "$8.86B",
+      "hint": "覆盖各方全周期已返回出口年度"
+    },
+    {
+      "label": "正面重合出口目的国",
+      "value": "38 国",
+      "hint": "独占前沿市场合计 54 国"
+    },
+    {
+      "label": "近3月外贸岗位发布情况",
+      "value": "7,160 岗",
+      "hint": "近三个月外贸相关岗位合计"
+    },
+    {
+      "label": "当前/近12月合规风险",
+      "value": "0 项",
+      "hint": "历史已结/已移出 1 项"
+    }
+  ],
+  "caliber": {
+    "match_target": "宁德时代新能源科技股份有限公司、阳光电源股份有限公司",
+    "match_type": "多企进出口情况比较（全量目的国+多年度进出口+合规记录）",
+    "data_scope": "对标主体为「宁德时代新能源科技股份有限公司、阳光电源股份有限公司」共 2 家企业；全量拉取多年度出口趋势（最长 15 年）、进口趋势、全量出口目的国（宁德时代 50/50 条、阳光电源 82/82 条）、具体 HS 品类结构、海外认证、外贸招聘画像及关联主体合规记录核查。",
+    "reference_basis": "公开海关进出口贸易统计、HS 编码商品订单分布、全量出口目的国提单聚合、海外产品认证、外贸岗位招聘及工商行政处罚/经营异常公示数据。",
+    "products": [
+      "出口趋势",
+      "进口趋势",
+      "出口产品趋势",
+      "出口订单地区分布",
+      "海外认证",
+      "外贸招聘画像",
+      "对外投资与合规双轨"
+    ],
+    "limit": "1. 公开性边界：基于公开海关提单聚合、海外认证、外贸招聘及工商合规公示数据形成；未披露的境外工厂本地直供、保税转口及非公开渠道订单不在覆盖范围内。 2. 完整年度与 YTD 口径：年度同比与峰值研判严格采用完整年度，当年未完整年度（YTD）单独标注不与完整年度直接同比。 3. 集中度与雷达推算：目的国 CR3/CR5/HHI（赫芬达尔指数，0–10000）基于剔除未披露目的国后的有效全量目的国推算；五维雷达为对标组内相对得分。 4. 近期与历史合规记录：穿透各主体及核心子公司行政处罚与经营异常，按「当前在列/近12个月」与「12个月前/已移出」双轨展示，不以历史已结记录否定当前信用。宁德时代新能源科技股目的国：上游 total=50，按单页 50 条预计 1 页，实际请求 1 页、取得 50 条，未纳入 0 条；已完整采集，停止原因 total_exhausted。阳光电源股份有限公司目的国：上游 total=82，按单页 50 条预计 2 页，实际请求 2 页、取得 82 条，未纳入 0 条；已完整采集，停止原因 total_exhausted。"
+  },
+  "core_analysis": {
+    "scenario_mode": "compare",
+    "sections": [
+      {
+        "key": "peer_matrix",
+        "title": "多企出海全景对照矩阵",
+        "kind": "table"
+      },
+      {
+        "key": "overlapping_markets",
+        "title": "正面重合出口目的国",
+        "kind": "table"
+      },
+      {
+        "key": "exclusive_markets",
+        "title": "各方独占前沿目的国",
+        "kind": "table"
+      },
+      {
+        "key": "compliance_dual_track",
+        "title": "关联主体合规时效双轨",
+        "kind": "table"
+      }
+    ],
+    "peer_compare": {
+      "subject_name": "宁德时代 vs 阳光电源",
+      "full_names": [
+        "宁德时代新能源科技股份有限公司",
+        "阳光电源股份有限公司"
+      ],
+      "peers": [
+        {
+          "name": "宁德时代新能源科技股份有限公司",
+          "short_name": "宁德时代",
+          "found_time": "-",
+          "export_years": 10,
+          "year_span": "2016–2026",
+          "export_by_year": {
+            "2025": {
+              "amount": 190562051.7694234,
+              "count": 5878.0
+            },
+            "2016": {
+              "amount": 0.0,
+              "count": 1.0
+            },
+            "2026": {
+              "amount": 184872753.74277732,
+              "count": 2516.0
+            },
+            "2018": {
+              "amount": 1119.0,
+              "count": 4.0
+            },
+            "2023": {
+              "amount": 731982722.5857935,
+              "count": 6211.0
+            },
+            "2024": {
+              "amount": 996532388.3648734,
+              "count": 7169.0
+            },
+            "2021": {
+              "amount": 94674730.8585949,
+              "count": 1213.0
+            },
+            "2022": {
+              "amount": 655657448.9107454,
+              "count": 2153.0
+            },
+            "2019": {
+              "amount": 9208148.839935303,
+              "count": 25.0
+            },
+            "2020": {
+              "amount": 57009241.90651636,
+              "count": 317.0
+            }
+          },
+          "export_total_usd": 2920500605.98,
+          "export_total_usd_display": "$2.92B",
+          "export_total_orders": 25487,
+          "latest_full_year": "2025",
+          "latest_full_usd": 190562051.77,
+          "latest_full_usd_display": "$190.56M",
+          "ytd_usd": 184872753.74,
+          "ytd_usd_display": "$184.87M",
+          "peak_year": "2024",
+          "peak_usd": 996532388.36,
+          "peak_usd_display": "$996.53M",
+          "yoy_pct": -80.9,
+          "yoy_label": "-80.9%（2025 vs 2024）",
+          "import_years": 7,
+          "import_total_usd": 19824814.72,
+          "import_total_usd_display": "$19.82M",
+          "import_total_orders": 577,
+          "import_by_year": {
+            "2020": 0.0,
+            "2021": 0.0,
+            "2022": 46074.02,
+            "2023": 69906.48,
+            "2024": 537074.54,
+            "2025": 18986402.31,
+            "2026": 185357.37
+          },
+          "net_trade_usd_display": "$2.90B（净出口）",
+          "region_upstream_total": 50,
+          "region_fetched_total": 50,
+          "valid_country_count": 49,
+          "undisclosed_region_orders": 241,
+          "region_total_usd": 2920500605.98,
+          "region_total_usd_display": "$2.92B",
+          "region_total_orders": 25246,
+          "top1_country": "德国",
+          "top1_share_pct": 44.5,
+          "cr3_pct": 78.0,
+          "cr5_pct": 87.5,
+          "hhi_usd": 2742.1,
+          "hhi_orders": 1318.7,
+          "hhi_grade": "高度集中",
+          "top_countries_display": "德国($1.30B)、越南($728.39M)、墨西哥($251.91M)、斯洛伐克($164.99M)",
+          "hs_specific_count": 9,
+          "hs_unclassified_orders": 6225,
+          "hs_cr3_pct": 90.9,
+          "top_hs": [
+            {
+              "hs_code": "850760",
+              "label": "850760（锂离子蓄电池）",
+              "orders": 7367
+            },
+            {
+              "hs_code": "8507600000",
+              "label": "8507600000（锂离子蓄电池）",
+              "orders": 2312
+            },
+            {
+              "hs_code": "85076090",
+              "label": "85076090（锂离子蓄电池）",
+              "orders": 2279
+            },
+            {
+              "hs_code": "850790",
+              "label": "850790（蓄电池零件）",
+              "orders": 260
+            },
+            {
+              "hs_code": "85444299",
+              "label": "85444299（带接头电力电缆/线束）",
+              "orders": 223
+            },
+            {
+              "hs_code": "85079099",
+              "label": "85079099（蓄电池零件）",
+              "orders": 212
+            },
+            {
+              "hs_code": "8507600100",
+              "label": "8507600100（锂离子蓄电池）",
+              "orders": 194
+            },
+            {
+              "hs_code": "85364990",
+              "label": "85364990（继电器/开关保护器）",
+              "orders": 177
+            }
+          ],
+          "top_hs_display": "850760(锂离子蓄电池,7,367单)、8507600000(锂离子蓄电池,2,312单)、85076090(锂离子蓄电池,2,279单)",
+          "cert_count": 0,
+          "cert_types_display": "当前公开库暂未返回",
+          "recruit_total": 32964,
+          "recruit_3m": 5146,
+          "recruit_3m_share_pct": 15.6,
+          "recruit_city_count": 92,
+          "overseas_hub_count": 16,
+          "overseas_hubs_display": "匈牙利市、英国伦敦市、香港油尖旺区市、韩国市、意大利市、香港沙田区市、印度尼西亚市、日本市",
+          "recruit_platforms_display": "target",
+          "recruit_positions_display": "客服、外贸员、美工、精品开发、运营",
+          "probed_entities": 12,
+          "current_compliance_alerts": 0,
+          "historical_compliance_records": 0,
+          "compliance_verdict": "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）",
+          "entity_probes": [
+            {
+              "name": "宁德时代新能源科技股份有限公司",
+              "role": "外贸主主体",
+              "ratio": "100%",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "宁德时代新能源供应链管理有限公司",
+              "role": "贸易关联子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "深圳市时代新能源供应链有限公司",
+              "role": "贸易关联子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "宁德时代(苏州)储能技术有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "宁德润源电能技术有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "宁德时代(罗源)新能源科技有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "宁德润和实业有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "成都金堂时代新材料科技有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "宁德时代新能源产业投资有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "宁德时代(山东)新能源科技有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "宁德时代(雅安)新材料科技有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "宁德时代(大同)新能源科技有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            }
+          ]
+        },
+        {
+          "name": "阳光电源股份有限公司",
+          "short_name": "阳光电源",
+          "found_time": "-",
+          "export_years": 15,
+          "year_span": "2009–2026",
+          "export_by_year": {
+            "2016": {
+              "amount": 0.0,
+              "count": 3.0
+            },
+            "2012": {
+              "amount": 0.0,
+              "count": 1.0
+            },
+            "2022": {
+              "amount": 810994738.0512127,
+              "count": 35062.0
+            },
+            "2025": {
+              "amount": 1130859137.9829237,
+              "count": 84110.0
+            },
+            "2020": {
+              "amount": 386887813.05372006,
+              "count": 12005.0
+            },
+            "2017": {
+              "amount": 4477.5,
+              "count": 2.0
+            },
+            "2013": {
+              "amount": 0.0,
+              "count": 3.0
+            },
+            "2018": {
+              "amount": 32919183.309824467,
+              "count": 168.0
+            },
+            "2009": {
+              "amount": 0.0,
+              "count": 1.0
+            },
+            "2024": {
+              "amount": 666873905.8637853,
+              "count": 39652.0
+            },
+            "2023": {
+              "amount": 1026018890.2437372,
+              "count": 30289.0
+            },
+            "2021": {
+              "amount": 510754872.85432565,
+              "count": 25414.0
+            },
+            "2014": {
+              "amount": 0.0,
+              "count": 1.0
+            },
+            "2019": {
+              "amount": 785254698.7614995,
+              "count": 4315.0
+            },
+            "2026": {
+              "amount": 588316280.2853351,
+              "count": 29413.0
+            }
+          },
+          "export_total_usd": 5938883997.91,
+          "export_total_usd_display": "$5.94B",
+          "export_total_orders": 260439,
+          "latest_full_year": "2025",
+          "latest_full_usd": 1130859137.98,
+          "latest_full_usd_display": "$1.13B",
+          "ytd_usd": 588316280.29,
+          "ytd_usd_display": "$588.32M",
+          "peak_year": "2025",
+          "peak_usd": 1130859137.98,
+          "peak_usd_display": "$1.13B",
+          "yoy_pct": 69.6,
+          "yoy_label": "+69.6%（2025 vs 2024）",
+          "import_years": 7,
+          "import_total_usd": 11663325.1,
+          "import_total_usd_display": "$11.66M",
+          "import_total_orders": 124,
+          "import_by_year": {
+            "2020": 0.0,
+            "2021": 9321063.0,
+            "2022": 10410.0,
+            "2023": 18198.55,
+            "2024": 521602.89,
+            "2025": 650418.98,
+            "2026": 1141631.68
+          },
+          "net_trade_usd_display": "$5.93B（净出口）",
+          "region_upstream_total": 82,
+          "region_fetched_total": 82,
+          "valid_country_count": 81,
+          "undisclosed_region_orders": 21,
+          "region_total_usd": 5938883997.91,
+          "region_total_usd_display": "$5.94B",
+          "region_total_orders": 260418,
+          "top1_country": "印度",
+          "top1_share_pct": 43.2,
+          "cr3_pct": 80.3,
+          "cr5_pct": 89.3,
+          "hhi_usd": 2664.7,
+          "hhi_orders": 7680.3,
+          "hhi_grade": "高度集中",
+          "top_countries_display": "印度($2.57B)、波兰($1.40B)、巴基斯坦($802.66M)、巴西($332.19M)",
+          "hs_specific_count": 9,
+          "hs_unclassified_orders": 127585,
+          "hs_cr3_pct": 55.4,
+          "top_hs": [
+            {
+              "hs_code": "85049090",
+              "label": "85049090（变压器/逆变器零件）",
+              "orders": 36457
+            },
+            {
+              "hs_code": "73181500",
+              "label": "73181500（钢铁螺钉及螺栓紧固件）",
+              "orders": 22452
+            },
+            {
+              "hs_code": "85361090",
+              "label": "85361090（电路熔断器）",
+              "orders": 14009
+            },
+            {
+              "hs_code": "85322990",
+              "label": "85322990（固定电容器）",
+              "orders": 13193
+            },
+            {
+              "hs_code": "85366190",
+              "label": "85366190（低压电路开关与保护）",
+              "orders": 11383
+            },
+            {
+              "hs_code": "85369090",
+              "label": "85369090（电路连接及保护装置）",
+              "orders": 10185
+            },
+            {
+              "hs_code": "85334090",
+              "label": "85334090（可变电阻器）",
+              "orders": 9019
+            },
+            {
+              "hs_code": "85442090",
+              "label": "85442090",
+              "orders": 7919
+            }
+          ],
+          "top_hs_display": "85049090(变压器/逆变器零件,36,457单)、73181500(钢铁螺钉及螺栓紧固件,22,452单)、85361090(电路熔断器,14,009单)",
+          "cert_count": 0,
+          "cert_types_display": "当前公开库暂未返回",
+          "recruit_total": 22438,
+          "recruit_3m": 2014,
+          "recruit_3m_share_pct": 9.0,
+          "recruit_city_count": 79,
+          "overseas_hub_count": 18,
+          "overseas_hubs_display": "欧洲市、澳大利亚市、埃及市、亚洲市、泰国市、阿联酋市、美国洛杉矶市、法国市",
+          "recruit_platforms_display": "速卖通、亚马逊、eBay、target",
+          "recruit_positions_display": "海外广告投放、客服、外贸员、美工、精品开发、运营",
+          "probed_entities": 12,
+          "current_compliance_alerts": 0,
+          "historical_compliance_records": 1,
+          "compliance_verdict": "当前清洁 · 仅存历史记录（近12月无新增实质风险，历史风险已过窗口或已移出）",
+          "entity_probes": [
+            {
+              "name": "阳光电源股份有限公司",
+              "role": "外贸主主体",
+              "ratio": "100%",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "合肥阳光中安新能源投资管理有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "合肥阳光多美能源科技有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "合肥阳光电气设备有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "东营阳光电源有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "阳光电源(南京)有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "山西同阳电源有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "马鞍山阳光储能科技有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "阳光电源(西安)有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "阳光电源(上海)有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            },
+            {
+              "name": "阳光电源设备(北京)有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前清洁·仅存历史记录",
+              "compliance_tier": "当前清洁·仅存历史记录",
+              "penalty_count": 0,
+              "anomaly_count": 1,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 1,
+              "current_alert_count": 0,
+              "historical_record_count": 1,
+              "compliance_flags": "历史已移出经营异常(1)",
+              "has_alert": false,
+              "has_any_record": true
+            },
+            {
+              "name": "阳光电源(珠海横琴)有限公司",
+              "role": "对外投资子公司",
+              "ratio": "1.0",
+              "risk_score": "-",
+              "risk_level": "当前及历史清洁",
+              "compliance_tier": "当前及历史清洁",
+              "penalty_count": 0,
+              "anomaly_count": 0,
+              "current_penalty_count": 0,
+              "historical_penalty_count": 0,
+              "current_anomaly_count": 0,
+              "historical_anomaly_count": 0,
+              "current_alert_count": 0,
+              "historical_record_count": 0,
+              "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+              "has_alert": false,
+              "has_any_record": false
+            }
+          ]
+        }
+      ],
+      "shared_years": [
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026(YTD)"
+      ],
+      "overlapping_markets": [
+        {
+          "country": "印度",
+          "combined_usd": 2577028186.81,
+          "combined_usd_display": "$2.58B",
+          "combined_orders": 228369,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $8.69M (408单 / 约0.3%) ｜ 阳光电源: $2.57B (227,961单 / 约43.2%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 8692878.98,
+              "amount_display": "$8.69M",
+              "orders": 408
+            },
+            "阳光电源": {
+              "amount": 2568335307.83,
+              "amount_display": "$2.57B",
+              "orders": 227961
+            }
+          }
+        },
+        {
+          "country": "波兰",
+          "combined_usd": 1405116681.59,
+          "combined_usd_display": "$1.41B",
+          "combined_orders": 4276,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $6.02M (21单 / 约0.2%) ｜ 阳光电源: $1.40B (4,255单 / 约23.6%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 6021655.51,
+              "amount_display": "$6.02M",
+              "orders": 21
+            },
+            "阳光电源": {
+              "amount": 1399095026.08,
+              "amount_display": "$1.40B",
+              "orders": 4255
+            }
+          }
+        },
+        {
+          "country": "德国",
+          "combined_usd": 1366805181.6,
+          "combined_usd_display": "$1.37B",
+          "combined_orders": 4473,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $1.30B (4,194单 / 约44.5%) ｜ 阳光电源: $68.21M (279单 / 约1.1%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 1298597449.68,
+              "amount_display": "$1.30B",
+              "orders": 4194
+            },
+            "阳光电源": {
+              "amount": 68207731.93,
+              "amount_display": "$68.21M",
+              "orders": 279
+            }
+          }
+        },
+        {
+          "country": "越南",
+          "combined_usd": 927089554.3,
+          "combined_usd_display": "$927.09M",
+          "combined_orders": 11057,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $728.39M (2,913单 / 约24.9%) ｜ 阳光电源: $198.70M (8,144单 / 约3.3%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 728392378.96,
+              "amount_display": "$728.39M",
+              "orders": 2913
+            },
+            "阳光电源": {
+              "amount": 198697175.34,
+              "amount_display": "$198.70M",
+              "orders": 8144
+            }
+          }
+        },
+        {
+          "country": "巴基斯坦",
+          "combined_usd": 811820926.74,
+          "combined_usd_display": "$811.82M",
+          "combined_orders": 2214,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $9.16M (59单 / 约0.3%) ｜ 阳光电源: $802.66M (2,155单 / 约13.5%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 9161985.14,
+              "amount_display": "$9.16M",
+              "orders": 59
+            },
+            "阳光电源": {
+              "amount": 802658941.6,
+              "amount_display": "$802.66M",
+              "orders": 2155
+            }
+          }
+        },
+        {
+          "country": "巴西",
+          "combined_usd": 347932882.08,
+          "combined_usd_display": "$347.93M",
+          "combined_orders": 3730,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $15.74M (246单 / 约0.5%) ｜ 阳光电源: $332.19M (3,484单 / 约5.6%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 15740399.89,
+              "amount_display": "$15.74M",
+              "orders": 246
+            },
+            "阳光电源": {
+              "amount": 332192482.19,
+              "amount_display": "$332.19M",
+              "orders": 3484
+            }
+          }
+        },
+        {
+          "country": "墨西哥",
+          "combined_usd": 268078651.22,
+          "combined_usd_display": "$268.08M",
+          "combined_orders": 1781,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $251.91M (669单 / 约8.6%) ｜ 阳光电源: $16.17M (1,112单 / 约0.3%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 251906135.53,
+              "amount_display": "$251.91M",
+              "orders": 669
+            },
+            "阳光电源": {
+              "amount": 16172515.68,
+              "amount_display": "$16.17M",
+              "orders": 1112
+            }
+          }
+        },
+        {
+          "country": "菲律宾",
+          "combined_usd": 213940347.37,
+          "combined_usd_display": "$213.94M",
+          "combined_orders": 2824,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $29.03M (1,336单 / 约1.0%) ｜ 阳光电源: $184.91M (1,488单 / 约3.1%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 29029734.37,
+              "amount_display": "$29.03M",
+              "orders": 1336
+            },
+            "阳光电源": {
+              "amount": 184910613.0,
+              "amount_display": "$184.91M",
+              "orders": 1488
+            }
+          }
+        },
+        {
+          "country": "土耳其",
+          "combined_usd": 129644515.78,
+          "combined_usd_display": "$129.64M",
+          "combined_orders": 709,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $112.58M (319单 / 约3.9%) ｜ 阳光电源: $17.06M (390单 / 约0.3%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 112584927.27,
+              "amount_display": "$112.58M",
+              "orders": 319
+            },
+            "阳光电源": {
+              "amount": 17059588.51,
+              "amount_display": "$17.06M",
+              "orders": 390
+            }
+          }
+        },
+        {
+          "country": "比利时",
+          "combined_usd": 107847726.5,
+          "combined_usd_display": "$107.85M",
+          "combined_orders": 213,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $107.85M (202单 / 约3.7%) ｜ 阳光电源: - (11单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 107847726.5,
+              "amount_display": "$107.85M",
+              "orders": 202
+            },
+            "阳光电源": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 11
+            }
+          }
+        },
+        {
+          "country": "马来西亚",
+          "combined_usd": 71823579.37,
+          "combined_usd_display": "$71.82M",
+          "combined_orders": 2458,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $14.45M (646单 / 约0.5%) ｜ 阳光电源: $57.38M (1,812单 / 约1.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 14445023.96,
+              "amount_display": "$14.45M",
+              "orders": 646
+            },
+            "阳光电源": {
+              "amount": 57378555.41,
+              "amount_display": "$57.38M",
+              "orders": 1812
+            }
+          }
+        },
+        {
+          "country": "西班牙",
+          "combined_usd": 61083980.75,
+          "combined_usd_display": "$61.08M",
+          "combined_orders": 2267,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $61.08M (1,241单 / 约2.1%) ｜ 阳光电源: - (1,026单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 61083980.75,
+              "amount_display": "$61.08M",
+              "orders": 1241
+            },
+            "阳光电源": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 1026
+            }
+          }
+        },
+        {
+          "country": "哈萨克斯坦",
+          "combined_usd": 60612411.86,
+          "combined_usd_display": "$60.61M",
+          "combined_orders": 2927,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $23.79M (117单 / 约0.8%) ｜ 阳光电源: $36.82M (2,810单 / 约0.6%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 23792687.3,
+              "amount_display": "$23.79M",
+              "orders": 117
+            },
+            "阳光电源": {
+              "amount": 36819724.55,
+              "amount_display": "$36.82M",
+              "orders": 2810
+            }
+          }
+        },
+        {
+          "country": "哥伦比亚",
+          "combined_usd": 49017688.39,
+          "combined_usd_display": "$49.02M",
+          "combined_orders": 798,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $2.35M (112单 / 约0.1%) ｜ 阳光电源: $46.67M (686单 / 约0.8%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 2346384.98,
+              "amount_display": "$2.35M",
+              "orders": 112
+            },
+            "阳光电源": {
+              "amount": 46671303.4,
+              "amount_display": "$46.67M",
+              "orders": 686
+            }
+          }
+        },
+        {
+          "country": "荷兰",
+          "combined_usd": 36631450.35,
+          "combined_usd_display": "$36.63M",
+          "combined_orders": 368,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $445.4K (221单 / 约0.0%) ｜ 阳光电源: $36.19M (147单 / 约0.6%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 445367.78,
+              "amount_display": "$445.4K",
+              "orders": 221
+            },
+            "阳光电源": {
+              "amount": 36186082.57,
+              "amount_display": "$36.19M",
+              "orders": 147
+            }
+          }
+        },
+        {
+          "country": "乌兹别克斯坦",
+          "combined_usd": 29776339.44,
+          "combined_usd_display": "$29.78M",
+          "combined_orders": 290,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $405.5K (1单 / 约0.0%) ｜ 阳光电源: $29.37M (289单 / 约0.5%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 405487.59,
+              "amount_display": "$405.5K",
+              "orders": 1
+            },
+            "阳光电源": {
+              "amount": 29370851.85,
+              "amount_display": "$29.37M",
+              "orders": 289
+            }
+          }
+        },
+        {
+          "country": "捷克",
+          "combined_usd": 24772340.62,
+          "combined_usd_display": "$24.77M",
+          "combined_orders": 71,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $23.39M (67单 / 约0.8%) ｜ 阳光电源: $1.38M (4单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 23393357.28,
+              "amount_display": "$23.39M",
+              "orders": 67
+            },
+            "阳光电源": {
+              "amount": 1378983.34,
+              "amount_display": "$1.38M",
+              "orders": 4
+            }
+          }
+        },
+        {
+          "country": "肯尼亚",
+          "combined_usd": 21571735.56,
+          "combined_usd_display": "$21.57M",
+          "combined_orders": 155,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $3.1K (6单 / 约0.0%) ｜ 阳光电源: $21.57M (149单 / 约0.4%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 3055.66,
+              "amount_display": "$3.1K",
+              "orders": 6
+            },
+            "阳光电源": {
+              "amount": 21568679.9,
+              "amount_display": "$21.57M",
+              "orders": 149
+            }
+          }
+        },
+        {
+          "country": "印度尼西亚",
+          "combined_usd": 14862603.81,
+          "combined_usd_display": "$14.86M",
+          "combined_orders": 2714,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $3.12M (1,594单 / 约0.1%) ｜ 阳光电源: $11.75M (1,120单 / 约0.2%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 3116869.82,
+              "amount_display": "$3.12M",
+              "orders": 1594
+            },
+            "阳光电源": {
+              "amount": 11745733.99,
+              "amount_display": "$11.75M",
+              "orders": 1120
+            }
+          }
+        },
+        {
+          "country": "法国",
+          "combined_usd": 12010280.61,
+          "combined_usd_display": "$12.01M",
+          "combined_orders": 43,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $12.01M (41单 / 约0.4%) ｜ 阳光电源: - (2单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 12010280.61,
+              "amount_display": "$12.01M",
+              "orders": 41
+            },
+            "阳光电源": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 2
+            }
+          }
+        },
+        {
+          "country": "斯里兰卡",
+          "combined_usd": 7822541.46,
+          "combined_usd_display": "$7.82M",
+          "combined_orders": 206,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $80.5K (3单 / 约0.0%) ｜ 阳光电源: $7.74M (203单 / 约0.1%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 80546.22,
+              "amount_display": "$80.5K",
+              "orders": 3
+            },
+            "阳光电源": {
+              "amount": 7741995.23,
+              "amount_display": "$7.74M",
+              "orders": 203
+            }
+          }
+        },
+        {
+          "country": "英国",
+          "combined_usd": 7565208.73,
+          "combined_usd_display": "$7.57M",
+          "combined_orders": 774,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $7.57M (638单 / 约0.3%) ｜ 阳光电源: - (136单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 7565208.73,
+              "amount_display": "$7.57M",
+              "orders": 638
+            },
+            "阳光电源": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 136
+            }
+          }
+        },
+        {
+          "country": "美国",
+          "combined_usd": 7140285.99,
+          "combined_usd_display": "$7.14M",
+          "combined_orders": 6950,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $7.05M (6,831单 / 约0.2%) ｜ 阳光电源: $87.8K (119单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 7052451.49,
+              "amount_display": "$7.05M",
+              "orders": 6831
+            },
+            "阳光电源": {
+              "amount": 87834.5,
+              "amount_display": "$87.8K",
+              "orders": 119
+            }
+          }
+        },
+        {
+          "country": "意大利",
+          "combined_usd": 6720847.87,
+          "combined_usd_display": "$6.72M",
+          "combined_orders": 926,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $6.72M (876单 / 约0.2%) ｜ 阳光电源: - (50单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 6720847.87,
+              "amount_display": "$6.72M",
+              "orders": 876
+            },
+            "阳光电源": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 50
+            }
+          }
+        },
+        {
+          "country": "多米尼加",
+          "combined_usd": 3973274.31,
+          "combined_usd_display": "$3.97M",
+          "combined_orders": 778,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: - (1单 / 约0.0%) ｜ 阳光电源: $3.97M (777单 / 约0.1%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 1
+            },
+            "阳光电源": {
+              "amount": 3973274.31,
+              "amount_display": "$3.97M",
+              "orders": 777
+            }
+          }
+        },
+        {
+          "country": "俄罗斯",
+          "combined_usd": 2607467.94,
+          "combined_usd_display": "$2.61M",
+          "combined_orders": 37,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $1.37M (4单 / 约0.0%) ｜ 阳光电源: $1.23M (33单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 1374120.97,
+              "amount_display": "$1.37M",
+              "orders": 4
+            },
+            "阳光电源": {
+              "amount": 1233346.97,
+              "amount_display": "$1.23M",
+              "orders": 33
+            }
+          }
+        },
+        {
+          "country": "巴拿马",
+          "combined_usd": 1869766.93,
+          "combined_usd_display": "$1.87M",
+          "combined_orders": 109,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $422.0K (60单 / 约0.0%) ｜ 阳光电源: $1.45M (49单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 422009.89,
+              "amount_display": "$422.0K",
+              "orders": 60
+            },
+            "阳光电源": {
+              "amount": 1447757.04,
+              "amount_display": "$1.45M",
+              "orders": 49
+            }
+          }
+        },
+        {
+          "country": "科特迪瓦",
+          "combined_usd": 957800.48,
+          "combined_usd_display": "$957.8K",
+          "combined_orders": 17,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: - (3单 / 约0.0%) ｜ 阳光电源: $957.8K (14单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 3
+            },
+            "阳光电源": {
+              "amount": 957800.48,
+              "amount_display": "$957.8K",
+              "orders": 14
+            }
+          }
+        },
+        {
+          "country": "葡萄牙",
+          "combined_usd": 314690.97,
+          "combined_usd_display": "$314.7K",
+          "combined_orders": 26,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $314.7K (8单 / 约0.0%) ｜ 阳光电源: - (18单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 314690.97,
+              "amount_display": "$314.7K",
+              "orders": 8
+            },
+            "阳光电源": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 18
+            }
+          }
+        },
+        {
+          "country": "澳大利亚",
+          "combined_usd": 163381.03,
+          "combined_usd_display": "$163.4K",
+          "combined_orders": 118,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $163.4K (49单 / 约0.0%) ｜ 阳光电源: - (69单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 163381.03,
+              "amount_display": "$163.4K",
+              "orders": 49
+            },
+            "阳光电源": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 69
+            }
+          }
+        },
+        {
+          "country": "巴拉圭",
+          "combined_usd": 136957.92,
+          "combined_usd_display": "$137.0K",
+          "combined_orders": 97,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: $137.0K (86单 / 约0.0%) ｜ 阳光电源: - (11单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 136957.92,
+              "amount_display": "$137.0K",
+              "orders": 86
+            },
+            "阳光电源": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 11
+            }
+          }
+        },
+        {
+          "country": "厄瓜多尔",
+          "combined_usd": 92811.33,
+          "combined_usd_display": "$92.8K",
+          "combined_orders": 108,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: $30.3K (98单 / 约0.0%) ｜ 阳光电源: $62.5K (10单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 30280.87,
+              "amount_display": "$30.3K",
+              "orders": 98
+            },
+            "阳光电源": {
+              "amount": 62530.46,
+              "amount_display": "$62.5K",
+              "orders": 10
+            }
+          }
+        },
+        {
+          "country": "斯洛文尼亚",
+          "combined_usd": 0.0,
+          "combined_usd_display": "-",
+          "combined_orders": 1688,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: - (1,685单 / 约0.0%) ｜ 阳光电源: - (3单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 1685
+            },
+            "阳光电源": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 3
+            }
+          }
+        },
+        {
+          "country": "立陶宛",
+          "combined_usd": 0.0,
+          "combined_usd_display": "-",
+          "combined_orders": 34,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: - (32单 / 约0.0%) ｜ 阳光电源: - (2单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 32
+            },
+            "阳光电源": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 2
+            }
+          }
+        },
+        {
+          "country": "新西兰",
+          "combined_usd": 0.0,
+          "combined_usd_display": "-",
+          "combined_orders": 8,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: - (6单 / 约0.0%) ｜ 阳光电源: - (2单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 6
+            },
+            "阳光电源": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 2
+            }
+          }
+        },
+        {
+          "country": "秘鲁",
+          "combined_usd": 0.0,
+          "combined_usd_display": "-",
+          "combined_orders": 7,
+          "leader": "阳光电源",
+          "breakdown_display": "宁德时代: - (3单 / 约0.0%) ｜ 阳光电源: - (4单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 3
+            },
+            "阳光电源": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 4
+            }
+          }
+        },
+        {
+          "country": "新加坡",
+          "combined_usd": 0.0,
+          "combined_usd_display": "-",
+          "combined_orders": 6,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: - (4单 / 约0.0%) ｜ 阳光电源: - (2单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 4
+            },
+            "阳光电源": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 2
+            }
+          }
+        },
+        {
+          "country": "塞内加尔",
+          "combined_usd": 0.0,
+          "combined_usd_display": "-",
+          "combined_orders": 4,
+          "leader": "宁德时代",
+          "breakdown_display": "宁德时代: - (2单 / 约0.0%) ｜ 阳光电源: - (2单 / 约0.0%)",
+          "per_peer": {
+            "宁德时代": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 2
+            },
+            "阳光电源": {
+              "amount": 0.0,
+              "amount_display": "-",
+              "orders": 2
+            }
+          }
+        }
+      ],
+      "exclusive_markets": [
+        {
+          "owner": "宁德时代",
+          "owner_full": "宁德时代新能源科技股份有限公司",
+          "country": "斯洛伐克",
+          "amount": 164985959.59,
+          "amount_display": "$164.99M",
+          "orders": 289,
+          "weight_ton": 5789.9,
+          "share_display": "约 5.65%"
+        },
+        {
+          "owner": "宁德时代",
+          "owner_full": "宁德时代新能源科技股份有限公司",
+          "country": "奥地利",
+          "amount": 16554350.86,
+          "amount_display": "$16.55M",
+          "orders": 49,
+          "weight_ton": 424.6,
+          "share_display": "约 0.57%"
+        },
+        {
+          "owner": "宁德时代",
+          "owner_full": "宁德时代新能源科技股份有限公司",
+          "country": "匈牙利",
+          "amount": 3642247.25,
+          "amount_display": "$3.64M",
+          "orders": 6,
+          "weight_ton": 116.4,
+          "share_display": "约 0.12%"
+        },
+        {
+          "owner": "宁德时代",
+          "owner_full": "宁德时代新能源科技股份有限公司",
+          "country": "白俄罗斯",
+          "amount": 1558329.31,
+          "amount_display": "$1.56M",
+          "orders": 3,
+          "weight_ton": 55.6,
+          "share_display": "约 0.05%"
+        },
+        {
+          "owner": "宁德时代",
+          "owner_full": "宁德时代新能源科技股份有限公司",
+          "country": "塞尔维亚",
+          "amount": 539152.94,
+          "amount_display": "$539.2K",
+          "orders": 1,
+          "weight_ton": 20.5,
+          "share_display": "约 0.02%"
+        },
+        {
+          "owner": "宁德时代",
+          "owner_full": "宁德时代新能源科技股份有限公司",
+          "country": "瑞典",
+          "amount": 342302.51,
+          "amount_display": "$342.3K",
+          "orders": 51,
+          "weight_ton": 1237.4,
+          "share_display": "约 0.01%"
+        },
+        {
+          "owner": "宁德时代",
+          "owner_full": "宁德时代新能源科技股份有限公司",
+          "country": "克罗地亚",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 29,
+          "weight_ton": 1882.9,
+          "share_display": "-"
+        },
+        {
+          "owner": "宁德时代",
+          "owner_full": "宁德时代新能源科技股份有限公司",
+          "country": "加拿大",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 12,
+          "weight_ton": 920.6,
+          "share_display": "-"
+        },
+        {
+          "owner": "宁德时代",
+          "owner_full": "宁德时代新能源科技股份有限公司",
+          "country": "留尼汪",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 2,
+          "weight_ton": 50.6,
+          "share_display": "-"
+        },
+        {
+          "owner": "宁德时代",
+          "owner_full": "宁德时代新能源科技股份有限公司",
+          "country": "芬兰",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 1,
+          "weight_ton": 2.5,
+          "share_display": "-"
+        },
+        {
+          "owner": "宁德时代",
+          "owner_full": "宁德时代新能源科技股份有限公司",
+          "country": "韩国",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 1,
+          "weight_ton": 3.0,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "孟加拉国",
+          "amount": 32801082.21,
+          "amount_display": "$32.80M",
+          "orders": 192,
+          "weight_ton": 3896.1,
+          "share_display": "约 0.55%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "乌干达",
+          "amount": 16620963.22,
+          "amount_display": "$16.62M",
+          "orders": 69,
+          "weight_ton": 860.6,
+          "share_display": "约 0.28%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "乌克兰",
+          "amount": 9514430.0,
+          "amount_display": "$9.51M",
+          "orders": 66,
+          "weight_ton": 212.6,
+          "share_display": "约 0.16%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "纳米比亚",
+          "amount": 8099574.56,
+          "amount_display": "$8.10M",
+          "orders": 16,
+          "weight_ton": 291.3,
+          "share_display": "约 0.14%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "格鲁吉亚",
+          "amount": 7640938.5,
+          "amount_display": "$7.64M",
+          "orders": 38,
+          "weight_ton": 328.2,
+          "share_display": "约 0.13%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "刚果（金）",
+          "amount": 7396729.98,
+          "amount_display": "$7.40M",
+          "orders": 58,
+          "weight_ton": 585.2,
+          "share_display": "约 0.12%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "坦桑尼亚",
+          "amount": 4416065.46,
+          "amount_display": "$4.42M",
+          "orders": 34,
+          "weight_ton": 432.0,
+          "share_display": "约 0.07%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "尼日利亚",
+          "amount": 2940890.84,
+          "amount_display": "$2.94M",
+          "orders": 33,
+          "weight_ton": 144.6,
+          "share_display": "约 0.05%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "哥斯达黎加",
+          "amount": 1756722.93,
+          "amount_display": "$1.76M",
+          "orders": 214,
+          "weight_ton": 150.5,
+          "share_display": "约 0.03%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "博茨瓦纳",
+          "amount": 1469336.77,
+          "amount_display": "$1.47M",
+          "orders": 9,
+          "weight_ton": 1.8,
+          "share_display": "约 0.02%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "利比里亚",
+          "amount": 1036324.8,
+          "amount_display": "$1.04M",
+          "orders": 5,
+          "weight_ton": 76.9,
+          "share_display": "约 0.02%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "中非",
+          "amount": 444254.0,
+          "amount_display": "$444.3K",
+          "orders": 17,
+          "weight_ton": 0.0,
+          "share_display": "约 0.01%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "蒙古",
+          "amount": 258951.27,
+          "amount_display": "$259.0K",
+          "orders": 23,
+          "weight_ton": 0.0,
+          "share_display": "约 0.00%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "乍得",
+          "amount": 177255.42,
+          "amount_display": "$177.3K",
+          "orders": 7,
+          "weight_ton": 28.8,
+          "share_display": "约 0.00%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "阿塞拜疆",
+          "amount": 173862.0,
+          "amount_display": "$173.9K",
+          "orders": 2,
+          "weight_ton": 42.8,
+          "share_display": "约 0.00%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "加纳",
+          "amount": 50629.42,
+          "amount_display": "$50.6K",
+          "orders": 6,
+          "weight_ton": 31.1,
+          "share_display": "约 0.00%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "危地马拉",
+          "amount": 35951.84,
+          "amount_display": "$36.0K",
+          "orders": 32,
+          "weight_ton": 0.0,
+          "share_display": "约 0.00%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "马拉维",
+          "amount": 31975.0,
+          "amount_display": "$32.0K",
+          "orders": 6,
+          "weight_ton": 1.0,
+          "share_display": "约 0.00%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "南苏丹",
+          "amount": 27873.49,
+          "amount_display": "$27.9K",
+          "orders": 6,
+          "weight_ton": 0.9,
+          "share_display": "约 0.00%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "马达加斯加",
+          "amount": 25265.03,
+          "amount_display": "$25.3K",
+          "orders": 9,
+          "weight_ton": 37.3,
+          "share_display": "约 0.00%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "亚美尼亚",
+          "amount": 11085.0,
+          "amount_display": "$11.1K",
+          "orders": 2,
+          "weight_ton": 0.2,
+          "share_display": "约 0.00%"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "沙特阿拉伯",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 162,
+          "weight_ton": 12442.0,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "泰国",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 103,
+          "weight_ton": 1390.2,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "以色列",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 97,
+          "weight_ton": 1996.7,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "希腊",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 89,
+          "weight_ton": 3019.1,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "南非",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 70,
+          "weight_ton": 1303.2,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "阿联酋",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 50,
+          "weight_ton": 1006.4,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "智利",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 49,
+          "weight_ton": 742.8,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "也门",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 25,
+          "weight_ton": 419.9,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "黎巴嫩",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 24,
+          "weight_ton": 352.1,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "莫桑比克",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 19,
+          "weight_ton": 204.5,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "卡塔尔",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 15,
+          "weight_ton": 341.1,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "百慕大",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 10,
+          "weight_ton": 146.3,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "突尼斯",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 10,
+          "weight_ton": 78.5,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "伊拉克",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 5,
+          "weight_ton": 109.6,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "爱尔兰",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 4,
+          "weight_ton": 43.5,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "埃及",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 3,
+          "weight_ton": 73.7,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "约旦",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 3,
+          "weight_ton": 84.8,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "苏丹",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 3,
+          "weight_ton": 13.9,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "摩洛哥",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 2,
+          "weight_ton": 30.5,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "罗马尼亚",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 1,
+          "weight_ton": 552.0,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "阿尔及利亚",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 1,
+          "weight_ton": 4.6,
+          "share_display": "-"
+        },
+        {
+          "owner": "阳光电源",
+          "owner_full": "阳光电源股份有限公司",
+          "country": "阿曼",
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 1,
+          "weight_ton": 9.1,
+          "share_display": "-"
+        }
+      ],
+      "exclusive_counts": {
+        "宁德时代": 11,
+        "阳光电源": 43
+      },
+      "top12_countries": [
+        "印度",
+        "波兰",
+        "德国",
+        "越南",
+        "巴基斯坦",
+        "巴西",
+        "墨西哥",
+        "菲律宾",
+        "斯洛伐克",
+        "土耳其",
+        "比利时",
+        "马来西亚"
+      ],
+      "kpis": {
+        "peer_count": 2,
+        "combined_export_usd_display": "$8.86B",
+        "total_valid_countries_sum": 130,
+        "overlap_country_count": 38,
+        "exclusive_country_total": 54,
+        "total_recruit_3m": 7160,
+        "current_compliance_alerts": 0,
+        "historical_compliance_records": 1
+      },
+      "risk_dual_track": {
+        "cutoff_date": "2025-12-09",
+        "months": 12,
+        "verdict": "当前清洁 · 仅存历史记录（近12月无新增实质风险，历史风险已过窗口或已移出）",
+        "current_count": 0,
+        "historical_count": 1,
+        "current_items": [],
+        "historical_items": [
+          {
+            "category": "历史经营异常（已移出）",
+            "count": 1,
+            "latest_date": "2024-10-16",
+            "label": "历史已移出经营异常 1 条"
+          }
+        ],
+        "dimensions": {
+          "anomalies": {
+            "total": 1,
+            "current": 0,
+            "historical": 1,
+            "active_in_list": 0,
+            "removed": 1
+          }
+        }
+      },
+      "executive_highlights": [
+        {
+          "tone": "navy",
+          "tag": "全周期出海体量与增速",
+          "title": "「阳光电源」出口规模占优，周期节奏分化明显",
+          "body": "「宁德时代」覆盖 10 个出口年度（2016–2026），已披露出口合计 $2.92B（25,487 单），最近完整年（2025）出口 $190.56M（同比 -80.9%（2025 vs 2024））；「阳光电源」覆盖 15 个出口年度（2009–2026），已披露出口合计 $5.94B（260,439 单），最近完整年（2025）出口 $1.13B（同比 +69.6%（2025 vs 2024））。同时各方均保留多年度进口记录（宁德时代 进口合计 $19.82M；阳光电源 进口合计 $11.66M），呈现以出口主导、关键物料双向协同的全球供应链特征。"
+        },
+        {
+          "tone": "ok",
+          "tag": "全量版图与重合/独占市场",
+          "title": "重合市场 38 国，「阳光电源」覆盖广度领先",
+          "body": "「宁德时代」覆盖有效目的国 49 国（Top1 为「德国」占约 44.5%，CR3 约 78.0%，HHI 2742/高度集中）；「阳光电源」覆盖有效目的国 81 国（Top1 为「印度」占约 43.2%，CR3 约 80.3%，HHI 2665/高度集中）。双方正面重合出口国共 38 国（头部重合：「印度」($2.58B)、「波兰」($1.41B)、「德国」($1.37B)、「越南」($927.09M)）；独占市场分别达 宁德时代 11 国、阳光电源 43 国，适合按「重合阵地正面抢单 + 独占前沿错位开拓」制定出海策略。"
+        },
+        {
+          "tone": "accent",
+          "tag": "HS品类结构与出海人才脉冲",
+          "title": "「宁德时代」近3月外贸招聘脉冲领跑",
+          "body": "「宁德时代」核心具体 HS 品类为 850760(锂离子蓄电池,7,367单)、8507600000(锂离子蓄电池,2,312单)、85076090(锂离子蓄电池,2,279单)（CR3 约 90.9%），近3月外贸招聘 5,146 岗（占累计 15.6%，涉海外/境外据点 16 处）；「阳光电源」核心具体 HS 品类为 85049090(变压器/逆变器零件,36,457单)、73181500(钢铁螺钉及螺栓紧固件,22,452单)、85361090(电路熔断器,14,009单)（CR3 约 55.4%），近3月外贸招聘 2,014 岗（占累计 9.0%，涉海外/境外据点 18 处）。建议围绕双方核心 HS 品类配套件与境外本地化招聘据点研判区域产能与渠道扩张重心。"
+        },
+        {
+          "tone": "ok",
+          "tag": "近期与历史合规记录核查",
+          "title": "当前存续及近12月风险清洁",
+          "body": "「宁德时代」核查 12 家关联主体（当前/近12月风险 0 项，历史已结记录 0 项）；「阳光电源」核查 12 家关联主体（当前/近12月风险 0 项，历史已结记录 1 项）。综合时效分层结论：当前清洁 · 仅存历史记录（近12月无新增实质风险，历史风险已过窗口或已移出）（时间切分点 2025-12-09）。其中检出 1 项 12 个月前已结/已移出历史记录，均不构成当前贸易履约障碍。"
+        }
+      ],
+      "charts": {
+        "export_usd_line": {
+          "type": "line",
+          "x": [
+            "2016",
+            "2017",
+            "2018",
+            "2019",
+            "2020",
+            "2021",
+            "2022",
+            "2023",
+            "2024",
+            "2025",
+            "2026(YTD)"
+          ],
+          "series": [
+            {
+              "name": "宁德时代(百万美元)",
+              "data": [
+                0.0,
+                0.0,
+                0.0,
+                9.21,
+                57.01,
+                94.67,
+                655.66,
+                731.98,
+                996.53,
+                190.56,
+                184.87
+              ]
+            },
+            {
+              "name": "阳光电源(百万美元)",
+              "data": [
+                0.0,
+                0.0,
+                32.92,
+                785.25,
+                386.89,
+                510.75,
+                810.99,
+                1026.02,
+                666.87,
+                1130.86,
+                588.32
+              ]
+            }
+          ],
+          "area": false,
+          "unit": "M",
+          "show_labels": false
+        },
+        "market_hbar": {
+          "type": "bar",
+          "orient": "h",
+          "names": [
+            "马来西亚",
+            "比利时",
+            "土耳其",
+            "斯洛伐克",
+            "菲律宾",
+            "墨西哥",
+            "巴西",
+            "巴基斯坦",
+            "越南",
+            "德国",
+            "波兰",
+            "印度"
+          ],
+          "series": [
+            {
+              "name": "宁德时代",
+              "data": [
+                14.4,
+                107.8,
+                112.6,
+                165.0,
+                29.0,
+                251.9,
+                15.7,
+                9.2,
+                728.4,
+                1298.6,
+                6.0,
+                8.7
+              ]
+            },
+            {
+              "name": "阳光电源",
+              "data": [
+                57.4,
+                0.0,
+                17.1,
+                0.0,
+                184.9,
+                16.2,
+                332.2,
+                802.7,
+                198.7,
+                68.2,
+                1399.1,
+                2568.3
+              ]
+            }
+          ],
+          "unit": "M",
+          "show_labels": true
+        },
+        "conc_bar": {
+          "type": "bar",
+          "orient": "v",
+          "names": [
+            "Top1目的国占比(%)",
+            "目的国CR3(%)",
+            "目的国CR5(%)",
+            "近3月招聘占比(%)"
+          ],
+          "series": [
+            {
+              "name": "宁德时代",
+              "data": [
+                44.5,
+                78.0,
+                87.5,
+                15.6
+              ]
+            },
+            {
+              "name": "阳光电源",
+              "data": [
+                43.2,
+                80.3,
+                89.3,
+                9.0
+              ]
+            }
+          ],
+          "unit": "%",
+          "show_labels": true
+        },
+        "radar": {
+          "type": "radar",
+          "indicators": [
+            {
+              "name": "全周期出口规模",
+              "max": 100
+            },
+            {
+              "name": "目的国覆盖广度",
+              "max": 100
+            },
+            {
+              "name": "市场分散度(1-HHI)",
+              "max": 100
+            },
+            {
+              "name": "近完整年出口动能",
+              "max": 100
+            },
+            {
+              "name": "外贸招聘脉冲(近3月)",
+              "max": 100
+            }
+          ],
+          "series": [
+            {
+              "name": "宁德时代",
+              "value": [
+                49.2,
+                60.5,
+                98.9,
+                16.9,
+                100.0
+              ]
+            },
+            {
+              "name": "阳光电源",
+              "value": [
+                100.0,
+                100.0,
+                100.0,
+                100.0,
+                39.1
+              ]
+            }
+          ]
+        }
+      },
+      "data_hygiene": {
+        "raw_records": 191,
+        "clean_records": 191,
+        "dedup_removed": 0,
+        "anomaly_count": 2,
+        "findings_and_actions": [
+          {
+            "问题类型": "全量目的国多页拉全与未披露目的国桶隔离",
+            "发现情况": "已全量拉取各方全部出口目的国明细（宁德时代 50/50 条、阳光电源 82/82 条），其中在 2 家企业中识别出提单未标注目的国聚合记录共 262 笔订单。",
+            "处理方式": "未披露目的国记录已自动单独隔离，不计入有效目的国数量、重合/独占国家集合及 CR3/HHI 市场集中度计算。"
+          },
+          {
+            "问题类型": "完整年度与 YTD 口径隔离及 HS 未分类记录剥离",
+            "发现情况": "共核查原始海关/外贸明细 191 条（清洗有效 191 条，去重 0 条），同步识别 2026 年未完整年度（YTD）及未分类 HS 桶。",
+            "处理方式": "同比增速与峰值严格基于相邻完整年度计算；HS 品类集中度严格剔除未分类记录，确保跨企横向对比口径一致。"
+          },
+          {
+            "问题类型": "行政处罚与经营异常时效双轨切分",
+            "发现情况": "穿透核查各方母公司及对外投资子公司共 24 家，发现当前/近12月风险 0 项、历史已结/已移出 1 项。",
+            "处理方式": "以 2025-12-09 为12个月窗口切分点，结合移出日期严格区分当前存续风险与历史背景记录。"
+          }
+        ],
+        "summary_text": "已完成 2 家企业全量目的国（宁德时代 50/50 条、阳光电源 82/82 条）、多年度进出口与关联主体合规记录核查，隔离未披露目的国 262 笔订单并统一完整年度口径。"
+      },
+      "caliber_formal": {
+        "data_scope": "对标主体为「宁德时代新能源科技股份有限公司、阳光电源股份有限公司」共 2 家企业；全量拉取多年度出口趋势（最长 15 年）、进口趋势、全量出口目的国（宁德时代 50/50 条、阳光电源 82/82 条）、具体 HS 品类结构、海外认证、外贸招聘画像及关联主体合规记录核查。",
+        "reference_basis": "公开海关进出口贸易统计、HS 编码商品订单分布、全量出口目的国提单聚合、海外产品认证、外贸岗位招聘及工商行政处罚/经营异常公示数据。",
+        "attention_points": [
+          "公开性边界：基于公开海关提单聚合、海外认证、外贸招聘及工商合规公示数据形成；未披露的境外工厂本地直供、保税转口及非公开渠道订单不在覆盖范围内。",
+          "完整年度与 YTD 口径：年度同比与峰值研判严格采用完整年度，当年未完整年度（YTD）单独标注不与完整年度直接同比。",
+          "集中度与雷达推算：目的国 CR3/CR5/HHI（赫芬达尔指数，0–10000）基于剔除未披露目的国后的有效全量目的国推算；五维雷达为对标组内相对得分。",
+          "近期与历史合规记录：穿透各主体及核心子公司行政处罚与经营异常，按「当前在列/近12个月」与「12个月前/已移出」双轨展示，不以历史已结记录否定当前信用。"
+        ],
+        "attention_text": "1. 公开性边界：基于公开海关提单聚合、海外认证、外贸招聘及工商合规公示数据形成；未披露的境外工厂本地直供、保税转口及非公开渠道订单不在覆盖范围内。 2. 完整年度与 YTD 口径：年度同比与峰值研判严格采用完整年度，当年未完整年度（YTD）单独标注不与完整年度直接同比。 3. 集中度与雷达推算：目的国 CR3/CR5/HHI（赫芬达尔指数，0–10000）基于剔除未披露目的国后的有效全量目的国推算；五维雷达为对标组内相对得分。 4. 近期与历史合规记录：穿透各主体及核心子公司行政处罚与经营异常，按「当前在列/近12个月」与「12个月前/已移出」双轨展示，不以历史已结记录否定当前信用。"
+      },
+      "dry_run": false
+    },
+    "peer_matrix": [
+      {
+        "name": "宁德时代新能源科技股份有限公司",
+        "short_name": "宁德时代",
+        "found_time": "-",
+        "export_years": 10,
+        "year_span": "2016–2026",
+        "export_by_year": {
+          "2025": {
+            "amount": 190562051.7694234,
+            "count": 5878.0
+          },
+          "2016": {
+            "amount": 0.0,
+            "count": 1.0
+          },
+          "2026": {
+            "amount": 184872753.74277732,
+            "count": 2516.0
+          },
+          "2018": {
+            "amount": 1119.0,
+            "count": 4.0
+          },
+          "2023": {
+            "amount": 731982722.5857935,
+            "count": 6211.0
+          },
+          "2024": {
+            "amount": 996532388.3648734,
+            "count": 7169.0
+          },
+          "2021": {
+            "amount": 94674730.8585949,
+            "count": 1213.0
+          },
+          "2022": {
+            "amount": 655657448.9107454,
+            "count": 2153.0
+          },
+          "2019": {
+            "amount": 9208148.839935303,
+            "count": 25.0
+          },
+          "2020": {
+            "amount": 57009241.90651636,
+            "count": 317.0
+          }
+        },
+        "export_total_usd": 2920500605.98,
+        "export_total_usd_display": "$2.92B",
+        "export_total_orders": 25487,
+        "latest_full_year": "2025",
+        "latest_full_usd": 190562051.77,
+        "latest_full_usd_display": "$190.56M",
+        "ytd_usd": 184872753.74,
+        "ytd_usd_display": "$184.87M",
+        "peak_year": "2024",
+        "peak_usd": 996532388.36,
+        "peak_usd_display": "$996.53M",
+        "yoy_pct": -80.9,
+        "yoy_label": "-80.9%（2025 vs 2024）",
+        "import_years": 7,
+        "import_total_usd": 19824814.72,
+        "import_total_usd_display": "$19.82M",
+        "import_total_orders": 577,
+        "import_by_year": {
+          "2020": 0.0,
+          "2021": 0.0,
+          "2022": 46074.02,
+          "2023": 69906.48,
+          "2024": 537074.54,
+          "2025": 18986402.31,
+          "2026": 185357.37
+        },
+        "net_trade_usd_display": "$2.90B（净出口）",
+        "region_upstream_total": 50,
+        "region_fetched_total": 50,
+        "valid_country_count": 49,
+        "undisclosed_region_orders": 241,
+        "region_total_usd": 2920500605.98,
+        "region_total_usd_display": "$2.92B",
+        "region_total_orders": 25246,
+        "top1_country": "德国",
+        "top1_share_pct": 44.5,
+        "cr3_pct": 78.0,
+        "cr5_pct": 87.5,
+        "hhi_usd": 2742.1,
+        "hhi_orders": 1318.7,
+        "hhi_grade": "高度集中",
+        "top_countries_display": "德国($1.30B)、越南($728.39M)、墨西哥($251.91M)、斯洛伐克($164.99M)",
+        "hs_specific_count": 9,
+        "hs_unclassified_orders": 6225,
+        "hs_cr3_pct": 90.9,
+        "top_hs": [
+          {
+            "hs_code": "850760",
+            "label": "850760（锂离子蓄电池）",
+            "orders": 7367
+          },
+          {
+            "hs_code": "8507600000",
+            "label": "8507600000（锂离子蓄电池）",
+            "orders": 2312
+          },
+          {
+            "hs_code": "85076090",
+            "label": "85076090（锂离子蓄电池）",
+            "orders": 2279
+          },
+          {
+            "hs_code": "850790",
+            "label": "850790（蓄电池零件）",
+            "orders": 260
+          },
+          {
+            "hs_code": "85444299",
+            "label": "85444299（带接头电力电缆/线束）",
+            "orders": 223
+          },
+          {
+            "hs_code": "85079099",
+            "label": "85079099（蓄电池零件）",
+            "orders": 212
+          },
+          {
+            "hs_code": "8507600100",
+            "label": "8507600100（锂离子蓄电池）",
+            "orders": 194
+          },
+          {
+            "hs_code": "85364990",
+            "label": "85364990（继电器/开关保护器）",
+            "orders": 177
+          }
+        ],
+        "top_hs_display": "850760(锂离子蓄电池,7,367单)、8507600000(锂离子蓄电池,2,312单)、85076090(锂离子蓄电池,2,279单)",
+        "cert_count": 0,
+        "cert_types_display": "当前公开库暂未返回",
+        "recruit_total": 32964,
+        "recruit_3m": 5146,
+        "recruit_3m_share_pct": 15.6,
+        "recruit_city_count": 92,
+        "overseas_hub_count": 16,
+        "overseas_hubs_display": "匈牙利市、英国伦敦市、香港油尖旺区市、韩国市、意大利市、香港沙田区市、印度尼西亚市、日本市",
+        "recruit_platforms_display": "target",
+        "recruit_positions_display": "客服、外贸员、美工、精品开发、运营",
+        "probed_entities": 12,
+        "current_compliance_alerts": 0,
+        "historical_compliance_records": 0,
+        "compliance_verdict": "低风险清洁（当前及历史公开维度均未见异常或涉诉记录）",
+        "entity_probes": [
+          {
+            "name": "宁德时代新能源科技股份有限公司",
+            "role": "外贸主主体",
+            "ratio": "100%",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "宁德时代新能源供应链管理有限公司",
+            "role": "贸易关联子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "深圳市时代新能源供应链有限公司",
+            "role": "贸易关联子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "宁德时代(苏州)储能技术有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "宁德润源电能技术有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "宁德时代(罗源)新能源科技有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "宁德润和实业有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "成都金堂时代新材料科技有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "宁德时代新能源产业投资有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "宁德时代(山东)新能源科技有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "宁德时代(雅安)新材料科技有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "宁德时代(大同)新能源科技有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          }
+        ]
+      },
+      {
+        "name": "阳光电源股份有限公司",
+        "short_name": "阳光电源",
+        "found_time": "-",
+        "export_years": 15,
+        "year_span": "2009–2026",
+        "export_by_year": {
+          "2016": {
+            "amount": 0.0,
+            "count": 3.0
+          },
+          "2012": {
+            "amount": 0.0,
+            "count": 1.0
+          },
+          "2022": {
+            "amount": 810994738.0512127,
+            "count": 35062.0
+          },
+          "2025": {
+            "amount": 1130859137.9829237,
+            "count": 84110.0
+          },
+          "2020": {
+            "amount": 386887813.05372006,
+            "count": 12005.0
+          },
+          "2017": {
+            "amount": 4477.5,
+            "count": 2.0
+          },
+          "2013": {
+            "amount": 0.0,
+            "count": 3.0
+          },
+          "2018": {
+            "amount": 32919183.309824467,
+            "count": 168.0
+          },
+          "2009": {
+            "amount": 0.0,
+            "count": 1.0
+          },
+          "2024": {
+            "amount": 666873905.8637853,
+            "count": 39652.0
+          },
+          "2023": {
+            "amount": 1026018890.2437372,
+            "count": 30289.0
+          },
+          "2021": {
+            "amount": 510754872.85432565,
+            "count": 25414.0
+          },
+          "2014": {
+            "amount": 0.0,
+            "count": 1.0
+          },
+          "2019": {
+            "amount": 785254698.7614995,
+            "count": 4315.0
+          },
+          "2026": {
+            "amount": 588316280.2853351,
+            "count": 29413.0
+          }
+        },
+        "export_total_usd": 5938883997.91,
+        "export_total_usd_display": "$5.94B",
+        "export_total_orders": 260439,
+        "latest_full_year": "2025",
+        "latest_full_usd": 1130859137.98,
+        "latest_full_usd_display": "$1.13B",
+        "ytd_usd": 588316280.29,
+        "ytd_usd_display": "$588.32M",
+        "peak_year": "2025",
+        "peak_usd": 1130859137.98,
+        "peak_usd_display": "$1.13B",
+        "yoy_pct": 69.6,
+        "yoy_label": "+69.6%（2025 vs 2024）",
+        "import_years": 7,
+        "import_total_usd": 11663325.1,
+        "import_total_usd_display": "$11.66M",
+        "import_total_orders": 124,
+        "import_by_year": {
+          "2020": 0.0,
+          "2021": 9321063.0,
+          "2022": 10410.0,
+          "2023": 18198.55,
+          "2024": 521602.89,
+          "2025": 650418.98,
+          "2026": 1141631.68
+        },
+        "net_trade_usd_display": "$5.93B（净出口）",
+        "region_upstream_total": 82,
+        "region_fetched_total": 82,
+        "valid_country_count": 81,
+        "undisclosed_region_orders": 21,
+        "region_total_usd": 5938883997.91,
+        "region_total_usd_display": "$5.94B",
+        "region_total_orders": 260418,
+        "top1_country": "印度",
+        "top1_share_pct": 43.2,
+        "cr3_pct": 80.3,
+        "cr5_pct": 89.3,
+        "hhi_usd": 2664.7,
+        "hhi_orders": 7680.3,
+        "hhi_grade": "高度集中",
+        "top_countries_display": "印度($2.57B)、波兰($1.40B)、巴基斯坦($802.66M)、巴西($332.19M)",
+        "hs_specific_count": 9,
+        "hs_unclassified_orders": 127585,
+        "hs_cr3_pct": 55.4,
+        "top_hs": [
+          {
+            "hs_code": "85049090",
+            "label": "85049090（变压器/逆变器零件）",
+            "orders": 36457
+          },
+          {
+            "hs_code": "73181500",
+            "label": "73181500（钢铁螺钉及螺栓紧固件）",
+            "orders": 22452
+          },
+          {
+            "hs_code": "85361090",
+            "label": "85361090（电路熔断器）",
+            "orders": 14009
+          },
+          {
+            "hs_code": "85322990",
+            "label": "85322990（固定电容器）",
+            "orders": 13193
+          },
+          {
+            "hs_code": "85366190",
+            "label": "85366190（低压电路开关与保护）",
+            "orders": 11383
+          },
+          {
+            "hs_code": "85369090",
+            "label": "85369090（电路连接及保护装置）",
+            "orders": 10185
+          },
+          {
+            "hs_code": "85334090",
+            "label": "85334090（可变电阻器）",
+            "orders": 9019
+          },
+          {
+            "hs_code": "85442090",
+            "label": "85442090",
+            "orders": 7919
+          }
+        ],
+        "top_hs_display": "85049090(变压器/逆变器零件,36,457单)、73181500(钢铁螺钉及螺栓紧固件,22,452单)、85361090(电路熔断器,14,009单)",
+        "cert_count": 0,
+        "cert_types_display": "当前公开库暂未返回",
+        "recruit_total": 22438,
+        "recruit_3m": 2014,
+        "recruit_3m_share_pct": 9.0,
+        "recruit_city_count": 79,
+        "overseas_hub_count": 18,
+        "overseas_hubs_display": "欧洲市、澳大利亚市、埃及市、亚洲市、泰国市、阿联酋市、美国洛杉矶市、法国市",
+        "recruit_platforms_display": "速卖通、亚马逊、eBay、target",
+        "recruit_positions_display": "海外广告投放、客服、外贸员、美工、精品开发、运营",
+        "probed_entities": 12,
+        "current_compliance_alerts": 0,
+        "historical_compliance_records": 1,
+        "compliance_verdict": "当前清洁 · 仅存历史记录（近12月无新增实质风险，历史风险已过窗口或已移出）",
+        "entity_probes": [
+          {
+            "name": "阳光电源股份有限公司",
+            "role": "外贸主主体",
+            "ratio": "100%",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "合肥阳光中安新能源投资管理有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "合肥阳光多美能源科技有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "合肥阳光电气设备有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "东营阳光电源有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "阳光电源(南京)有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "山西同阳电源有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "马鞍山阳光储能科技有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "阳光电源(西安)有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "阳光电源(上海)有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          },
+          {
+            "name": "阳光电源设备(北京)有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前清洁·仅存历史记录",
+            "compliance_tier": "当前清洁·仅存历史记录",
+            "penalty_count": 0,
+            "anomaly_count": 1,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 1,
+            "current_alert_count": 0,
+            "historical_record_count": 1,
+            "compliance_flags": "历史已移出经营异常(1)",
+            "has_alert": false,
+            "has_any_record": true
+          },
+          {
+            "name": "阳光电源(珠海横琴)有限公司",
+            "role": "对外投资子公司",
+            "ratio": "1.0",
+            "risk_score": "-",
+            "risk_level": "当前及历史清洁",
+            "compliance_tier": "当前及历史清洁",
+            "penalty_count": 0,
+            "anomaly_count": 0,
+            "current_penalty_count": 0,
+            "historical_penalty_count": 0,
+            "current_anomaly_count": 0,
+            "historical_anomaly_count": 0,
+            "current_alert_count": 0,
+            "historical_record_count": 0,
+            "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+            "has_alert": false,
+            "has_any_record": false
+          }
+        ]
+      }
+    ],
+    "overlapping_markets": [
+      {
+        "country": "印度",
+        "combined_usd": 2577028186.81,
+        "combined_usd_display": "$2.58B",
+        "combined_orders": 228369,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $8.69M (408单 / 约0.3%) ｜ 阳光电源: $2.57B (227,961单 / 约43.2%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 8692878.98,
+            "amount_display": "$8.69M",
+            "orders": 408
+          },
+          "阳光电源": {
+            "amount": 2568335307.83,
+            "amount_display": "$2.57B",
+            "orders": 227961
+          }
+        }
+      },
+      {
+        "country": "波兰",
+        "combined_usd": 1405116681.59,
+        "combined_usd_display": "$1.41B",
+        "combined_orders": 4276,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $6.02M (21单 / 约0.2%) ｜ 阳光电源: $1.40B (4,255单 / 约23.6%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 6021655.51,
+            "amount_display": "$6.02M",
+            "orders": 21
+          },
+          "阳光电源": {
+            "amount": 1399095026.08,
+            "amount_display": "$1.40B",
+            "orders": 4255
+          }
+        }
+      },
+      {
+        "country": "德国",
+        "combined_usd": 1366805181.6,
+        "combined_usd_display": "$1.37B",
+        "combined_orders": 4473,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $1.30B (4,194单 / 约44.5%) ｜ 阳光电源: $68.21M (279单 / 约1.1%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 1298597449.68,
+            "amount_display": "$1.30B",
+            "orders": 4194
+          },
+          "阳光电源": {
+            "amount": 68207731.93,
+            "amount_display": "$68.21M",
+            "orders": 279
+          }
+        }
+      },
+      {
+        "country": "越南",
+        "combined_usd": 927089554.3,
+        "combined_usd_display": "$927.09M",
+        "combined_orders": 11057,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $728.39M (2,913单 / 约24.9%) ｜ 阳光电源: $198.70M (8,144单 / 约3.3%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 728392378.96,
+            "amount_display": "$728.39M",
+            "orders": 2913
+          },
+          "阳光电源": {
+            "amount": 198697175.34,
+            "amount_display": "$198.70M",
+            "orders": 8144
+          }
+        }
+      },
+      {
+        "country": "巴基斯坦",
+        "combined_usd": 811820926.74,
+        "combined_usd_display": "$811.82M",
+        "combined_orders": 2214,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $9.16M (59单 / 约0.3%) ｜ 阳光电源: $802.66M (2,155单 / 约13.5%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 9161985.14,
+            "amount_display": "$9.16M",
+            "orders": 59
+          },
+          "阳光电源": {
+            "amount": 802658941.6,
+            "amount_display": "$802.66M",
+            "orders": 2155
+          }
+        }
+      },
+      {
+        "country": "巴西",
+        "combined_usd": 347932882.08,
+        "combined_usd_display": "$347.93M",
+        "combined_orders": 3730,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $15.74M (246单 / 约0.5%) ｜ 阳光电源: $332.19M (3,484单 / 约5.6%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 15740399.89,
+            "amount_display": "$15.74M",
+            "orders": 246
+          },
+          "阳光电源": {
+            "amount": 332192482.19,
+            "amount_display": "$332.19M",
+            "orders": 3484
+          }
+        }
+      },
+      {
+        "country": "墨西哥",
+        "combined_usd": 268078651.22,
+        "combined_usd_display": "$268.08M",
+        "combined_orders": 1781,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $251.91M (669单 / 约8.6%) ｜ 阳光电源: $16.17M (1,112单 / 约0.3%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 251906135.53,
+            "amount_display": "$251.91M",
+            "orders": 669
+          },
+          "阳光电源": {
+            "amount": 16172515.68,
+            "amount_display": "$16.17M",
+            "orders": 1112
+          }
+        }
+      },
+      {
+        "country": "菲律宾",
+        "combined_usd": 213940347.37,
+        "combined_usd_display": "$213.94M",
+        "combined_orders": 2824,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $29.03M (1,336单 / 约1.0%) ｜ 阳光电源: $184.91M (1,488单 / 约3.1%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 29029734.37,
+            "amount_display": "$29.03M",
+            "orders": 1336
+          },
+          "阳光电源": {
+            "amount": 184910613.0,
+            "amount_display": "$184.91M",
+            "orders": 1488
+          }
+        }
+      },
+      {
+        "country": "土耳其",
+        "combined_usd": 129644515.78,
+        "combined_usd_display": "$129.64M",
+        "combined_orders": 709,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $112.58M (319单 / 约3.9%) ｜ 阳光电源: $17.06M (390单 / 约0.3%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 112584927.27,
+            "amount_display": "$112.58M",
+            "orders": 319
+          },
+          "阳光电源": {
+            "amount": 17059588.51,
+            "amount_display": "$17.06M",
+            "orders": 390
+          }
+        }
+      },
+      {
+        "country": "比利时",
+        "combined_usd": 107847726.5,
+        "combined_usd_display": "$107.85M",
+        "combined_orders": 213,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $107.85M (202单 / 约3.7%) ｜ 阳光电源: - (11单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 107847726.5,
+            "amount_display": "$107.85M",
+            "orders": 202
+          },
+          "阳光电源": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 11
+          }
+        }
+      },
+      {
+        "country": "马来西亚",
+        "combined_usd": 71823579.37,
+        "combined_usd_display": "$71.82M",
+        "combined_orders": 2458,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $14.45M (646单 / 约0.5%) ｜ 阳光电源: $57.38M (1,812单 / 约1.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 14445023.96,
+            "amount_display": "$14.45M",
+            "orders": 646
+          },
+          "阳光电源": {
+            "amount": 57378555.41,
+            "amount_display": "$57.38M",
+            "orders": 1812
+          }
+        }
+      },
+      {
+        "country": "西班牙",
+        "combined_usd": 61083980.75,
+        "combined_usd_display": "$61.08M",
+        "combined_orders": 2267,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $61.08M (1,241单 / 约2.1%) ｜ 阳光电源: - (1,026单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 61083980.75,
+            "amount_display": "$61.08M",
+            "orders": 1241
+          },
+          "阳光电源": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 1026
+          }
+        }
+      },
+      {
+        "country": "哈萨克斯坦",
+        "combined_usd": 60612411.86,
+        "combined_usd_display": "$60.61M",
+        "combined_orders": 2927,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $23.79M (117单 / 约0.8%) ｜ 阳光电源: $36.82M (2,810单 / 约0.6%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 23792687.3,
+            "amount_display": "$23.79M",
+            "orders": 117
+          },
+          "阳光电源": {
+            "amount": 36819724.55,
+            "amount_display": "$36.82M",
+            "orders": 2810
+          }
+        }
+      },
+      {
+        "country": "哥伦比亚",
+        "combined_usd": 49017688.39,
+        "combined_usd_display": "$49.02M",
+        "combined_orders": 798,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $2.35M (112单 / 约0.1%) ｜ 阳光电源: $46.67M (686单 / 约0.8%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 2346384.98,
+            "amount_display": "$2.35M",
+            "orders": 112
+          },
+          "阳光电源": {
+            "amount": 46671303.4,
+            "amount_display": "$46.67M",
+            "orders": 686
+          }
+        }
+      },
+      {
+        "country": "荷兰",
+        "combined_usd": 36631450.35,
+        "combined_usd_display": "$36.63M",
+        "combined_orders": 368,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $445.4K (221单 / 约0.0%) ｜ 阳光电源: $36.19M (147单 / 约0.6%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 445367.78,
+            "amount_display": "$445.4K",
+            "orders": 221
+          },
+          "阳光电源": {
+            "amount": 36186082.57,
+            "amount_display": "$36.19M",
+            "orders": 147
+          }
+        }
+      },
+      {
+        "country": "乌兹别克斯坦",
+        "combined_usd": 29776339.44,
+        "combined_usd_display": "$29.78M",
+        "combined_orders": 290,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $405.5K (1单 / 约0.0%) ｜ 阳光电源: $29.37M (289单 / 约0.5%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 405487.59,
+            "amount_display": "$405.5K",
+            "orders": 1
+          },
+          "阳光电源": {
+            "amount": 29370851.85,
+            "amount_display": "$29.37M",
+            "orders": 289
+          }
+        }
+      },
+      {
+        "country": "捷克",
+        "combined_usd": 24772340.62,
+        "combined_usd_display": "$24.77M",
+        "combined_orders": 71,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $23.39M (67单 / 约0.8%) ｜ 阳光电源: $1.38M (4单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 23393357.28,
+            "amount_display": "$23.39M",
+            "orders": 67
+          },
+          "阳光电源": {
+            "amount": 1378983.34,
+            "amount_display": "$1.38M",
+            "orders": 4
+          }
+        }
+      },
+      {
+        "country": "肯尼亚",
+        "combined_usd": 21571735.56,
+        "combined_usd_display": "$21.57M",
+        "combined_orders": 155,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $3.1K (6单 / 约0.0%) ｜ 阳光电源: $21.57M (149单 / 约0.4%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 3055.66,
+            "amount_display": "$3.1K",
+            "orders": 6
+          },
+          "阳光电源": {
+            "amount": 21568679.9,
+            "amount_display": "$21.57M",
+            "orders": 149
+          }
+        }
+      },
+      {
+        "country": "印度尼西亚",
+        "combined_usd": 14862603.81,
+        "combined_usd_display": "$14.86M",
+        "combined_orders": 2714,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $3.12M (1,594单 / 约0.1%) ｜ 阳光电源: $11.75M (1,120单 / 约0.2%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 3116869.82,
+            "amount_display": "$3.12M",
+            "orders": 1594
+          },
+          "阳光电源": {
+            "amount": 11745733.99,
+            "amount_display": "$11.75M",
+            "orders": 1120
+          }
+        }
+      },
+      {
+        "country": "法国",
+        "combined_usd": 12010280.61,
+        "combined_usd_display": "$12.01M",
+        "combined_orders": 43,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $12.01M (41单 / 约0.4%) ｜ 阳光电源: - (2单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 12010280.61,
+            "amount_display": "$12.01M",
+            "orders": 41
+          },
+          "阳光电源": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 2
+          }
+        }
+      },
+      {
+        "country": "斯里兰卡",
+        "combined_usd": 7822541.46,
+        "combined_usd_display": "$7.82M",
+        "combined_orders": 206,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $80.5K (3单 / 约0.0%) ｜ 阳光电源: $7.74M (203单 / 约0.1%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 80546.22,
+            "amount_display": "$80.5K",
+            "orders": 3
+          },
+          "阳光电源": {
+            "amount": 7741995.23,
+            "amount_display": "$7.74M",
+            "orders": 203
+          }
+        }
+      },
+      {
+        "country": "英国",
+        "combined_usd": 7565208.73,
+        "combined_usd_display": "$7.57M",
+        "combined_orders": 774,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $7.57M (638单 / 约0.3%) ｜ 阳光电源: - (136单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 7565208.73,
+            "amount_display": "$7.57M",
+            "orders": 638
+          },
+          "阳光电源": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 136
+          }
+        }
+      },
+      {
+        "country": "美国",
+        "combined_usd": 7140285.99,
+        "combined_usd_display": "$7.14M",
+        "combined_orders": 6950,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $7.05M (6,831单 / 约0.2%) ｜ 阳光电源: $87.8K (119单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 7052451.49,
+            "amount_display": "$7.05M",
+            "orders": 6831
+          },
+          "阳光电源": {
+            "amount": 87834.5,
+            "amount_display": "$87.8K",
+            "orders": 119
+          }
+        }
+      },
+      {
+        "country": "意大利",
+        "combined_usd": 6720847.87,
+        "combined_usd_display": "$6.72M",
+        "combined_orders": 926,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $6.72M (876单 / 约0.2%) ｜ 阳光电源: - (50单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 6720847.87,
+            "amount_display": "$6.72M",
+            "orders": 876
+          },
+          "阳光电源": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 50
+          }
+        }
+      },
+      {
+        "country": "多米尼加",
+        "combined_usd": 3973274.31,
+        "combined_usd_display": "$3.97M",
+        "combined_orders": 778,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: - (1单 / 约0.0%) ｜ 阳光电源: $3.97M (777单 / 约0.1%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 1
+          },
+          "阳光电源": {
+            "amount": 3973274.31,
+            "amount_display": "$3.97M",
+            "orders": 777
+          }
+        }
+      },
+      {
+        "country": "俄罗斯",
+        "combined_usd": 2607467.94,
+        "combined_usd_display": "$2.61M",
+        "combined_orders": 37,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $1.37M (4单 / 约0.0%) ｜ 阳光电源: $1.23M (33单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 1374120.97,
+            "amount_display": "$1.37M",
+            "orders": 4
+          },
+          "阳光电源": {
+            "amount": 1233346.97,
+            "amount_display": "$1.23M",
+            "orders": 33
+          }
+        }
+      },
+      {
+        "country": "巴拿马",
+        "combined_usd": 1869766.93,
+        "combined_usd_display": "$1.87M",
+        "combined_orders": 109,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $422.0K (60单 / 约0.0%) ｜ 阳光电源: $1.45M (49单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 422009.89,
+            "amount_display": "$422.0K",
+            "orders": 60
+          },
+          "阳光电源": {
+            "amount": 1447757.04,
+            "amount_display": "$1.45M",
+            "orders": 49
+          }
+        }
+      },
+      {
+        "country": "科特迪瓦",
+        "combined_usd": 957800.48,
+        "combined_usd_display": "$957.8K",
+        "combined_orders": 17,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: - (3单 / 约0.0%) ｜ 阳光电源: $957.8K (14单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 3
+          },
+          "阳光电源": {
+            "amount": 957800.48,
+            "amount_display": "$957.8K",
+            "orders": 14
+          }
+        }
+      },
+      {
+        "country": "葡萄牙",
+        "combined_usd": 314690.97,
+        "combined_usd_display": "$314.7K",
+        "combined_orders": 26,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $314.7K (8单 / 约0.0%) ｜ 阳光电源: - (18单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 314690.97,
+            "amount_display": "$314.7K",
+            "orders": 8
+          },
+          "阳光电源": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 18
+          }
+        }
+      },
+      {
+        "country": "澳大利亚",
+        "combined_usd": 163381.03,
+        "combined_usd_display": "$163.4K",
+        "combined_orders": 118,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $163.4K (49单 / 约0.0%) ｜ 阳光电源: - (69单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 163381.03,
+            "amount_display": "$163.4K",
+            "orders": 49
+          },
+          "阳光电源": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 69
+          }
+        }
+      },
+      {
+        "country": "巴拉圭",
+        "combined_usd": 136957.92,
+        "combined_usd_display": "$137.0K",
+        "combined_orders": 97,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: $137.0K (86单 / 约0.0%) ｜ 阳光电源: - (11单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 136957.92,
+            "amount_display": "$137.0K",
+            "orders": 86
+          },
+          "阳光电源": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 11
+          }
+        }
+      },
+      {
+        "country": "厄瓜多尔",
+        "combined_usd": 92811.33,
+        "combined_usd_display": "$92.8K",
+        "combined_orders": 108,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: $30.3K (98单 / 约0.0%) ｜ 阳光电源: $62.5K (10单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 30280.87,
+            "amount_display": "$30.3K",
+            "orders": 98
+          },
+          "阳光电源": {
+            "amount": 62530.46,
+            "amount_display": "$62.5K",
+            "orders": 10
+          }
+        }
+      },
+      {
+        "country": "斯洛文尼亚",
+        "combined_usd": 0.0,
+        "combined_usd_display": "-",
+        "combined_orders": 1688,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: - (1,685单 / 约0.0%) ｜ 阳光电源: - (3单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 1685
+          },
+          "阳光电源": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 3
+          }
+        }
+      },
+      {
+        "country": "立陶宛",
+        "combined_usd": 0.0,
+        "combined_usd_display": "-",
+        "combined_orders": 34,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: - (32单 / 约0.0%) ｜ 阳光电源: - (2单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 32
+          },
+          "阳光电源": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 2
+          }
+        }
+      },
+      {
+        "country": "新西兰",
+        "combined_usd": 0.0,
+        "combined_usd_display": "-",
+        "combined_orders": 8,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: - (6单 / 约0.0%) ｜ 阳光电源: - (2单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 6
+          },
+          "阳光电源": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 2
+          }
+        }
+      },
+      {
+        "country": "秘鲁",
+        "combined_usd": 0.0,
+        "combined_usd_display": "-",
+        "combined_orders": 7,
+        "leader": "阳光电源",
+        "breakdown_display": "宁德时代: - (3单 / 约0.0%) ｜ 阳光电源: - (4单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 3
+          },
+          "阳光电源": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 4
+          }
+        }
+      },
+      {
+        "country": "新加坡",
+        "combined_usd": 0.0,
+        "combined_usd_display": "-",
+        "combined_orders": 6,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: - (4单 / 约0.0%) ｜ 阳光电源: - (2单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 4
+          },
+          "阳光电源": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 2
+          }
+        }
+      },
+      {
+        "country": "塞内加尔",
+        "combined_usd": 0.0,
+        "combined_usd_display": "-",
+        "combined_orders": 4,
+        "leader": "宁德时代",
+        "breakdown_display": "宁德时代: - (2单 / 约0.0%) ｜ 阳光电源: - (2单 / 约0.0%)",
+        "per_peer": {
+          "宁德时代": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 2
+          },
+          "阳光电源": {
+            "amount": 0.0,
+            "amount_display": "-",
+            "orders": 2
+          }
+        }
+      }
+    ],
+    "exclusive_markets": [
+      {
+        "owner": "宁德时代",
+        "owner_full": "宁德时代新能源科技股份有限公司",
+        "country": "斯洛伐克",
+        "amount": 164985959.59,
+        "amount_display": "$164.99M",
+        "orders": 289,
+        "weight_ton": 5789.9,
+        "share_display": "约 5.65%"
+      },
+      {
+        "owner": "宁德时代",
+        "owner_full": "宁德时代新能源科技股份有限公司",
+        "country": "奥地利",
+        "amount": 16554350.86,
+        "amount_display": "$16.55M",
+        "orders": 49,
+        "weight_ton": 424.6,
+        "share_display": "约 0.57%"
+      },
+      {
+        "owner": "宁德时代",
+        "owner_full": "宁德时代新能源科技股份有限公司",
+        "country": "匈牙利",
+        "amount": 3642247.25,
+        "amount_display": "$3.64M",
+        "orders": 6,
+        "weight_ton": 116.4,
+        "share_display": "约 0.12%"
+      },
+      {
+        "owner": "宁德时代",
+        "owner_full": "宁德时代新能源科技股份有限公司",
+        "country": "白俄罗斯",
+        "amount": 1558329.31,
+        "amount_display": "$1.56M",
+        "orders": 3,
+        "weight_ton": 55.6,
+        "share_display": "约 0.05%"
+      },
+      {
+        "owner": "宁德时代",
+        "owner_full": "宁德时代新能源科技股份有限公司",
+        "country": "塞尔维亚",
+        "amount": 539152.94,
+        "amount_display": "$539.2K",
+        "orders": 1,
+        "weight_ton": 20.5,
+        "share_display": "约 0.02%"
+      },
+      {
+        "owner": "宁德时代",
+        "owner_full": "宁德时代新能源科技股份有限公司",
+        "country": "瑞典",
+        "amount": 342302.51,
+        "amount_display": "$342.3K",
+        "orders": 51,
+        "weight_ton": 1237.4,
+        "share_display": "约 0.01%"
+      },
+      {
+        "owner": "宁德时代",
+        "owner_full": "宁德时代新能源科技股份有限公司",
+        "country": "克罗地亚",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 29,
+        "weight_ton": 1882.9,
+        "share_display": "-"
+      },
+      {
+        "owner": "宁德时代",
+        "owner_full": "宁德时代新能源科技股份有限公司",
+        "country": "加拿大",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 12,
+        "weight_ton": 920.6,
+        "share_display": "-"
+      },
+      {
+        "owner": "宁德时代",
+        "owner_full": "宁德时代新能源科技股份有限公司",
+        "country": "留尼汪",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 2,
+        "weight_ton": 50.6,
+        "share_display": "-"
+      },
+      {
+        "owner": "宁德时代",
+        "owner_full": "宁德时代新能源科技股份有限公司",
+        "country": "芬兰",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 1,
+        "weight_ton": 2.5,
+        "share_display": "-"
+      },
+      {
+        "owner": "宁德时代",
+        "owner_full": "宁德时代新能源科技股份有限公司",
+        "country": "韩国",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 1,
+        "weight_ton": 3.0,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "孟加拉国",
+        "amount": 32801082.21,
+        "amount_display": "$32.80M",
+        "orders": 192,
+        "weight_ton": 3896.1,
+        "share_display": "约 0.55%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "乌干达",
+        "amount": 16620963.22,
+        "amount_display": "$16.62M",
+        "orders": 69,
+        "weight_ton": 860.6,
+        "share_display": "约 0.28%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "乌克兰",
+        "amount": 9514430.0,
+        "amount_display": "$9.51M",
+        "orders": 66,
+        "weight_ton": 212.6,
+        "share_display": "约 0.16%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "纳米比亚",
+        "amount": 8099574.56,
+        "amount_display": "$8.10M",
+        "orders": 16,
+        "weight_ton": 291.3,
+        "share_display": "约 0.14%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "格鲁吉亚",
+        "amount": 7640938.5,
+        "amount_display": "$7.64M",
+        "orders": 38,
+        "weight_ton": 328.2,
+        "share_display": "约 0.13%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "刚果（金）",
+        "amount": 7396729.98,
+        "amount_display": "$7.40M",
+        "orders": 58,
+        "weight_ton": 585.2,
+        "share_display": "约 0.12%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "坦桑尼亚",
+        "amount": 4416065.46,
+        "amount_display": "$4.42M",
+        "orders": 34,
+        "weight_ton": 432.0,
+        "share_display": "约 0.07%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "尼日利亚",
+        "amount": 2940890.84,
+        "amount_display": "$2.94M",
+        "orders": 33,
+        "weight_ton": 144.6,
+        "share_display": "约 0.05%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "哥斯达黎加",
+        "amount": 1756722.93,
+        "amount_display": "$1.76M",
+        "orders": 214,
+        "weight_ton": 150.5,
+        "share_display": "约 0.03%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "博茨瓦纳",
+        "amount": 1469336.77,
+        "amount_display": "$1.47M",
+        "orders": 9,
+        "weight_ton": 1.8,
+        "share_display": "约 0.02%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "利比里亚",
+        "amount": 1036324.8,
+        "amount_display": "$1.04M",
+        "orders": 5,
+        "weight_ton": 76.9,
+        "share_display": "约 0.02%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "中非",
+        "amount": 444254.0,
+        "amount_display": "$444.3K",
+        "orders": 17,
+        "weight_ton": 0.0,
+        "share_display": "约 0.01%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "蒙古",
+        "amount": 258951.27,
+        "amount_display": "$259.0K",
+        "orders": 23,
+        "weight_ton": 0.0,
+        "share_display": "约 0.00%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "乍得",
+        "amount": 177255.42,
+        "amount_display": "$177.3K",
+        "orders": 7,
+        "weight_ton": 28.8,
+        "share_display": "约 0.00%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "阿塞拜疆",
+        "amount": 173862.0,
+        "amount_display": "$173.9K",
+        "orders": 2,
+        "weight_ton": 42.8,
+        "share_display": "约 0.00%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "加纳",
+        "amount": 50629.42,
+        "amount_display": "$50.6K",
+        "orders": 6,
+        "weight_ton": 31.1,
+        "share_display": "约 0.00%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "危地马拉",
+        "amount": 35951.84,
+        "amount_display": "$36.0K",
+        "orders": 32,
+        "weight_ton": 0.0,
+        "share_display": "约 0.00%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "马拉维",
+        "amount": 31975.0,
+        "amount_display": "$32.0K",
+        "orders": 6,
+        "weight_ton": 1.0,
+        "share_display": "约 0.00%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "南苏丹",
+        "amount": 27873.49,
+        "amount_display": "$27.9K",
+        "orders": 6,
+        "weight_ton": 0.9,
+        "share_display": "约 0.00%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "马达加斯加",
+        "amount": 25265.03,
+        "amount_display": "$25.3K",
+        "orders": 9,
+        "weight_ton": 37.3,
+        "share_display": "约 0.00%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "亚美尼亚",
+        "amount": 11085.0,
+        "amount_display": "$11.1K",
+        "orders": 2,
+        "weight_ton": 0.2,
+        "share_display": "约 0.00%"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "沙特阿拉伯",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 162,
+        "weight_ton": 12442.0,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "泰国",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 103,
+        "weight_ton": 1390.2,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "以色列",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 97,
+        "weight_ton": 1996.7,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "希腊",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 89,
+        "weight_ton": 3019.1,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "南非",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 70,
+        "weight_ton": 1303.2,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "阿联酋",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 50,
+        "weight_ton": 1006.4,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "智利",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 49,
+        "weight_ton": 742.8,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "也门",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 25,
+        "weight_ton": 419.9,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "黎巴嫩",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 24,
+        "weight_ton": 352.1,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "莫桑比克",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 19,
+        "weight_ton": 204.5,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "卡塔尔",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 15,
+        "weight_ton": 341.1,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "百慕大",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 10,
+        "weight_ton": 146.3,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "突尼斯",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 10,
+        "weight_ton": 78.5,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "伊拉克",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 5,
+        "weight_ton": 109.6,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "爱尔兰",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 4,
+        "weight_ton": 43.5,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "埃及",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 3,
+        "weight_ton": 73.7,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "约旦",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 3,
+        "weight_ton": 84.8,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "苏丹",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 3,
+        "weight_ton": 13.9,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "摩洛哥",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 2,
+        "weight_ton": 30.5,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "罗马尼亚",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 1,
+        "weight_ton": 552.0,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "阿尔及利亚",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 1,
+        "weight_ton": 4.6,
+        "share_display": "-"
+      },
+      {
+        "owner": "阳光电源",
+        "owner_full": "阳光电源股份有限公司",
+        "country": "阿曼",
+        "amount": 0.0,
+        "amount_display": "-",
+        "orders": 1,
+        "weight_ton": 9.1,
+        "share_display": "-"
+      }
+    ],
+    "compliance_dual_track": [
+      {
+        "name": "宁德时代新能源科技股份有限公司",
+        "role": "外贸主主体",
+        "ratio": "100%",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "宁德时代新能源供应链管理有限公司",
+        "role": "贸易关联子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "深圳市时代新能源供应链有限公司",
+        "role": "贸易关联子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "宁德时代(苏州)储能技术有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "宁德润源电能技术有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "宁德时代(罗源)新能源科技有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "宁德润和实业有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "成都金堂时代新材料科技有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "宁德时代新能源产业投资有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "宁德时代(山东)新能源科技有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "宁德时代(雅安)新材料科技有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "宁德时代(大同)新能源科技有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "阳光电源股份有限公司",
+        "role": "外贸主主体",
+        "ratio": "100%",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "合肥阳光中安新能源投资管理有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "合肥阳光多美能源科技有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "合肥阳光电气设备有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "东营阳光电源有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "阳光电源(南京)有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "山西同阳电源有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "马鞍山阳光储能科技有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "阳光电源(西安)有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "阳光电源(上海)有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      },
+      {
+        "name": "阳光电源设备(北京)有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前清洁·仅存历史记录",
+        "compliance_tier": "当前清洁·仅存历史记录",
+        "penalty_count": 0,
+        "anomaly_count": 1,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 1,
+        "current_alert_count": 0,
+        "historical_record_count": 1,
+        "compliance_flags": "历史已移出经营异常(1)",
+        "has_alert": false,
+        "has_any_record": true
+      },
+      {
+        "name": "阳光电源(珠海横琴)有限公司",
+        "role": "对外投资子公司",
+        "ratio": "1.0",
+        "risk_score": "-",
+        "risk_level": "当前及历史清洁",
+        "compliance_tier": "当前及历史清洁",
+        "penalty_count": 0,
+        "anomaly_count": 0,
+        "current_penalty_count": 0,
+        "historical_penalty_count": 0,
+        "current_anomaly_count": 0,
+        "historical_anomaly_count": 0,
+        "current_alert_count": 0,
+        "historical_record_count": 0,
+        "compliance_flags": "当前及历史均未检出行政处罚或经营异常",
+        "has_alert": false,
+        "has_any_record": false
+      }
+    ]
+  },
+  "risk_dual_track": {
+    "cutoff_date": "2025-12-09",
+    "months": 12,
+    "verdict": "当前清洁 · 仅存历史记录（近12月无新增实质风险，历史风险已过窗口或已移出）",
+    "current_count": 0,
+    "historical_count": 1,
+    "current_items": [],
+    "historical_items": [
+      {
+        "category": "历史经营异常（已移出）",
+        "count": 1,
+        "latest_date": "2024-10-16",
+        "label": "历史已移出经营异常 1 条"
+      }
+    ],
+    "dimensions": {
+      "anomalies": {
+        "total": 1,
+        "current": 0,
+        "historical": 1,
+        "active_in_list": 0,
+        "removed": 1
+      }
+    }
+  },
+  "representative_records": [
+    {
+      "country": "印度",
+      "combined_usd": 2577028186.81,
+      "combined_usd_display": "$2.58B",
+      "combined_orders": 228369,
+      "leader": "阳光电源",
+      "breakdown_display": "宁德时代: $8.69M (408单 / 约0.3%) ｜ 阳光电源: $2.57B (227,961单 / 约43.2%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 8692878.98,
+          "amount_display": "$8.69M",
+          "orders": 408
+        },
+        "阳光电源": {
+          "amount": 2568335307.83,
+          "amount_display": "$2.57B",
+          "orders": 227961
+        }
+      }
+    },
+    {
+      "country": "波兰",
+      "combined_usd": 1405116681.59,
+      "combined_usd_display": "$1.41B",
+      "combined_orders": 4276,
+      "leader": "阳光电源",
+      "breakdown_display": "宁德时代: $6.02M (21单 / 约0.2%) ｜ 阳光电源: $1.40B (4,255单 / 约23.6%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 6021655.51,
+          "amount_display": "$6.02M",
+          "orders": 21
+        },
+        "阳光电源": {
+          "amount": 1399095026.08,
+          "amount_display": "$1.40B",
+          "orders": 4255
+        }
+      }
+    },
+    {
+      "country": "德国",
+      "combined_usd": 1366805181.6,
+      "combined_usd_display": "$1.37B",
+      "combined_orders": 4473,
+      "leader": "宁德时代",
+      "breakdown_display": "宁德时代: $1.30B (4,194单 / 约44.5%) ｜ 阳光电源: $68.21M (279单 / 约1.1%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 1298597449.68,
+          "amount_display": "$1.30B",
+          "orders": 4194
+        },
+        "阳光电源": {
+          "amount": 68207731.93,
+          "amount_display": "$68.21M",
+          "orders": 279
+        }
+      }
+    },
+    {
+      "country": "越南",
+      "combined_usd": 927089554.3,
+      "combined_usd_display": "$927.09M",
+      "combined_orders": 11057,
+      "leader": "宁德时代",
+      "breakdown_display": "宁德时代: $728.39M (2,913单 / 约24.9%) ｜ 阳光电源: $198.70M (8,144单 / 约3.3%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 728392378.96,
+          "amount_display": "$728.39M",
+          "orders": 2913
+        },
+        "阳光电源": {
+          "amount": 198697175.34,
+          "amount_display": "$198.70M",
+          "orders": 8144
+        }
+      }
+    },
+    {
+      "country": "巴基斯坦",
+      "combined_usd": 811820926.74,
+      "combined_usd_display": "$811.82M",
+      "combined_orders": 2214,
+      "leader": "阳光电源",
+      "breakdown_display": "宁德时代: $9.16M (59单 / 约0.3%) ｜ 阳光电源: $802.66M (2,155单 / 约13.5%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 9161985.14,
+          "amount_display": "$9.16M",
+          "orders": 59
+        },
+        "阳光电源": {
+          "amount": 802658941.6,
+          "amount_display": "$802.66M",
+          "orders": 2155
+        }
+      }
+    },
+    {
+      "country": "巴西",
+      "combined_usd": 347932882.08,
+      "combined_usd_display": "$347.93M",
+      "combined_orders": 3730,
+      "leader": "阳光电源",
+      "breakdown_display": "宁德时代: $15.74M (246单 / 约0.5%) ｜ 阳光电源: $332.19M (3,484单 / 约5.6%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 15740399.89,
+          "amount_display": "$15.74M",
+          "orders": 246
+        },
+        "阳光电源": {
+          "amount": 332192482.19,
+          "amount_display": "$332.19M",
+          "orders": 3484
+        }
+      }
+    },
+    {
+      "country": "墨西哥",
+      "combined_usd": 268078651.22,
+      "combined_usd_display": "$268.08M",
+      "combined_orders": 1781,
+      "leader": "宁德时代",
+      "breakdown_display": "宁德时代: $251.91M (669单 / 约8.6%) ｜ 阳光电源: $16.17M (1,112单 / 约0.3%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 251906135.53,
+          "amount_display": "$251.91M",
+          "orders": 669
+        },
+        "阳光电源": {
+          "amount": 16172515.68,
+          "amount_display": "$16.17M",
+          "orders": 1112
+        }
+      }
+    },
+    {
+      "country": "菲律宾",
+      "combined_usd": 213940347.37,
+      "combined_usd_display": "$213.94M",
+      "combined_orders": 2824,
+      "leader": "阳光电源",
+      "breakdown_display": "宁德时代: $29.03M (1,336单 / 约1.0%) ｜ 阳光电源: $184.91M (1,488单 / 约3.1%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 29029734.37,
+          "amount_display": "$29.03M",
+          "orders": 1336
+        },
+        "阳光电源": {
+          "amount": 184910613.0,
+          "amount_display": "$184.91M",
+          "orders": 1488
+        }
+      }
+    },
+    {
+      "country": "土耳其",
+      "combined_usd": 129644515.78,
+      "combined_usd_display": "$129.64M",
+      "combined_orders": 709,
+      "leader": "宁德时代",
+      "breakdown_display": "宁德时代: $112.58M (319单 / 约3.9%) ｜ 阳光电源: $17.06M (390单 / 约0.3%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 112584927.27,
+          "amount_display": "$112.58M",
+          "orders": 319
+        },
+        "阳光电源": {
+          "amount": 17059588.51,
+          "amount_display": "$17.06M",
+          "orders": 390
+        }
+      }
+    },
+    {
+      "country": "比利时",
+      "combined_usd": 107847726.5,
+      "combined_usd_display": "$107.85M",
+      "combined_orders": 213,
+      "leader": "宁德时代",
+      "breakdown_display": "宁德时代: $107.85M (202单 / 约3.7%) ｜ 阳光电源: - (11单 / 约0.0%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 107847726.5,
+          "amount_display": "$107.85M",
+          "orders": 202
+        },
+        "阳光电源": {
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 11
+        }
+      }
+    },
+    {
+      "country": "马来西亚",
+      "combined_usd": 71823579.37,
+      "combined_usd_display": "$71.82M",
+      "combined_orders": 2458,
+      "leader": "阳光电源",
+      "breakdown_display": "宁德时代: $14.45M (646单 / 约0.5%) ｜ 阳光电源: $57.38M (1,812单 / 约1.0%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 14445023.96,
+          "amount_display": "$14.45M",
+          "orders": 646
+        },
+        "阳光电源": {
+          "amount": 57378555.41,
+          "amount_display": "$57.38M",
+          "orders": 1812
+        }
+      }
+    },
+    {
+      "country": "西班牙",
+      "combined_usd": 61083980.75,
+      "combined_usd_display": "$61.08M",
+      "combined_orders": 2267,
+      "leader": "宁德时代",
+      "breakdown_display": "宁德时代: $61.08M (1,241单 / 约2.1%) ｜ 阳光电源: - (1,026单 / 约0.0%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 61083980.75,
+          "amount_display": "$61.08M",
+          "orders": 1241
+        },
+        "阳光电源": {
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 1026
+        }
+      }
+    },
+    {
+      "country": "哈萨克斯坦",
+      "combined_usd": 60612411.86,
+      "combined_usd_display": "$60.61M",
+      "combined_orders": 2927,
+      "leader": "阳光电源",
+      "breakdown_display": "宁德时代: $23.79M (117单 / 约0.8%) ｜ 阳光电源: $36.82M (2,810单 / 约0.6%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 23792687.3,
+          "amount_display": "$23.79M",
+          "orders": 117
+        },
+        "阳光电源": {
+          "amount": 36819724.55,
+          "amount_display": "$36.82M",
+          "orders": 2810
+        }
+      }
+    },
+    {
+      "country": "哥伦比亚",
+      "combined_usd": 49017688.39,
+      "combined_usd_display": "$49.02M",
+      "combined_orders": 798,
+      "leader": "阳光电源",
+      "breakdown_display": "宁德时代: $2.35M (112单 / 约0.1%) ｜ 阳光电源: $46.67M (686单 / 约0.8%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 2346384.98,
+          "amount_display": "$2.35M",
+          "orders": 112
+        },
+        "阳光电源": {
+          "amount": 46671303.4,
+          "amount_display": "$46.67M",
+          "orders": 686
+        }
+      }
+    },
+    {
+      "country": "荷兰",
+      "combined_usd": 36631450.35,
+      "combined_usd_display": "$36.63M",
+      "combined_orders": 368,
+      "leader": "阳光电源",
+      "breakdown_display": "宁德时代: $445.4K (221单 / 约0.0%) ｜ 阳光电源: $36.19M (147单 / 约0.6%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 445367.78,
+          "amount_display": "$445.4K",
+          "orders": 221
+        },
+        "阳光电源": {
+          "amount": 36186082.57,
+          "amount_display": "$36.19M",
+          "orders": 147
+        }
+      }
+    },
+    {
+      "country": "乌兹别克斯坦",
+      "combined_usd": 29776339.44,
+      "combined_usd_display": "$29.78M",
+      "combined_orders": 290,
+      "leader": "阳光电源",
+      "breakdown_display": "宁德时代: $405.5K (1单 / 约0.0%) ｜ 阳光电源: $29.37M (289单 / 约0.5%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 405487.59,
+          "amount_display": "$405.5K",
+          "orders": 1
+        },
+        "阳光电源": {
+          "amount": 29370851.85,
+          "amount_display": "$29.37M",
+          "orders": 289
+        }
+      }
+    },
+    {
+      "country": "捷克",
+      "combined_usd": 24772340.62,
+      "combined_usd_display": "$24.77M",
+      "combined_orders": 71,
+      "leader": "宁德时代",
+      "breakdown_display": "宁德时代: $23.39M (67单 / 约0.8%) ｜ 阳光电源: $1.38M (4单 / 约0.0%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 23393357.28,
+          "amount_display": "$23.39M",
+          "orders": 67
+        },
+        "阳光电源": {
+          "amount": 1378983.34,
+          "amount_display": "$1.38M",
+          "orders": 4
+        }
+      }
+    },
+    {
+      "country": "肯尼亚",
+      "combined_usd": 21571735.56,
+      "combined_usd_display": "$21.57M",
+      "combined_orders": 155,
+      "leader": "阳光电源",
+      "breakdown_display": "宁德时代: $3.1K (6单 / 约0.0%) ｜ 阳光电源: $21.57M (149单 / 约0.4%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 3055.66,
+          "amount_display": "$3.1K",
+          "orders": 6
+        },
+        "阳光电源": {
+          "amount": 21568679.9,
+          "amount_display": "$21.57M",
+          "orders": 149
+        }
+      }
+    },
+    {
+      "country": "印度尼西亚",
+      "combined_usd": 14862603.81,
+      "combined_usd_display": "$14.86M",
+      "combined_orders": 2714,
+      "leader": "阳光电源",
+      "breakdown_display": "宁德时代: $3.12M (1,594单 / 约0.1%) ｜ 阳光电源: $11.75M (1,120单 / 约0.2%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 3116869.82,
+          "amount_display": "$3.12M",
+          "orders": 1594
+        },
+        "阳光电源": {
+          "amount": 11745733.99,
+          "amount_display": "$11.75M",
+          "orders": 1120
+        }
+      }
+    },
+    {
+      "country": "法国",
+      "combined_usd": 12010280.61,
+      "combined_usd_display": "$12.01M",
+      "combined_orders": 43,
+      "leader": "宁德时代",
+      "breakdown_display": "宁德时代: $12.01M (41单 / 约0.4%) ｜ 阳光电源: - (2单 / 约0.0%)",
+      "per_peer": {
+        "宁德时代": {
+          "amount": 12010280.61,
+          "amount_display": "$12.01M",
+          "orders": 41
+        },
+        "阳光电源": {
+          "amount": 0.0,
+          "amount_display": "-",
+          "orders": 2
+        }
+      }
+    }
+  ],
+  "insights": [
+    {
+      "feature": "全周期出海体量与增速",
+      "evidence": "「阳光电源」出口规模占优，周期节奏分化明显",
+      "interpretation": "「宁德时代」覆盖 10 个出口年度（2016–2026），已披露出口合计 $2.92B（25,487 单），最近完整年（2025）出口 $190.56M（同比 -80.9%（2025 vs 2024））；「阳光电源」覆盖 15 个出口年度（2009–2026），已披露出口合计 $5.94B（260,439 单），最近完整年（2025）出口 $1.13B（同比 +69.6%（2025 vs 2024））。同时各方均保留多年度进口记录（宁德时代 进口合计 $19.82M；阳光电源 进口合计 $11.66M），呈现以出口主导、关键物料双向协同的全球供应链特征。"
+    },
+    {
+      "feature": "全量版图与重合/独占市场",
+      "evidence": "重合市场 38 国，「阳光电源」覆盖广度领先",
+      "interpretation": "「宁德时代」覆盖有效目的国 49 国（Top1 为「德国」占约 44.5%，CR3 约 78.0%，HHI 2742/高度集中）；「阳光电源」覆盖有效目的国 81 国（Top1 为「印度」占约 43.2%，CR3 约 80.3%，HHI 2665/高度集中）。双方正面重合出口国共 38 国（头部重合：「印度」($2.58B)、「波兰」($1.41B)、「德国」($1.37B)、「越南」($927.09M)）；独占市场分别达 宁德时代 11 国、阳光电源 43 国，适合按「重合阵地正面抢单 + 独占前沿错位开拓」制定出海策略。"
+    },
+    {
+      "feature": "HS品类结构与出海人才脉冲",
+      "evidence": "「宁德时代」近3月外贸岗位发布情况领跑",
+      "interpretation": "「宁德时代」核心具体 HS 品类为 850760(锂离子蓄电池,7,367单)、8507600000(锂离子蓄电池,2,312单)、85076090(锂离子蓄电池,2,279单)（CR3 约 90.9%），近3月外贸招聘 5,146 岗（占累计 15.6%，涉海外/境外据点 16 处）；「阳光电源」核心具体 HS 品类为 85049090(变压器/逆变器零件,36,457单)、73181500(钢铁螺钉及螺栓紧固件,22,452单)、85361090(电路熔断器,14,009单)（CR3 约 55.4%），近3月外贸招聘 2,014 岗（占累计 9.0%，涉海外/境外据点 18 处）。建议围绕双方核心 HS 品类配套件与境外本地化招聘据点研判区域产能与渠道扩张重心。"
+    },
+    {
+      "feature": "近期与历史合规记录核查",
+      "evidence": "当前存续及近12月风险清洁",
+      "interpretation": "「宁德时代」核查 12 家关联主体（当前/近12月风险 0 项，历史已结记录 0 项）；「阳光电源」核查 12 家关联主体（当前/近12月风险 0 项，历史已结记录 1 项）。综合时效分层结论：当前清洁 · 仅存历史记录（近12月无新增实质风险，历史风险已过窗口或已移出）（时间切分点 2025-12-09）。其中检出 1 项 12 个月前已结/已移出历史记录，均不构成当前贸易履约障碍。"
+    }
+  ],
+  "data_source": {
+    "scenario_mode": "compare",
+    "mcp_server": "customs-mcp-server",
+    "products": [
+      {
+        "name": "出口趋势",
+        "product_id": "66aa4eac4bb1f40b86c46eab"
+      },
+      {
+        "name": "进口趋势",
+        "product_id": "6ad04825d15738f4b10f929f"
+      },
+      {
+        "name": "出口产品趋势",
+        "product_id": "66c9a953268e9d7292c1a919"
+      },
+      {
+        "name": "出口订单地区分布",
+        "product_id": "66aa4eac4bb1f40b86c46ea0"
+      },
+      {
+        "name": "海外认证",
+        "product_id": "66c9a953268e9d7292c1a96e"
+      },
+      {
+        "name": "外贸招聘画像",
+        "product_id": "66d5b7e0537c3f61d646c346"
+      },
+      {
+        "name": "关联主体合规双轨",
+        "product_id": "66a248f381d41651f2689d95"
+      }
+    ],
+    "generated_at": "2026-12-09T00:44:08+08:00",
+    "dry_run": false,
+    "quality_report": {
+      "total_sections": 4,
+      "populated_sections": 4,
+      "empty_sections": 0,
+      "coverage_pct": 100,
+      "section_coverage_pct": 100,
+      "detail_coverage": [
+        {
+          "scope": "宁德时代新能源科技股目的国",
+          "fetched": 50,
+          "total": 50,
+          "pct": 100.0,
+          "status": "complete"
+        },
+        {
+          "scope": "阳光电源股份有限公司目的国",
+          "fetched": 82,
+          "total": 82,
+          "pct": 100.0,
+          "status": "complete"
+        }
+      ],
+      "field_completeness": {
+        "basis": "代表记录",
+        "filled": 140,
+        "slots": 140,
+        "pct": 100.0
+      },
+      "scope_note": "章节覆盖 4/4 · 2 项明细采集量与披露总量一致 · 代表记录字段完整率约 100%（140/140）"
+    },
+    "data_hygiene": {
+      "raw_records": 191,
+      "clean_records": 191,
+      "dedup_removed": 0,
+      "anomaly_count": 2,
+      "findings_and_actions": [
+        {
+          "问题类型": "全量目的国多页拉全与未披露目的国桶隔离",
+          "发现情况": "已全量拉取各方全部出口目的国明细（宁德时代 50/50 条、阳光电源 82/82 条），其中在 2 家企业中识别出提单未标注目的国聚合记录共 262 笔订单。",
+          "处理方式": "未披露目的国记录已自动单独隔离，不计入有效目的国数量、重合/独占国家集合及 CR3/HHI 市场集中度计算。"
+        },
+        {
+          "问题类型": "完整年度与 YTD 口径隔离及 HS 未分类记录剥离",
+          "发现情况": "共核查原始海关/外贸明细 191 条（清洗有效 191 条，去重 0 条），同步识别 2026 年未完整年度（YTD）及未分类 HS 桶。",
+          "处理方式": "同比增速与峰值严格基于相邻完整年度计算；HS 品类集中度严格剔除未分类记录，确保跨企横向对比口径一致。"
+        },
+        {
+          "问题类型": "行政处罚与经营异常时效双轨切分",
+          "发现情况": "穿透核查各方母公司及对外投资子公司共 24 家，发现当前/近12月风险 0 项、历史已结/已移出 1 项。",
+          "处理方式": "以 2025-12-09 为12个月窗口切分点，结合移出日期严格区分当前存续风险与历史背景记录。"
+        }
+      ],
+      "summary_text": "已完成 2 家企业全量目的国（宁德时代 50/50 条、阳光电源 82/82 条）、多年度进出口与关联主体合规记录核查，隔离未披露目的国 262 笔订单并统一完整年度口径。"
+    },
+    "enabled_modules": {
+      "mode": "compare",
+      "deep_probe_enabled": true,
+      "extended_enabled": true
+    },
+    "pagination": {
+      "宁德时代新能源科技股目的国": {
+        "sample_size": null,
+        "page_size": 50,
+        "max_pages": 6,
+        "call_budget": 6,
+        "estimated_calls": 1,
+        "collection_mode": "coverage",
+        "upstream_total": 50,
+        "latest_total": 50,
+        "total_pages": 1,
+        "pages_fetched": 1,
+        "pages_succeeded": 1,
+        "rows_fetched": 50,
+        "rows_accepted": 50,
+        "rows_scanned": 50,
+        "sample_count": 50,
+        "remaining_rows": 0,
+        "unfetched_rows": 0,
+        "remaining_pages": 0,
+        "source_exhausted": true,
+        "stop_reason": "total_exhausted",
+        "failed_page": null,
+        "repeated_from_page": null
+      },
+      "阳光电源股份有限公司目的国": {
+        "sample_size": null,
+        "page_size": 50,
+        "max_pages": 6,
+        "call_budget": 6,
+        "estimated_calls": 2,
+        "collection_mode": "coverage",
+        "upstream_total": 82,
+        "latest_total": 82,
+        "total_pages": 2,
+        "pages_fetched": 2,
+        "pages_succeeded": 2,
+        "rows_fetched": 82,
+        "rows_accepted": 82,
+        "rows_scanned": 82,
+        "sample_count": 82,
+        "remaining_rows": 0,
+        "unfetched_rows": 0,
+        "remaining_pages": 0,
+        "source_exhausted": true,
+        "stop_reason": "total_exhausted",
+        "failed_page": null,
+        "repeated_from_page": null
+      }
+    },
+    "call_usage": {
+      "executed_requests": 13,
+      "reused_requests": 0,
+      "scope": "current_report_only"
+    }
+  },
+  "deliverables": [
+    {
+      "kind": "docx",
+      "title": "出海格局横向对标专报（Word）",
+      "path": "出海格局横向对标专报_宁德时代_vs_阳光电源.docx"
+    },
+    {
+      "kind": "xlsx",
+      "title": "出海格局横向对标台账（Excel）",
+      "path": "出海格局横向对标台账_宁德时代_vs_阳光电源.xlsx"
+    },
+    {
+      "kind": "data_json",
+      "title": "结构化分析数据包",
+      "path": "data.json"
+    }
+  ],
+  "data_insights": [
+    {
+      "topic": "海外竞争核查",
+      "evidence": "各企业共同出口至 38 国，近三个月发布的外贸岗位共计 7,160 岗",
+      "conclusion": "进入相同国家仅表明地域交集，先核对同一商品编码和买家，再判断当地销售岗位对应的业务",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "各企业共同出口至 38 国，近三个月发布的外贸岗位共计 7,160 岗。进入相同国家仅表明地域交集，先核对同一商品编码和买家，再判断当地销售岗位对应的业务。",
+      "index": "01",
+      "scope_note": "章节覆盖 4/4 · 2 项明细采集量与披露总量一致 · 代表记录字段完整率约 100%（140/140）"
+    },
+    {
+      "topic": "「阳光电源」出口规模占优，周期节奏分化明显",
+      "tag": "样本观察",
+      "tone": "info",
+      "evidence": "「宁德时代」覆盖 10 个出口年度（2016–2026），已披露出口合计 $2.92B（25,487 单），最近完整年（2025）出口 $190.56M（同比 -80.9%（2025 vs 2024））；「阳光电源」覆盖 15 个出口年度（2009–2026），已披露出口合计 $5.94B（260,439 单），最近完整年（2025）出口 $1.13B（同比 +69.6%（2025 vs 2024））。",
+      "conclusion": "呈现以出口主导、关键物料双向协同的全球供应链特征。",
+      "index": "02",
+      "sentence": "「宁德时代」覆盖 10 个出口年度（2016–2026），已披露出口合计 $2.92B（25,487 单），最近完整年（2025）出口 $190.56M（同比 -80.9%（2025 vs 2024））；「阳光电源」覆盖 15 个出口年度（2009–2026），已披露出口合计 $5.94B（260,439 单），最近完整年（2025）出口 $1.13B（同比 +69.6%（2025 vs 2024）），呈现以出口主导、关键物料双向协同的全球供应链特征。"
+    },
+    {
+      "topic": "重合市场 38 国，「阳光电源」覆盖广度领先",
+      "tag": "相对优势",
+      "tone": "positive",
+      "evidence": "「宁德时代」覆盖有效目的国 49 国（Top1 为「德国」占约 44.5%，CR3 约 78.0%，HHI 2742/高度集中）；「阳光电源」覆盖有效目的国 81 国（Top1 为「印度」占约 43.2%，CR3 约 80.3%，HHI 2665/高度集中）；双方正面重合出口国共 38 国（头部重合：「印度」($2.58B)、「波兰」($1.41B)、「德国」($1.37B)、「越南」($927.09M)）。",
+      "conclusion": "独占市场分别达 宁德时代 11 国、阳光电源 43 国，适合按「重合阵地正面抢单 + 独占前沿错位开拓」制定出海策略。",
+      "index": "03",
+      "sentence": "「宁德时代」覆盖有效目的国 49 国（Top1 为「德国」占约 44.5%，CR3 约 78.0%，HHI 2742/高度集中）；「阳光电源」覆盖有效目的国 81 国（Top1 为「印度」占约 43.2%，CR3 约 80.3%，HHI 2665/高度集中）；双方正面重合出口国共 38 国（头部重合：「印度」($2.58B)、「波兰」($1.41B)、「德国」($1.37B)、「越南」($927.09M)）。独占市场分别达 宁德时代 11 国、阳光电源 43 国，适合按「重合阵地正面抢单 + 独占前沿错位开拓」制定出海策略。"
+    },
+    {
+      "topic": "「宁德时代」近3月外贸岗位发布情况领跑",
+      "tag": "样本观察",
+      "tone": "info",
+      "evidence": "「宁德时代」核心具体 HS 品类为 850760(锂离子蓄电池,7,367单)、8507600000(锂离子蓄电池,2,312单)、85076090(锂离子蓄电池,2,279单)（CR3 约 90.9%），近3月外贸招聘 5,146 岗（占累计 15.6%，涉海外/境外据点 16 处）。",
+      "conclusion": "建议围绕双方核心 HS 品类配套件与境外本地化招聘据点研判区域产能与渠道扩张重心。",
+      "index": "04",
+      "sentence": "「宁德时代」核心具体 HS 品类为 850760(锂离子蓄电池,7,367单)、8507600000(锂离子蓄电池,2,312单)、85076090(锂离子蓄电池,2,279单)（CR3 约 90.9%），近3月外贸招聘 5,146 岗（占累计 15.6%，涉海外/境外据点 16 处）。建议围绕双方核心 HS 品类配套件与境外本地化招聘据点研判区域产能与渠道扩张重心。"
+    },
+    {
+      "topic": "当前存续及近12月风险清洁",
+      "tag": "本次未发现异常",
+      "tone": "positive",
+      "evidence": "「宁德时代」核查 12 家关联主体（当前/近12月风险 0 项，历史已结记录 0 项）；综合时效分层结论：当前清洁 · 仅存历史记录（近12月无新增实质风险，历史风险已过窗口或已移出）（时间切分点 2025-12-09）。",
+      "conclusion": "其中检出 1 项 12 个月前已结/已移出历史记录，均不构成当前贸易履约障碍。",
+      "index": "05",
+      "sentence": "「宁德时代」核查 12 家关联主体（当前/近12月风险 0 项，历史已结记录 0 项）；综合时效分层结论：当前清洁 · 仅存历史记录（近12月无新增实质风险，历史风险已过窗口或已移出）（时间切分点 2025-12-09）。其中检出 1 项 12 个月前已结/已移出历史记录，均不构成当前贸易履约障碍。"
+    }
+  ],
+  "decision_evidence": [
+    {
+      "topic": "海外竞争核查",
+      "evidence": "各企业共同出口至 38 国，近三个月发布的外贸岗位共计 7,160 岗",
+      "conclusion": "进入相同国家仅表明地域交集，先核对同一商品编码和买家，再判断当地销售岗位对应的业务",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "各企业共同出口至 38 国，近三个月发布的外贸岗位共计 7,160 岗。进入相同国家仅表明地域交集，先核对同一商品编码和买家，再判断当地销售岗位对应的业务。"
+    }
+  ]
+}

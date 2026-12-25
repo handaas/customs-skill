@@ -1,4 +1,4 @@
-# 海关进出口与全球外贸分析（`customs-skill`）
+# 进出口寻源工具（`customs-skill`）
 
 面向外贸业务拓展、出海战略、国际物流与供应链风控人员，支持**单企外贸进出口与合规双轨诊断**、**集团外贸子公司分列核查**、**多企出海格局横向对标**（`--compare`）以及**海外精准采购商分层与 B2B 拓客 CRM**（`--mode targeted_buyers` / `--overseas-buyers`），全场景统一产出**机构级可编辑 Word 专报（`.docx`）**、**多工作表 Excel 台账（`.xlsx`）**与结构化 **`data.json`**。
 
